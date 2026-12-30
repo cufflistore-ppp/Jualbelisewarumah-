@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2e68">
+  <title>Pemutar Musik — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+    
+  <header class="page-header">
+    <div class="page-title-wrap">
+      <a href="music.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
+      <h1 class="page-title">Pemutar</h1>
+    </div>
+    <div class="header-actions">
+      <button id="ctrl-fav" class="icon-btn" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button>
+    </div>
+  </header>
+
+  <div style="text-align:center;">
+    <div class="player-modes">
+      <button class="mode-tab active" data-mode="cover">Cover</button>
+      <button class="mode-tab" data-mode="lyrics">Lirik</button>
+      <button class="mode-tab" data-mode="video">Video</button>
+    </div>
+  </div>
+
+  <div id="stage-cover">
+    <div class="player-cover-wrap"><img id="player-cover-img" src="nayzxy-blue.png" alt="Cover"></div>
+  </div>
+
+  <div id="player-meta" class="player-meta">
+    <h2 id="player-title">Memuat...</h2>
+    <p id="player-artist"></p>
+  </div>
+
+  <div id="stage-lyrics" class="lyrics-only-stage hidden">
+    <div id="lyrics-lines"></div>
+  </div>
+
+  <div id="stage-video" class="hidden">
+    <div id="video-embed-box" class="player-video-wrap"></div>
+  </div>
+
+  <div class="progress-row">
+    <span id="time-cur">0:00</span>
+    <input id="player-progress" class="range-slider" type="range" min="0" max="100" value="0">
+    <span>3:28</span>
+  </div>
+  <div class="player-controls">
+    <button class="icon-btn" aria-label="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+    <button class="icon-btn" aria-label="Sebelumnya"><i class="fa-solid fa-backward-step"></i></button>
+    <button id="ctrl-play" class="ctrl-play" aria-label="Play"><i class="fa-solid fa-play"></i></button>
+    <button class="icon-btn" aria-label="Berikutnya"><i class="fa-solid fa-forward-step"></i></button>
+    <button class="icon-btn" aria-label="Repeat"><i class="fa-solid fa-repeat"></i></button>
+  </div>
+
+  </div>
+  <script type="module">
+    import { initMusicPlayerPage } from "./music-player.js"; initMusicPlayerPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2e68">
+  <title>Poster Creator — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+    
+  <header class="page-header">
+    <div class="page-title-wrap">
+      <a href="account.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
+      <h1 class="page-title">Poster Creator</h1>
+    </div>
+    <span id="poster-counter" class="status-badge">0 / 6 item</span>
+  </header>
+
+  <div class="poster-canvas-wrap">
+    <canvas id="poster-canvas" width="720" height="960"></canvas>
+  </div>
+
+  <div class="card mb-2">
+    <label class="muted" style="font-size:0.78rem;">Judul Poster</label>
+    <input id="poster-title-input" class="input-box mb-1" value="Koleksi Favoritku">
+    <label class="muted" style="font-size:0.78rem;">Warna Utama</label>
+    <input id="poster-bg-color" type="color" value="#1e3a8a" style="width:100%;height:38px;border:none;border-radius:10px;background:transparent;">
+  </div>
+
+  <div class="card mb-2">
+    <div class="flex-row mb-1">
+      <select id="new-item-type" class="input-box" style="width:auto;">
+        <option>Musik</option><option>Buku</option><option>Film</option>
+      </select>
+      <input id="new-item-title" class="input-box" style="flex:1;" placeholder="Tambah judul konten...">
+      <button id="btn-add-item" class="btn-primary">Tambah</button>
+    </div>
+    <div id="poster-items-list" class="list-stack"></div>
+  </div>
+
+  <div class="flex-row">
+    <button class="btn-primary" data-export="png"><i class="fa-solid fa-download"></i> PNG</button>
+    <button class="btn-ghost" data-export="jpg"><i class="fa-solid fa-download"></i> JPG</button>
+    <button class="btn-ghost" data-export="webp"><i class="fa-solid fa-download"></i> WebP</button>
+  </div>
+
+  </div>
+  <script type="module">
+    import { initPosterEditor } from "./poster-editor.js"; initPosterEditor();
+  </script>
+</body>
+</html>

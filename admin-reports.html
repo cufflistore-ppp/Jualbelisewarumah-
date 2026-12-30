@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <title>Laporan Masuk (Admin) — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header">
+      <div class="page-title-wrap">
+        <a href="info.html" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></a>
+        <h1 class="page-title" style="font-size:1.3rem;">Laporan Masuk</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-refresh-reports" class="icon-btn" aria-label="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
+      </div>
+    </header>
+
+    <div id="admin-gate"></div>
+    <div id="admin-panel" class="hidden">
+      <div id="report-stats" class="shortcut-grid mb-2"></div>
+      <div class="chip-row mb-2">
+        <button class="chip active" data-filter="all">Semua</button>
+        <button class="chip" data-filter="baru">Baru</button>
+        <button class="chip" data-filter="diproses">Diproses</button>
+        <button class="chip" data-filter="selesai">Selesai</button>
+      </div>
+      <div id="reports-list" class="list-stack"></div>
+    </div>
+  </div>
+  <script type="module">
+    import { initAdminReportsPage } from "./admin-reports.js";
+    initAdminReportsPage();
+  </script>
+</body>
+</html>

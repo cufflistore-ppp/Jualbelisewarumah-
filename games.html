@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2e68">
+  <title>Game Hiburan — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header">
+      <div class="page-title-wrap">
+        <a href="index.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
+        <h1 class="page-title">Game</h1>
+      </div>
+      <div class="header-actions">
+        <a href="leaderboard.html" id="game-score-badge" class="status-badge ok"><i class="fa-solid fa-trophy"></i> Skor: 0</a>
+      </div>
+    </header>
+
+    <div class="chip-row mb-2">
+      <button class="chip active" data-game-cat="music"><i class="fa-solid fa-music"></i> Musik</button>
+      <button class="chip" data-game-cat="book"><i class="fa-solid fa-book-open"></i> Buku</button>
+      <button class="chip" data-game-cat="film"><i class="fa-solid fa-clapperboard"></i> Film</button>
+    </div>
+
+    <div id="game-mode-bar" class="chip-row mb-2"></div>
+    <section id="game-stage" class="card"></section>
+  </div>
+  <script type="module">
+    import { initGamesPage } from "./games.js";
+    initGamesPage();
+  </script>
+</body>
+</html>

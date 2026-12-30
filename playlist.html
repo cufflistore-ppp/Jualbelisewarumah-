@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2e68">
+  <title>Playlist & Favorit — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+    
+      <header class="page-header">
+        <div class="page-title-wrap">
+          <a href="music.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
+          <h1 class="page-title">Playlist & Favorit</h1>
+        </div>
+      </header>
+      <div class="state-box"><i class="fa-solid fa-music"></i><p>Halaman Playlist & Favorit siap menampilkan koleksi lokal &amp; hasil <code>ytmusicapi</code>.</p></div>
+    
+  </div>
+  <script type="module">
+    import { bootstrapPage } from "./app.js"; bootstrapPage("music");
+  </script>
+</body>
+</html>

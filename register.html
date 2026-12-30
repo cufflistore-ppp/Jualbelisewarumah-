@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2e68">
+  <title>Daftar Akun — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+    
+      <header class="page-header">
+        <div class="page-title-wrap">
+          <a href="index.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
+          <h1 class="page-title">Daftar Akun</h1>
+        </div>
+      </header>
+      <div class="card" style="max-width:440px;margin:16px auto;">
+        <div style="text-align:center;margin-bottom:14px;">
+          <img data-nayzxy-logo src="nayzxy-blue.png" alt="NAYZXY" style="width:76px;height:76px;border-radius:20px;margin:0 auto 10px;background:#000;">
+          <p class="muted" style="font-size:0.84rem;">Login tidak wajib. Masuk hanya jika ingin sinkronisasi tema, logo, favorit &amp; riwayat ke cloud.</p>
+        </div>
+        <form id="auth-form">
+          <input id="auth-email" class="input-box mb-1" type="email" placeholder="Email" required>
+          <input id="auth-password" class="input-box mb-2" type="password" placeholder="Password (min 6 karakter)" required>
+          <button type="submit" class="btn-primary" style="width:100%;">Daftar Akun</button>
+        </form>
+        <button id="btn-google" class="btn-ghost mt-1" style="width:100%;"><i class="fa-brands fa-google"></i> Lanjutkan dengan Google</button>
+        <a href="index.html" class="btn-ghost mt-1" style="width:100%;">Lewati — Masuk Tanpa Login</a>
+      </div>
+    
+  </div>
+  <script type="module">
+    import { initAuthPage } from "./auth.js"; initAuthPage("register");
+  </script>
+</body>
+</html>

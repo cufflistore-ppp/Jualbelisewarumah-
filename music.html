@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2e68">
+  <title>Musik — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+    
+  <header class="page-header">
+    <div class="page-title-wrap"><h1 class="page-title">Musik</h1></div>
+    <div class="header-actions">
+      <a href="playlist.html" class="icon-btn" aria-label="Menu Musik"><i class="fa-solid fa-ellipsis"></i></a>
+    </div>
+  </header>
+
+  <section class="shortcut-grid cols-4">
+    <a href="playlist.html" class="shortcut-tile"><i class="fa-regular fa-heart"></i><span>Lagu Favorit</span></a>
+    <a href="playlist.html" class="shortcut-tile"><i class="fa-solid fa-list-ul"></i><span>Playlist</span></a>
+    <a href="album.html" class="shortcut-tile"><i class="fa-solid fa-compact-disc"></i><span>Album</span></a>
+    <a href="artist.html" class="shortcut-tile"><i class="fa-regular fa-user"></i><span>Artis</span></a>
+  </section>
+
+  <form id="music-search-form" class="mb-2">
+    <input class="input-box" type="search" placeholder="Cari lagu atau artis (via ytmusicapi)...">
+  </form>
+  <div id="music-status" class="mb-2"></div>
+
+  <section class="section">
+    <div class="section-header"><h2 class="section-title">Musik Untuk Kamu</h2></div>
+    <div id="music-mix" class="h-scroll"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-header"><h2 class="section-title">Daftar Putar Terbaru</h2></div>
+    <div id="music-list" class="list-stack"></div>
+  </section>
+
+  </div>
+  <script type="module">
+    import { initMusicPage } from "./music.js"; initMusicPage();
+  </script>
+</body>
+</html>

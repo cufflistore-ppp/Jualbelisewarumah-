@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <title>Info NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header">
+      <div class="page-title-wrap">
+        <a href="account.html" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></a>
+        <h1 class="page-title" style="font-size:1.25rem;margin:0 auto;">Info NAYZXY</h1>
+      </div>
+      <div style="width:42px;"></div>
+    </header>
+
+    <!-- App identity card -->
+    <div class="info-app-card mb-2">
+      <img data-nayzxy-logo src="nayzxy-blue.png" alt="Logo NAYZXY" class="info-app-logo">
+      <div>
+        <div class="info-app-name">NAYZXY</div>
+        <div class="muted" style="font-size:0.82rem;">1.0.0 • universal</div>
+      </div>
+    </div>
+
+    <!-- Developer profile card (Banner + Avatar + 4 buttons) -->
+    <section class="dev-profile-card mb-2">
+      <div class="dev-banner">
+        <img src="rafyan-banner.jpg" alt="Banner RAFYAN.DEV">
+      </div>
+      <div class="dev-body">
+        <img src="rafyan-avatar.jpg" alt="RAFYAN.DEV" class="dev-avatar">
+        <div class="dev-name">RAFYAN.DEV</div>
+        <div class="dev-role">Pembuat NAYZXY</div>
+
+        <div class="dev-socials">
+          <a href="https://t.me/aLlInfoKaryaRafyanDev" target="_blank" rel="noopener" class="social-circle-item">
+            <span class="social-circle"><i class="fa-brands fa-telegram"></i></span>
+            <span>Telegram</span>
+          </a>
+          <a href="https://tiktok.com/@rafyanbutuhliburpanjang" target="_blank" rel="noopener" class="social-circle-item">
+            <span class="social-circle"><i class="fa-brands fa-tiktok"></i></span>
+            <span>TikTok</span>
+          </a>
+          <a href="https://whatsapp.com/channel/0029VbEWJyd0rGiDQzeQsU0I" target="_blank" rel="noopener" class="social-circle-item">
+            <span class="social-circle"><i class="fa-brands fa-whatsapp"></i></span>
+            <span>WhatsApp</span>
+          </a>
+          <button id="btn-open-support" type="button" class="social-circle-item" style="background:none;border:none;cursor:pointer;padding:0;">
+            <span class="social-circle"><i class="fa-solid fa-mug-hot"></i></span>
+            <span>Dukung</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pembaruan -->
+    <div class="info-group-label">Pembaruan</div>
+    <div class="info-group-card mb-2">
+      <button id="btn-check-update" class="info-row">
+        <span class="info-row-icon"><i class="fa-solid fa-cloud-arrow-down"></i></span>
+        <span class="info-row-text"><strong>Cari versi baru</strong></span>
+        <i class="fa-solid fa-chevron-right muted"></i>
+      </button>
+      <div class="info-row">
+        <span class="info-row-icon"><i class="fa-regular fa-bell"></i></span>
+        <span class="info-row-text"><strong>Beri tahu saat ada pembaruan</strong></span>
+        <label class="ios-switch">
+          <input id="toggle-update-notif" type="checkbox" checked>
+          <span></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Laporan -->
+    <div class="info-group-label">Laporan</div>
+    <div class="info-group-card mb-1">
+      <a id="row-admin-reports" href="admin-reports.html" class="info-row hidden"><span class="info-row-icon"><i class="fa-solid fa-inbox"></i></span><span class="info-row-text"><strong>Laporan Masuk (Admin)</strong><small>Khusus raffliraffli649@gmail.com</small></span><i class="fa-solid fa-chevron-right muted"></i></a>
+      <button id="btn-open-report" class="info-row">
+        <span class="info-row-icon"><i class="fa-solid fa-circle-exclamation"></i></span>
+        <span class="info-row-text"><strong>Laporkan masalah</strong></span>
+        <i class="fa-solid fa-chevron-right muted"></i>
+      </button>
+      <div class="info-row">
+        <span class="info-row-icon"><i class="fa-solid fa-bug"></i></span>
+        <span class="info-row-text">
+          <strong>Laporan crash</strong>
+          <small>Dikirim ke email pengembang saat terjadi masalah</small>
+        </span>
+        <select id="crash-policy" class="crash-select">
+          <option value="always">Selalu kirim</option>
+          <option value="ask">Tanya dulu</option>
+          <option value="off">Nonaktif</option>
+        </select>
+      </div>
+    </div>
+    <p class="info-footnote mb-2">Laporan berisi model perangkat/HP, versi browser/OS, akun aktif (jika login), dan teks masalah — dikirim ke raffliraffli649@gmail.com.</p>
+
+    <!-- Lisensi & Situs -->
+    <div class="info-group-card mb-1">
+      <button id="btn-open-license" class="info-row">
+        <span class="info-row-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <span class="info-row-text"><strong>Lisensi</strong></span>
+        <i class="fa-solid fa-chevron-right muted"></i>
+      </button>
+      <a href="index.html" class="info-row">
+        <span class="info-row-icon"><i class="fa-solid fa-globe"></i></span>
+        <span class="info-row-text"><strong>Situs resmi</strong></span>
+        <span class="muted" style="font-size:0.82rem;margin-right:6px;">NAYZXY</span>
+        <i class="fa-solid fa-chevron-right muted"></i>
+      </a>
+    </div>
+    <p class="info-footnote" style="text-align:center;">Jangan bayar siapa pun untuk aplikasi ini. Gunakan hanya versi resmi NAYZXY dari RAFYAN.DEV.</p>
+  </div>
+
+  <!-- Modal QRIS Dukung -->
+  <div id="modal-support" class="modal-backdrop">
+    <div class="modal-card" style="text-align:center;">
+      <div class="flex-between mb-1">
+        <strong>Dukung RAFYAN.DEV</strong>
+        <button class="icon-btn" data-close-modal="modal-support"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">Nama QRIS Resmi</div>
+      <div style="font-size:1.12rem;font-weight:800;margin-bottom:2px;">RafyanDev, Komputer</div>
+      <div class="muted" style="font-size:0.76rem;margin-bottom:10px;">Kota Jakarta Timur • QRIS / DANA</div>
+      <div id="qris-box" style="display:inline-flex;padding:14px;background:#fff;border-radius:16px;margin:4px auto 12px;"></div>
+      <div class="flex-row" style="justify-content:center;">
+        <button id="btn-download-qris" class="btn-primary" style="flex:1;"><i class="fa-solid fa-download"></i> Download QRIS</button>
+        <button id="btn-copy-qris" class="btn-ghost" style="flex:1;"><i class="fa-regular fa-copy"></i> Salin Kode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Laporkan Masalah -->
+  <div id="modal-report" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="flex-between mb-1">
+        <strong>Laporkan Masalah</strong>
+        <button class="icon-btn" data-close-modal="modal-report"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="report-form">
+        <input id="report-title" class="input-box mb-1" placeholder="Judul singkat masalah (misal: Lagu tidak jalan)" required>
+        <textarea id="report-desc" class="input-box mb-1" rows="4" placeholder="Jelaskan kronologi masalahnya..." required></textarea>
+        <label class="pill-btn mb-1" style="width:100%;justify-content:center;">
+          <i class="fa-solid fa-camera"></i> Lampirkan Foto / Screenshot (Opsional)
+          <input id="report-photo" type="file" accept="image/*" hidden>
+        </label>
+        <div id="report-photo-preview" class="hidden mb-1" style="position:relative;text-align:center;">
+          <img id="report-photo-img" src="" alt="Preview" style="max-height:180px;border-radius:12px;margin:0 auto;border:1px solid var(--surface-border);">
+          <button id="btn-remove-photo" type="button" class="icon-btn" style="position:absolute;top:6px;right:6px;width:32px;height:32px;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="report-device-info" class="muted mb-2" style="font-size:0.72rem;line-height:1.45;"></div>
+        <button type="submit" class="btn-primary" style="width:100%;"><i class="fa-solid fa-paper-plane"></i> Kirim ke raffliraffli649@gmail.com</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Lisensi -->
+  <div id="modal-license" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="flex-between mb-1">
+        <strong>Lisensi &amp; Atribusi</strong>
+        <button class="icon-btn" data-close-modal="modal-license"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="muted" style="font-size:0.84rem;line-height:1.6;">
+        NAYZXY dibuat oleh <strong>RAFYAN.DEV (Pembuat NAYZXY)</strong>. Menggunakan sumber API legal &amp; publik: Open Library, Gutendex, MangaDex, Internet Archive, Google Books, TVmaze, AniList, TMDB, OMDb, YouTube, Watchmode, dan ytmusicapi. Ikon oleh Font Awesome.
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initInfoPage } from "./info.js";
+    initInfoPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2e68">
+  <title>Film — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+    
+  <header class="page-header">
+    <div class="page-title-wrap"><h1 class="page-title">Film</h1></div>
+    <div class="header-actions">
+      <a href="watch-history.html" class="icon-btn" aria-label="Riwayat"><i class="fa-solid fa-clock-rotate-left"></i></a>
+    </div>
+  </header>
+
+  <div class="chip-row mb-2">
+    <button class="chip active" data-film-source="anilist">AniList Anime</button>
+    <button class="chip" data-film-source="tvmaze">TVmaze</button>
+    <button class="chip" data-film-source="archive">Internet Archive</button>
+    <button class="chip" data-film-source="tmdb">TMDB (Perlu Key)</button>
+  </div>
+
+  <form id="film-search-form" class="mb-2">
+    <input class="input-box" type="search" placeholder="Cari film, drama, anime, atau serial...">
+  </form>
+  <div id="film-status" class="mb-2"></div>
+  <div id="film-grid" class="media-grid"></div>
+
+  </div>
+  <script type="module">
+    import { initFilmsPage } from "./film.js"; initFilmsPage();
+  </script>
+</body>
+</html>

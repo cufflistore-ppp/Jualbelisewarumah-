@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2e68">
+  <title>Detail Buku — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+    
+  <header class="page-header">
+    <div class="page-title-wrap">
+      <a href="book.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
+      <h1 class="page-title">Detail Buku</h1>
+    </div>
+  </header>
+  <div id="book-detail-box" class="card"></div>
+
+  </div>
+  <script type="module">
+    
+  import { bootstrapPage, loadTempItem, saveTempItem } from "./app.js";
+  import { DEMO_BOOKS } from "./books-api.js";
+  import { escapeHTML } from "./api-core.js";
+  bootstrapPage("book");
+  const b = loadTempItem("book") || DEMO_BOOKS[0];
+  saveTempItem("book", b);
+  document.getElementById("book-detail-box").innerHTML = `
+    <div class="detail-hero">
+      <div class="detail-cover"><img src="${escapeHTML(b.cover || "nayzxy-champagne.png")}" alt=""></div>
+      <div>
+        <h2 style="margin:0 0 6px;">${escapeHTML(b.title)}</h2>
+        <div class="muted mb-1">${escapeHTML(b.author || "")} ${b.year ? "• " + escapeHTML(b.year) : ""}</div>
+        <span class="status-badge ok">${escapeHTML(b.source || "buku")}</span>
+        <div class="flex-row mt-2">
+          <a href="reader.html" class="btn-primary"><i class="fa-solid fa-book-open"></i> Baca Sekarang</a>
+          ${b.readUrl ? `<a href="${escapeHTML(b.readUrl)}" target="_blank" rel="noopener" class="btn-ghost">Sumber Resmi</a>` : ""}
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--text-secondary);line-height:1.6;">${escapeHTML(b.synopsis || "Tidak ada sinopsis.")}</p>
+  `;
+
+  </script>
+</body>
+</html>

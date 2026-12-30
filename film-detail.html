@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2e68">
+  <title>Detail Film — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+    
+  <header class="page-header">
+    <div class="page-title-wrap">
+      <a href="film.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
+      <h1 class="page-title">Detail Film</h1>
+    </div>
+  </header>
+  <div id="film-detail-box" class="card"></div>
+
+  </div>
+  <script type="module">
+    
+  import { bootstrapPage, loadTempItem, saveTempItem } from "./app.js";
+  import { DEMO_FILMS } from "./films-api.js";
+  import { escapeHTML } from "./api-core.js";
+  bootstrapPage("film");
+  const f = loadTempItem("film") || DEMO_FILMS[0];
+  saveTempItem("film", f);
+  document.getElementById("film-detail-box").innerHTML = `
+    <div class="detail-hero">
+      <div class="detail-cover"><img src="${escapeHTML(f.cover || "nayzxy-red.png")}" alt=""></div>
+      <div>
+        <h2 style="margin:0 0 6px;">${escapeHTML(f.title)}</h2>
+        <div class="muted mb-1">${escapeHTML([f.year, f.genre, f.rating ? '<i class="fa-solid fa-star"></i> ' + f.rating : ""].filter(Boolean).join(" • "))}</div>
+        <span class="status-badge ok">${escapeHTML(f.source || "film")}</span>
+        <div class="flex-row mt-2">
+          <a href="watch.html" class="btn-primary"><i class="fa-solid fa-play"></i> Tonton / Buka</a>
+          ${f.watchUrl ? `<a href="${escapeHTML(f.watchUrl)}" target="_blank" rel="noopener" class="btn-ghost">Sumber Resmi</a>` : ""}
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--text-secondary);line-height:1.6;">${escapeHTML(f.synopsis || "Tidak ada sinopsis.")}</p>
+  `;
+
+  </script>
+</body>
+</html>
