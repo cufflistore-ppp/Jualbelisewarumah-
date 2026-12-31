@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1b2e68">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Game Hiburan — NAYZXY</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
@@ -16,26 +18,134 @@
 
     <header class="page-header">
       <div class="page-title-wrap">
-        <a href="index.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
-        <h1 class="page-title">Game</h1>
+        <button type="button" id="btn-game-back" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></button>
+        <h1 id="game-header-title" class="page-title">Game</h1>
       </div>
       <div class="header-actions">
         <a href="leaderboard.html" id="game-score-badge" class="status-badge ok"><i class="fa-solid fa-trophy"></i> Skor: 0</a>
       </div>
     </header>
 
-    <div class="chip-row mb-2">
-      <button class="chip active" data-game-cat="music"><i class="fa-solid fa-music"></i> Musik</button>
-      <button class="chip" data-game-cat="book"><i class="fa-solid fa-book-open"></i> Buku</button>
-      <button class="chip" data-game-cat="film"><i class="fa-solid fa-clapperboard"></i> Film</button>
-    </div>
+    <!-- STEP 1: Pilih Kategori (Musik / Buku / Film) -->
+    <section id="game-lobby-cats" class="nx-game-lobby">
+      <p class="muted mb-2" style="font-size:0.9rem;">Pilih kategori game yang ingin kamu mainkan:</p>
+      <div class="nx-game-cat-grid">
+        <button type="button" class="nx-game-cat-card cat-music" data-open-cat="music">
+          <span class="nx-gc-ico"><i class="fa-solid fa-music"></i></span>
+          <div class="nx-gc-meta">
+            <strong>Game Musik</strong>
+            <small>Lanjutin Lagu (Suara &amp; Tulis), Tebak Artis</small>
+          </div>
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button type="button" class="nx-game-cat-card cat-book" data-open-cat="book">
+          <span class="nx-gc-ico"><i class="fa-solid fa-book-open"></i></span>
+          <div class="nx-gc-meta">
+            <strong>Game Buku</strong>
+            <small>Tebak kutipan, lanjutan cerita &amp; penulis</small>
+          </div>
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button type="button" class="nx-game-cat-card cat-film" data-open-cat="film">
+          <span class="nx-gc-ico"><i class="fa-solid fa-clapperboard"></i></span>
+          <div class="nx-gc-meta">
+            <strong>Game Film</strong>
+            <small>Lanjutin dialog, tebak karakter &amp; film</small>
+          </div>
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </section>
 
-    <div id="game-mode-bar" class="chip-row mb-2"></div>
-    <section id="game-stage" class="card"></section>
+    <!-- STEP 2: Pilih Permainan di dalam kategori -->
+    <section id="game-lobby-modes" class="hidden">
+      <p id="game-cat-subtitle" class="muted mb-2" style="font-size:0.9rem;">Pilih permainan:</p>
+      <div id="game-mode-cards" class="nx-game-cat-grid"></div>
+    </section>
+
+    <!-- STEP 3: Arena Permainan (hidden sampai user pilih game) -->
+    <div id="game-play-wrap" class="hidden">
+      <div id="game-mode-bar" class="chip-row mb-2 hidden"></div>
+      <section id="game-stage" class="card"></section>
+    </div>
   </div>
   <script type="module">
     import { initGamesPage } from "./games.js";
-    initGamesPage();
+    initGamesPage().then(() => {
+      const lobbyCats = document.getElementById("game-lobby-cats");
+      const lobbyModes = document.getElementById("game-lobby-modes");
+      const playWrap = document.getElementById("game-play-wrap");
+      const modeCards = document.getElementById("game-mode-cards");
+      const modeBar = document.getElementById("game-mode-bar");
+      const headerTitle = document.getElementById("game-header-title");
+      const catSub = document.getElementById("game-cat-subtitle");
+      const backBtn = document.getElementById("btn-game-back");
+
+      let step = "cats"; // cats | modes | play
+      let curCat = "music";
+      const CAT_LABELS = { music: "Game Musik", book: "Game Buku", film: "Game Film" };
+
+      function syncStep(s) {
+        step = s;
+        lobbyCats.classList.toggle("hidden", s !== "cats");
+        lobbyModes.classList.toggle("hidden", s !== "modes");
+        playWrap.classList.toggle("hidden", s !== "play");
+        if (s === "cats") headerTitle.textContent = "Game";
+        else if (s === "modes") headerTitle.textContent = CAT_LABELS[curCat] || "Pilih Game";
+      }
+
+      function buildModeCards() {
+        const btns = Array.from(modeBar.querySelectorAll("button"));
+        modeCards.innerHTML = "";
+        btns.forEach((b) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "nx-game-cat-card cat-" + curCat;
+          card.innerHTML = `
+            <span class="nx-gc-ico"><i class="fa-solid fa-gamepad"></i></span>
+            <div class="nx-gc-meta"><strong>${b.textContent.trim()}</strong><small>Ketuk untuk mulai bermain</small></div>
+            <i class="fa-solid fa-play"></i>
+          `;
+          card.addEventListener("click", () => {
+            b.click();
+            headerTitle.textContent = b.textContent.trim();
+            syncStep("play");
+          });
+          modeCards.appendChild(card);
+        });
+      }
+
+      // Create hidden proxy category buttons for games.js if needed
+      const origInit = document.querySelectorAll("[data-open-cat]");
+      origInit.forEach((card) => {
+        card.addEventListener("click", () => {
+          curCat = card.dataset.openCat;
+          catSub.textContent = `Pilih permainan di ${CAT_LABELS[curCat]}:`;
+          // Switch category via games.js if it exposes chips or URL param
+          const catChip = document.querySelector(`[data-game-cat="${curCat}"]`);
+          if (catChip) catChip.click();
+          // Fallback: dispatch custom event / update cards
+          setTimeout(buildModeCards, 30);
+          syncStep("modes");
+        });
+      });
+
+      backBtn.addEventListener("click", () => {
+        if (step === "play") syncStep("modes");
+        else if (step === "modes") syncStep("cats");
+        else location.href = "index.html";
+      });
+
+      // Keep hidden original category chips so games.js switches categories seamlessly
+      const hiddenBar = document.createElement("div");
+      hiddenBar.className = "hidden";
+      hiddenBar.innerHTML = `
+        <button class="chip" data-game-cat="music">Musik</button>
+        <button class="chip" data-game-cat="book">Buku</button>
+        <button class="chip" data-game-cat="film">Film</button>
+      `;
+      document.body.appendChild(hiddenBar);
+    });
   </script>
 </body>
 </html>

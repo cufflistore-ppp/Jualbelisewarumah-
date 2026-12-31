@@ -258,3 +258,55 @@ export async function initInfoPage() {
     closeModal("modal-report");
   });
 }
+
+// === v5 UI upgrades: Update Checkmark Toast, Crash Bottom Sheet & QRIS Glow ===
+document.addEventListener("DOMContentLoaded", () => {
+  const updBtn = document.getElementById("btn-check-update");
+  const updOv = document.getElementById("nx-update-overlay");
+  if (updBtn && updOv) {
+    updBtn.addEventListener("click", (e) => {
+      e.stopImmediatePropagation();
+      updOv.classList.remove("hidden");
+      setTimeout(() => updOv.classList.add("hidden"), 2100);
+    }, true);
+    updOv.addEventListener("click", () => updOv.classList.add("hidden"));
+  }
+
+  const crashSel = document.getElementById("crash-policy");
+  const crashSheet = document.getElementById("sheet-crash-policy");
+  if (crashSel && crashSheet) {
+    crashSel.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      crashSheet.classList.remove("hidden");
+    });
+    crashSel.addEventListener("click", (e) => {
+      e.preventDefault();
+      crashSheet.classList.remove("hidden");
+    });
+    document.getElementById("btn-close-crash")?.addEventListener("click", () => crashSheet.classList.add("hidden"));
+    crashSheet.addEventListener("click", (e) => { if (e.target === crashSheet) crashSheet.classList.add("hidden"); });
+    crashSheet.querySelectorAll("[data-crash]").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        crashSel.value = opt.dataset.crash;
+        localStorage.setItem("nayzxy_crash_policy", opt.dataset.crash);
+        crashSheet.querySelectorAll("[data-crash]").forEach((b) => {
+          const ic = b.querySelector("i");
+          if (ic) ic.remove();
+        });
+        opt.insertAdjacentHTML("beforeend", ' <i class="fa-solid fa-check"></i>');
+        crashSheet.classList.add("hidden");
+      });
+    });
+  }
+
+  // Trigger extra bright glow pulse on QRIS card when Support opens
+  const supBtn = document.getElementById("btn-open-support");
+  supBtn?.addEventListener("click", () => {
+    const card = document.querySelector(".nx-qris-glow-card");
+    if (card) {
+      card.classList.remove("pulse-glow");
+      void card.offsetWidth;
+      card.classList.add("pulse-glow");
+    }
+  });
+});

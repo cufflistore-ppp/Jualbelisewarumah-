@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1b2e68">
+  <meta name="theme-color" content="#0b0e14">
   <title>Poster Creator — NAYZXY</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
@@ -13,46 +13,114 @@
 <body>
   <div class="app-shell">
     <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
-    
-  <header class="page-header">
-    <div class="page-title-wrap">
-      <a href="account.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
-      <h1 class="page-title">Poster Creator</h1>
+
+    <header class="page-header">
+      <div class="page-title-wrap">
+        <a href="account.html" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></a>
+        <h1 class="page-title" style="font-size:1.15rem;">Poster <span id="poster-mode-label">Musik</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-shuffle-layout" class="icon-btn" title="Acak"><i class="fa-solid fa-shuffle"></i></button>
+        <button id="btn-save-poster" class="btn-primary" style="padding:9px 16px;">Simpan</button>
+      </div>
+    </header>
+
+    <!-- Mode Poster: Musik / Buku / Film -->
+    <div class="segmented-bar mb-2" id="poster-cat-tabs">
+      <button class="seg-btn active" data-cat="Musik"><i class="fa-solid fa-music"></i> Musik</button>
+      <button class="seg-btn" data-cat="Buku"><i class="fa-solid fa-book-open"></i> Buku</button>
+      <button class="seg-btn" data-cat="Film"><i class="fa-solid fa-clapperboard"></i> Film</button>
     </div>
-    <span id="poster-counter" class="status-badge">0 / 6 item</span>
-  </header>
 
-  <div class="poster-canvas-wrap">
-    <canvas id="poster-canvas" width="720" height="960"></canvas>
-  </div>
-
-  <div class="card mb-2">
-    <label class="muted" style="font-size:0.78rem;">Judul Poster</label>
-    <input id="poster-title-input" class="input-box mb-1" value="Koleksi Favoritku">
-    <label class="muted" style="font-size:0.78rem;">Warna Utama</label>
-    <input id="poster-bg-color" type="color" value="#1e3a8a" style="width:100%;height:38px;border:none;border-radius:10px;background:transparent;">
-  </div>
-
-  <div class="card mb-2">
-    <div class="flex-row mb-1">
-      <select id="new-item-type" class="input-box" style="width:auto;">
-        <option>Musik</option><option>Buku</option><option>Film</option>
+    <!-- Ratio + Counter -->
+    <div class="flex-between mb-1">
+      <select id="poster-ratio" class="input-box" style="width:auto;padding:6px 12px;font-size:0.78rem;">
+        <option value="story">9:16 Story</option>
+        <option value="feed">4:5 Feed</option>
+        <option value="square">1:1 Square</option>
       </select>
-      <input id="new-item-title" class="input-box" style="flex:1;" placeholder="Tambah judul konten...">
-      <button id="btn-add-item" class="btn-primary">Tambah</button>
+      <span id="poster-counter" class="status-badge">0 / 6 item</span>
     </div>
-    <div id="poster-items-list" class="list-stack"></div>
-  </div>
 
-  <div class="flex-row">
-    <button class="btn-primary" data-export="png"><i class="fa-solid fa-download"></i> PNG</button>
-    <button class="btn-ghost" data-export="jpg"><i class="fa-solid fa-download"></i> JPG</button>
-    <button class="btn-ghost" data-export="webp"><i class="fa-solid fa-download"></i> WebP</button>
-  </div>
+    <div class="poster-canvas-wrap">
+      <canvas id="poster-canvas" width="720" height="1280"></canvas>
+    </div>
 
+    <!-- Bottom Tool Tabs (matching video reference) -->
+    <div class="chip-row mb-2" id="poster-tool-tabs">
+      <button class="chip active" data-tool="susunan"><i class="fa-solid fa-table-cells"></i> Susunan</button>
+      <button class="chip" data-tool="latar"><i class="fa-solid fa-image"></i> Latar</button>
+      <button class="chip" data-tool="kaca"><i class="fa-solid fa-layer-group"></i> Kaca</button>
+      <button class="chip" data-tool="teks"><i class="fa-solid fa-font"></i> Teks</button>
+      <button class="chip" data-tool="stiker"><i class="fa-solid fa-certificate"></i> Stiker</button>
+      <button class="chip" data-tool="konten"><i class="fa-solid fa-list"></i> Konten</button>
+    </div>
+
+    <!-- Tool Panels -->
+    <div id="tool-susunan" class="card mb-2">
+      <div class="muted mb-1" style="font-size:0.75rem;font-weight:700;">Gaya siap</div>
+      <div class="chip-row mb-2" id="preset-row"></div>
+      <div class="muted mb-1" style="font-size:0.75rem;font-weight:700;">Susunan kartu</div>
+      <div class="chip-row" id="layout-row"></div>
+    </div>
+
+    <div id="tool-latar" class="card mb-2 hidden">
+      <label class="pill-btn mb-2" style="width:100%;">
+        <i class="fa-solid fa-upload"></i> Pilih Foto Latar Belakang
+        <input id="poster-bg-file" type="file" accept="image/*" hidden>
+      </label>
+      <div class="flex-between mb-1"><span style="font-size:0.8rem;">Gelapkan</span><span id="val-darken" class="muted">35%</span></div>
+      <input id="poster-bg-darken" type="range" min="0" max="0.85" step="0.05" value="0.35" class="range-slider mb-2" style="width:100%;">
+      <div class="flex-between mb-1"><span style="font-size:0.8rem;">Buram (Blur)</span><span id="val-blur" class="muted">0px</span></div>
+      <input id="poster-bg-blur" type="range" min="0" max="20" step="1" value="0" class="range-slider" style="width:100%;">
+    </div>
+
+    <div id="tool-kaca" class="card mb-2 hidden">
+      <div class="chip-row mb-2" id="glass-type-row">
+        <button class="chip active" data-glass="kristal">Kristal</button>
+        <button class="chip" data-glass="es">Es / Frost</button>
+      </div>
+      <div class="flex-between mb-1"><span style="font-size:0.8rem;">Transparansi Kaca</span></div>
+      <input id="poster-glass-alpha" type="range" min="0.08" max="0.45" step="0.02" value="0.18" class="range-slider" style="width:100%;">
+    </div>
+
+    <div id="tool-teks" class="card mb-2 hidden">
+      <label class="muted" style="font-size:0.75rem;">Judul Poster</label>
+      <input id="poster-title-input" class="input-box mb-1" value="Koleksi Favoritku">
+      <label class="muted" style="font-size:0.75rem;">Subjudul</label>
+      <input id="poster-sub-input" class="input-box" value="Pilihan Terbaik 2026">
+    </div>
+
+    <div id="tool-stiker" class="card mb-2 hidden">
+      <div class="chip-row mb-2" id="sticker-preset-row">
+        <button class="chip" data-sticker="none">Tanpa Stiker</button>
+        <button class="chip" data-sticker="fa-star">Bintang</button>
+        <button class="chip" data-sticker="fa-compact-disc">Piringan</button>
+        <button class="chip" data-sticker="fa-fire">Api</button>
+      </div>
+      <label class="pill-btn" style="width:100%;">
+        <i class="fa-solid fa-plus"></i> Tambah Stiker dari Foto
+        <input id="poster-sticker-file" type="file" accept="image/*" hidden>
+      </label>
+    </div>
+
+    <div id="tool-konten" class="card mb-2 hidden">
+      <div class="flex-row mb-1">
+        <input id="new-item-title" class="input-box" style="flex:1;" placeholder="Tambah judul konten...">
+        <button id="btn-add-item" class="btn-primary">Tambah</button>
+      </div>
+      <div id="poster-items-list" class="list-stack"></div>
+    </div>
+
+    <div class="flex-row">
+      <button class="btn-primary" data-export="png" style="flex:1;"><i class="fa-solid fa-download"></i> PNG</button>
+      <button class="btn-ghost" data-export="jpg" style="flex:1;"><i class="fa-solid fa-download"></i> JPG</button>
+      <button class="btn-ghost" data-export="webp" style="flex:1;"><i class="fa-solid fa-download"></i> WebP</button>
+    </div>
   </div>
   <script type="module">
-    import { initPosterEditor } from "./poster-editor.js"; initPosterEditor();
+    import { initPosterEditor } from "./poster-editor.js";
+    initPosterEditor();
   </script>
 </body>
 </html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pengaturan — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="account.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Pengaturan</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <div class="card mb-2 flex-between" style="gap:14px;">
+      <img data-nayzxy-logo src="nayzxy-blue.png" alt="Logo NAYZXY" style="width:58px;height:58px;border-radius:16px;background:#000;object-fit:cover;flex-shrink:0;">
+      <div id="profile-status" style="flex:1;"></div>
+    </div>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Aplikasi &amp; Pengalaman</div>
+      <div class="nx-set-group">
+        <a href="profile.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-user"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Profil</div><div class="nx-set-sub">Nama, username, foto profil &amp; privasi</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+        <a href="data-settings.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-database"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Data</div><div class="nx-set-sub">Penyimpanan, cache, cadangan &amp; riwayat</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+        <a href="general-settings.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-sliders"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Umum</div><div class="nx-set-sub">Bahasa, lagu eksplisit, video, rilis &amp; playlist</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+        <a href="playback-settings.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-music"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Pemutaran</div><div class="nx-set-sub">Kualitas, Equalizer, DAC USB &amp; jam tidur</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+        <a href="lyrics-settings.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-comment-dots"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Lirik</div><div class="nx-set-sub">Gaya Baris/Chat, Duet, ukuran &amp; layar kunci</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+        <a href="dynamic-island.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-mobile-screen"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Dynamic Island dan widget</div><div class="nx-set-sub">Kapsul melayang, gaya kaca &amp; widget layar utama</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+        <a href="performance.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-gauge-high"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Performa</div><div class="nx-set-sub">Mode hemat/seimbang/maksimal &amp; tes FPS</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2 class="section-title">Pilih Logo NAYZXY (11 Varian Bawaan)</h2></div>
+      <div id="logo-grid" class="logo-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Tema Tampilan (13 Gaya)</h2>
+        <button id="btn-reset-appearance" class="see-all" style="border:none;background:transparent;cursor:pointer;">Reset</button>
+      </div>
+      <div id="theme-grid" class="theme-grid"></div>
+
+      <div id="custom-color-card" class="card mt-2">
+        <div class="flex-between mb-1">
+          <span><i class="fa-solid fa-palette"></i> <strong>Edit Warna Tampilan</strong></span>
+          <button type="button" id="btn-reset-colors" class="see-all" style="border:none;background:transparent;cursor:pointer;">Reset Warna</button>
+        </div>
+        <small class="muted" style="display:block;margin-bottom:10px;font-size:0.76rem;">Tersimpan khusus di akun kamu saja — tidak mengubah tampilan akun lain atau pengguna baru.</small>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+          <label class="nx-color-pick"><span>Warna Aksen</span><input id="pick-accent" type="color" value="#58a6ff"></label>
+          <label class="nx-color-pick"><span>Warna Teks</span><input id="pick-text" type="color" value="#ffffff"></label>
+          <label class="nx-color-pick"><span>Latar Atas</span><input id="pick-bg-start" type="color" value="#1b2e68"></label>
+          <label class="nx-color-pick"><span>Latar Bawah</span><input id="pick-bg-end" type="color" value="#0b1020"></label>
+        </div>
+      </div>
+      <div class="card mt-2">
+        <label class="flex-between mb-1"><span><i class="fa-solid fa-image"></i> Background Layar Belakang (Foto / GIF / Video)</span></label>
+        <input id="bg-upload" type="file" accept="image/*,video/*" class="input-box">
+        <label class="flex-between mt-2"><span>Kecerahan Background</span></label>
+        <input id="set-brightness" type="range" min="0.25" max="1.2" step="0.05" class="range-slider" style="width:100%;">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2 class="section-title">Status Server Pterodactyl</h2></div>
+      <div class="card">
+        <div id="server-status" class="mb-1"></div>
+        <small class="muted">Ubah <code>SERVER_URL</code> di <code>config.js</code> untuk menyambungkan Node.js Gateway &amp; Python <code>ytmusicapi</code>.</small>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2 class="section-title">Lainnya</h2></div>
+      <div class="list-stack">
+        <label class="list-row"><i class="fa-solid fa-bolt"></i><div class="list-meta"><div class="title">Kurangi Animasi</div><div class="sub">Hemat baterai &amp; lebih ringan</div></div><input id="set-reduced-motion" type="checkbox"></label>
+        <button id="btn-notif-perm" class="list-row" style="width:100%;text-align:left;"><i class="fa-regular fa-bell"></i><div class="list-meta"><div class="title">Izin Notifikasi</div><div class="sub">Aktifkan notifikasi browser / PWA</div></div><i class="fa-solid fa-chevron-right muted"></i></button>
+        <a href="info.html" class="list-row"><i class="fa-solid fa-circle-info"></i><div class="list-meta"><div class="title">Info NAYZXY</div><div class="sub">RAFYAN.DEV, QRIS Dukung &amp; Laporkan masalah</div></div><i class="fa-solid fa-chevron-right muted"></i></a>
+      </div>
+    </section>
+  </div>
+  <script type="module">
+    import { initAccountPage } from "./account.js";
+    initAccountPage();
+  </script>
+</body>
+</html>

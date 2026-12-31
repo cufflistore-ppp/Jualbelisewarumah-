@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1b2e68">
-  <title>Masuk (Opsional) — NAYZXY</title>
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Masuk — NAYZXY</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -13,30 +15,30 @@
 <body>
   <div class="app-shell">
     <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
-    
-      <header class="page-header">
-        <div class="page-title-wrap">
-          <a href="index.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
-          <h1 class="page-title">Masuk (Opsional)</h1>
-        </div>
-      </header>
-      <div class="card" style="max-width:440px;margin:16px auto;">
-        <div style="text-align:center;margin-bottom:14px;">
-          <img data-nayzxy-logo src="nayzxy-blue.png" alt="NAYZXY" style="width:76px;height:76px;border-radius:20px;margin:0 auto 10px;background:#000;">
-          <p class="muted" style="font-size:0.84rem;">Login tidak wajib. Masuk hanya jika ingin sinkronisasi tema, logo, favorit &amp; riwayat ke cloud.</p>
-        </div>
-        <form id="auth-form">
-          <input id="auth-email" class="input-box mb-1" type="email" placeholder="Email" required>
-          <input id="auth-password" class="input-box mb-2" type="password" placeholder="Password (min 6 karakter)" required>
-          <button type="submit" class="btn-primary" style="width:100%;">Masuk (Opsional)</button>
-        </form>
-        <button id="btn-google" class="btn-ghost mt-1" style="width:100%;"><i class="fa-brands fa-google"></i> Lanjutkan dengan Google</button>
-        <a href="index.html" class="btn-ghost mt-1" style="width:100%;">Lewati — Masuk Tanpa Login</a>
-      </div>
-    
+
+    <header class="page-header nx-center-header">
+      <a href="account.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Masuk</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <div class="card" style="max-width:420px;margin:28px auto;padding:28px 22px;text-align:center;">
+      <img data-nayzxy-logo src="nayzxy-blue.png" alt="NAYZXY" style="width:84px;height:84px;border-radius:22px;margin:0 auto 14px;background:#000;box-shadow:0 12px 28px rgba(0,0,0,0.35);">
+      <h2 style="margin:0 0 6px;font-size:1.35rem;font-weight:800;">NAYZXY</h2>
+      <p class="muted" style="font-size:0.86rem;line-height:1.45;margin:0 0 22px;">Login tidak wajib. Masuk dengan Google hanya jika ingin sinkronisasi tema, logo, streak, favorit &amp; riwayat ke cloud.</p>
+
+      <button id="btn-google" type="button" style="width:100%;height:48px;border-radius:999px;border:1px solid rgba(0,0,0,0.12);background:#ffffff;color:#1f2937;font-size:0.95rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.18);">
+        <svg width="20" height="20" viewBox="0 0 48 48" style="vertical-align:middle;margin-right:10px;flex-shrink:0;" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Lanjutkan dengan Google
+      </button>
+
+      <a href="index.html" class="btn-ghost mt-2" style="width:100%;display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:999px;">
+        Lewati — Masuk Tanpa Login
+      </a>
+    </div>
   </div>
   <script type="module">
-    import { initAuthPage } from "./auth.js"; initAuthPage("login");
+    import { initAuthPage } from "./auth.js";
+    initAuthPage();
   </script>
 </body>
 </html>

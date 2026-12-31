@@ -103,9 +103,7 @@
         </select>
       </div>
     </div>
-    <p class="info-footnote mb-2">Laporan berisi model perangkat/HP, versi browser/OS, akun aktif (jika login), dan teks masalah — dikirim ke raffliraffli649@gmail.com.</p>
-
-    <!-- Lisensi & Situs -->
+<!-- Lisensi & Situs -->
     <div class="info-group-card mb-1">
       <button id="btn-open-license" class="info-row">
         <span class="info-row-icon"><i class="fa-solid fa-layer-group"></i></span>
@@ -181,5 +179,22 @@
     import { initInfoPage } from "./info.js";
     initInfoPage();
   </script>
+
+  <div id="nx-update-overlay" class="nx-update-overlay hidden">
+    <div class="nx-update-toast">
+      <i class="fa-solid fa-check"></i>
+      <div id="nx-update-msg">Belum ada versi baru.<br>Kamu memakai 5.0.6.</div>
+    </div>
+  </div>
+
+  <div id="sheet-crash-policy" class="nx-sheet-backdrop hidden">
+    <div class="nx-sheet">
+      <div class="nx-sheet-title">Laporan crash</div>
+      <button type="button" class="nx-sheet-opt" data-crash="always">Selalu kirim <i class="fa-solid fa-check"></i></button>
+      <button type="button" class="nx-sheet-opt" data-crash="ask">Tanya dulu</button>
+      <button type="button" class="nx-sheet-opt" data-crash="never">Jangan kirim</button>
+      <button type="button" class="nx-sheet-cancel" id="btn-close-crash">Batal</button>
+    </div>
+  </div>
 </body>
 </html>

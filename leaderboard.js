@@ -1,7 +1,6 @@
 /* ============================================================
    NAYZXY — Leaderboard Controller (leaderboard.js)
-   Tab 1: Streak Terbanyak (api menyala bergoyang vs abu-abu)
-   Tab 2: Skor Game (sering main & skor tertinggi)
+   Podium Top 3 (mahkota emas #1, lencana #2 & #3) + list #4+
    ============================================================ */
 
 import { bootstrapPage } from "./app.js";
@@ -17,9 +16,7 @@ async function fetchLeaderboard(kind) {
     const db = getDbInstance();
     if (mods && db) {
       const snap = await mods.get(mods.ref(db, `public/leaderboard/${kind}`));
-      if (snap.exists()) {
-        return Object.values(snap.val());
-      }
+      if (snap.exists()) return Object.values(snap.val());
     }
   } catch (_) {}
   return [];
@@ -29,13 +26,16 @@ export async function initLeaderboardPage() {
   await bootstrapPage("home");
   renderStreakWidget("lb-streak-hero");
 
+  const podiumBox = document.getElementById("lb-podium");
   const listBox = document.getElementById("lb-list");
   const tabs = document.querySelectorAll("[data-lb-tab]");
+  const periodBtns = document.querySelectorAll("[data-lb-period]");
+  let activeTab = "games";
 
   async function loadTab(tab) {
-    listBox.innerHTML = `<div class="state-box"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat leaderboard...</p></div>`;
+    activeTab = tab;
     const user = getCurrentUser();
-    const myName = user ? (user.displayName || user.email?.split("@")[0] || "Kamu") : "Kamu (Mode Tamu)";
+    const myName = user ? (user.displayName || user.email?.split("@")[0] || "Kamu") : "Kamu (Tamu)";
     const myStreak = getStreakState();
     const myScore = readLocal("game_score", 0);
 
@@ -43,35 +43,61 @@ export async function initLeaderboardPage() {
     if (!rows.length) {
       rows = tab === "streak"
         ? [
-            { name: myName, streak: myStreak.count, activeToday: myStreak.activeToday, isMe: true },
-            { name: "Contoh Pemain 1 (Demo)", streak: 14, activeToday: true },
-            { name: "Contoh Pemain 2 (Demo)", streak: 7, activeToday: false }
+            { name: myName, streak: myStreak.count, activeToday: myStreak.activeToday },
+            { name: "Pemain Aurora", streak: 21, activeToday: true },
+            { name: "Pemain Langit", streak: 17, activeToday: true },
+            { name: "Pemain Senja", streak: 12, activeToday: false }
           ]
         : [
-            { name: myName, score: myScore, isMe: true },
-            { name: "Contoh Pemain 1 (Demo)", score: 120 },
-            { name: "Contoh Pemain 2 (Demo)", score: 85 }
+            { name: myName, score: myScore, streak: myStreak.count },
+            { name: "Aryaaa17", score: 3648, streak: 21 },
+            { name: "Champion", score: 3654, streak: 17 },
+            { name: "Bintang", score: 3602, streak: 12 },
+            { name: "Ethan", score: 3599, streak: 9 }
           ];
     }
 
     rows.sort((a, b) => (tab === "streak" ? (b.streak || 0) - (a.streak || 0) : (b.score || 0) - (a.score || 0)));
 
-    listBox.innerHTML = rows.map((r, i) => `
-      <div class="list-row">
-        <div class="lb-rank">${i + 1}</div>
-        <div class="list-meta">
-          <div class="title">${escapeHTML(r.name || "Pengguna")}</div>
-          <div class="sub">${tab === "streak"
-            ? (r.activeToday ? "Api menyala hari ini" : "Api padam — belum selesai 3x8 menit")
-            : "Total skor mini-game NAYZXY"}</div>
+    // Render Top 3 Podium (#2, #1, #3)
+    const order = [1, 0, 2];
+    const maxVal = Math.max(1, ...rows.map((r) => (tab === "streak" ? (r.streak || 0) : (r.score || 0))));
+    podiumBox.innerHTML = order.map((idx) => {
+      const r = rows[idx];
+      if (!r) return `<div></div>`;
+      const rank = idx + 1;
+      const val = tab === "streak" ? (r.streak || 0) : (r.score || 0);
+      const initial = escapeHTML((r.name || "U").slice(0, 1).toUpperCase());
+      return `
+        <div class="lb-pod rank-${rank}">
+          ${rank === 1 ? `<i class="fa-solid fa-crown lb-crown"></i>` : ""}
+          <div class="lb-avatar">${initial}<span class="lb-pos">${rank}</span></div>
+          <div class="lb-pod-name">${escapeHTML(r.name)}</div>
+          <div class="lb-pod-card">
+            <i class="fa-solid ${rank === 1 ? "fa-award" : "fa-shield-halved"}" style="color:${rank === 1 ? "#facc15" : rank === 2 ? "#60a5fa" : "#4ade80"};font-size:1.3rem;"></i>
+            <div class="lb-pod-val">${val.toLocaleString("id-ID")}</div>
+            <small>${tab === "streak" ? "hari" : "poin"}</small>
+          </div>
         </div>
-        <div class="lb-score">
-          ${tab === "streak"
-            ? `<i class="fa-solid fa-fire streak-flame sm ${r.activeToday ? "is-lit" : "is-dim"}"></i> ${r.streak || 0}`
-            : `<i class="fa-solid fa-trophy" style="color:#fbbf24;"></i> ${r.score || 0}`}
+      `;
+    }).join("");
+
+    // Render #4+
+    const rest = rows.slice(3);
+    listBox.innerHTML = rest.map((r, i) => {
+      const val = tab === "streak" ? (r.streak || 0) : (r.score || 0);
+      const pct = Math.max(8, Math.round((val / maxVal) * 100));
+      return `
+        <div class="list-row">
+          <div class="lb-rank">${i + 4}</div>
+          <div class="list-meta">
+            <div class="title">${escapeHTML(r.name)} ${r.streak ? `<span class="muted" style="font-size:0.72rem;"><i class="fa-solid fa-fire streak-flame sm is-lit"></i> ${r.streak}</span>` : ""}</div>
+            <div class="streak-track mt-1"><div class="streak-fill" style="width:${pct}%;background:rgba(255,255,255,0.75);"></div></div>
+          </div>
+          <div class="lb-score">${val.toLocaleString("id-ID")}</div>
         </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   tabs.forEach((btn) => {
@@ -81,5 +107,12 @@ export async function initLeaderboardPage() {
     });
   });
 
-  loadTab("streak");
+  periodBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      periodBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      loadTab(activeTab);
+    });
+  });
+
+  loadTab("games");
 }

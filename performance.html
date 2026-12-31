@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Performa — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="settings.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Performa</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <div class="nx-perf-hero">
+      <div class="flex-between" style="align-items:flex-start;">
+        <div>
+          <div id="perf-badge" class="nx-perf-kicker">OTOMATIS</div>
+          <div id="perf-mode-name" class="nx-perf-title">Seimbang</div>
+          <div class="nx-perf-sub">Disetel untuk perangkat ini.</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="nx-perf-score"><span id="perf-active-num">5</span><small>/9</small></div>
+          <div class="nx-perf-sub">efek</div>
+        </div>
+      </div>
+
+      <div id="perf-meter" class="nx-perf-meter">
+        <div class="nx-pm-col" data-idx="0"><span class="nx-pm-bar" style="height:26%;"></span><i class="fa-solid fa-droplet"></i></div>
+        <div class="nx-pm-col" data-idx="1"><span class="nx-pm-bar" style="height:32%;"></span><i class="fa-solid fa-layer-group"></i></div>
+        <div class="nx-pm-col" data-idx="2"><span class="nx-pm-bar" style="height:40%;"></span><i class="fa-regular fa-comment-dots"></i></div>
+        <div class="nx-pm-col on" data-idx="3"><span class="nx-pm-bar" style="height:50%;"></span><i class="fa-solid fa-circle-nodes"></i></div>
+        <div class="nx-pm-col on" data-idx="4"><span class="nx-pm-bar" style="height:60%;"></span><i class="fa-solid fa-wave-square"></i></div>
+        <div class="nx-pm-col" data-idx="5"><span class="nx-pm-bar" style="height:70%;"></span><i class="fa-solid fa-gauge-high"></i></div>
+        <div class="nx-pm-col on" data-idx="6"><span class="nx-pm-bar" style="height:80%;"></span><i class="fa-regular fa-image"></i></div>
+        <div class="nx-pm-col on" data-idx="7"><span class="nx-pm-bar" style="height:90%;"></span><i class="fa-solid fa-bolt"></i></div>
+        <div class="nx-pm-col on" data-idx="8"><span class="nx-pm-bar" style="height:100%;"></span><i class="fa-solid fa-video"></i></div>
+      </div>
+      <div id="perf-active-txt" class="nx-perf-sub mt-1">5 dari 9 efek aktif</div>
+    </div>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Mode</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-gauge-high"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Mode performa</div></div>
+          <select id="perf-mode-sel" class="nx-inline-select">
+            <option value="balanced">Otomatis &middot; Seimbang</option>
+            <option value="saver">Hemat daya</option>
+            <option value="high">Maksimal</option>
+            <option value="custom">Kustom</option>
+          </select>
+        </div>
+        <button type="button" id="btn-bench" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-mobile-screen"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Tes ponsel</div>
+            <div id="bench-res" class="nx-set-sub">Ketuk untuk uji kelancaran layar (FPS)</div>
+          </div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Rincian</div>
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-clone"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Kaca buram</div><div class="nx-set-sub">Efek blur pada panel &amp; navigasi</div></div>
+          <span class="nx-switch"><input id="pf-0" type="checkbox"><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-circle"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Lensa kaca</div><div class="nx-set-sub">Kilau refleksi Liquid Glass</div></div>
+          <span class="nx-switch"><input id="pf-1" type="checkbox"><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-comment-dots"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Blur baris lirik</div><div class="nx-set-sub">Kaburkan baris yang belum dinyanyikan</div></div>
+          <span class="nx-switch"><input id="pf-2" type="checkbox"><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-circle-play"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Sampul bergerak</div><div class="nx-set-sub">Animasi halus sampul &amp; latar</div></div>
+          <span class="nx-switch"><input id="pf-3" type="checkbox"><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Animasi halus</div><div class="nx-set-sub">Transisi kartu, modal &amp; pill navigasi</div></div>
+          <span class="nx-switch"><input id="pf-4" type="checkbox"><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-bolt"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Refresh rate tinggi</div><div class="nx-set-sub">Prioritaskan transisi 90/120 Hz jika didukung</div></div>
+          <span class="nx-switch"><input id="pf-5" type="checkbox"><span></span></span>
+        </label>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-image"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Kualitas gambar</div></div>
+          <select id="pf-img-q" class="nx-inline-select">
+            <option value="normal">Normal</option>
+            <option value="high">Tinggi</option>
+            <option value="eco">Hemat</option>
+          </select>
+        </div>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-download"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Muat layar lebih awal</div><div class="nx-set-sub">Pemutar dan lirik terbuka lebih cepat</div></div>
+          <span class="nx-switch"><input id="pf-7" type="checkbox"><span></span></span>
+        </label>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-video"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Kualitas video yang dibagikan</div></div>
+          <select id="pf-vid-q" class="nx-inline-select">
+            <option value="1080p">1080p</option>
+            <option value="720p">720p</option>
+            <option value="480p">480p</option>
+          </select>
+        </div>
+      </div>
+      <p class="nx-set-foot">Mengubah salah satu sakelar otomatis beralih ke mode Kustom.</p>
+    </section>
+  </div>
+  <script type="module" src="./performance.js"></script>
+</body>
+</html>

@@ -18,10 +18,10 @@ export async function initFirebase() {
   if (app) return { app, auth, db, storage };
   try {
     const [appMod, authMod, dbMod, storageMod] = await Promise.all([
-      import("https://www.gstatic.com/firebase10.12.5/firebase-app.js"),
-      import("https://www.gstatic.com/firebase10.12.5/firebase-auth.js"),
-      import("https://www.gstatic.com/firebase10.12.5/firebase-database.js"),
-      import("https://www.gstatic.com/firebase10.12.5/firebase-storage.js")
+      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js")
     ]);
     firebaseModules = { ...appMod, ...authMod, ...dbMod, ...storageMod };
     app = appMod.initializeApp(NAYZXY_CONFIG.FIREBASE);

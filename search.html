@@ -3,35 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1b2e68">
-  <title>Pencarian — NAYZXY</title>
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Tanya NAYZXY — NAYZXY</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell nx-ask-shell">
     <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
-    
-  <header class="page-header">
-    <div class="page-title-wrap">
-      <a href="index.html" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></a>
-      <h1 class="page-title">Pencarian</h1>
+
+    <header class="page-header nx-center-header">
+      <a href="index.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <div class="nx-ask-pill"><i class="fa-solid fa-circle-question"></i><span>Tanya NAYZXY</span></div>
+      <button type="button" id="btn-ask-reset" class="icon-btn" aria-label="Bersihkan obrolan"><i class="fa-solid fa-ellipsis"></i></button>
+    </header>
+
+    <div id="ask-hero" class="nx-ask-hero">
+      <h1 id="ask-greeting" class="nx-ask-title">Selamat datang.</h1>
+      <p class="nx-ask-sub">Ada yang bisa aku bantu?</p>
+
+      <div class="nx-set-label mt-2">COBA TANYA</div>
+      <div class="nx-ask-grid">
+        <button type="button" class="nx-ask-card" data-ask="Lagu apa yang sedang populer di NAYZXY?">
+          <span class="nx-ask-ico" style="background:#22c55e;"><i class="fa-solid fa-play"></i></span>
+          <span>Lagu apa ini?</span>
+        </button>
+        <button type="button" class="nx-ask-card" data-ask="Cara suka lagu dan simpan favorit di mana?">
+          <span class="nx-ask-ico" style="background:#ec4899;"><i class="fa-solid fa-heart"></i></span>
+          <span>Suka lagu ini</span>
+        </button>
+        <button type="button" class="nx-ask-card" data-ask="Cari playlist santai">
+          <span class="nx-ask-ico" style="background:#f59e0b;"><i class="fa-solid fa-list-ul"></i></span>
+          <span>Buat playlist santai</span>
+        </button>
+        <button type="button" class="nx-ask-card" data-ask="Di mana pengaturan timer tidur?">
+          <span class="nx-ask-ico" style="background:#6366f1;"><i class="fa-solid fa-moon"></i></span>
+          <span>Pasang timer tidur</span>
+        </button>
+        <button type="button" class="nx-ask-card" data-ask="Dynamic Island di mana?">
+          <span class="nx-ask-ico" style="background:#64748b;"><i class="fa-solid fa-mobile-screen"></i></span>
+          <span>Dynamic Island di mana?</span>
+        </button>
+        <button type="button" class="nx-ask-card" data-ask="Atur lirik di layar kunci di mana?">
+          <span class="nx-ask-ico" style="background:#f97316;"><i class="fa-regular fa-comment-dots"></i></span>
+          <span>Lirik di layar kunci</span>
+        </button>
+      </div>
     </div>
-  </header>
 
-  <form id="global-search-form" class="mb-2">
-    <input id="global-search-input" class="input-box" type="search" placeholder="Cari lagu, buku, komik, film, atau anime..." autofocus>
-  </form>
-  <div id="search-history" class="mb-2"></div>
-  <div id="search-results">
-    <div class="state-box"><i class="fa-solid fa-magnifying-glass"></i><p>Ketik kata kunci untuk mencari di semua katalog sekaligus.</p></div>
-  </div>
+    <div id="search-results" class="nx-ask-thread"></div>
 
+    <div class="nx-ask-bar">
+      <input id="search-input" type="search" placeholder="Tanya atau suruh sesuatu" autocomplete="off">
+      <button type="button" id="btn-ask-send" class="nx-ask-send" aria-label="Kirim"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
   </div>
   <script type="module">
-    import { initSearchPage } from "./search.js"; initSearchPage();
+    import { initSearchPage } from "./search.js";
+    initSearchPage();
   </script>
 </body>
 </html>

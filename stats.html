@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Statistik — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header">
+      <div class="page-title-wrap">
+        <a href="account.html" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></a>
+        <h1 class="page-title" style="font-size:1.3rem;">Statistik</h1>
+      </div>
+      <div class="header-actions">
+        <a href="leaderboard.html" id="stats-streak-pill" class="status-badge"><i class="fa-solid fa-fire streak-flame sm is-dim"></i> 0</a>
+      </div>
+    </header>
+
+    <div class="segmented-bar mb-2" id="stats-range-tabs">
+      <button class="seg-btn" data-range="hari">Hari</button>
+      <button class="seg-btn active" data-range="pekan">Pekan</button>
+      <button class="seg-btn" data-range="bulan">Bulan</button>
+      <button class="seg-btn" data-range="tahun">Tahun</button>
+    </div>
+
+    <section class="card mb-2">
+      <div class="muted" style="font-size:0.78rem;text-align:center;" id="stats-period-label">Pekan ini</div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-top:10px;">
+        <span id="stats-total-min" style="font-size:2.7rem;font-weight:800;line-height:1;">0</span>
+        <span class="muted" style="font-size:0.9rem;">menit aktivitas</span>
+      </div>
+      <div id="stats-sub-time" class="muted mb-2" style="font-size:0.8rem;">0 j 0 mnt</div>
+
+      <div class="stats-chart-wrap" id="stats-bar-chart"></div>
+      <div class="stats-avg-line"><span class="dash"></span> Rata-rata harian</div>
+
+      <div class="stats-kpi-row mt-2">
+        <div><strong id="kpi-music">0</strong><small>Musik</small></div>
+        <div><strong id="kpi-book">0</strong><small>Buku</small></div>
+        <div><strong id="kpi-film">0</strong><small>Film</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="flex-between mb-2">
+        <h2 class="section-title">Paling sering</h2>
+        <span class="muted" style="font-size:0.76rem;">Riwayat kamu</span>
+      </div>
+      <div class="segmented-bar mb-2" id="stats-type-tabs">
+        <button class="seg-btn active" data-type="music">Lagu</button>
+        <button class="seg-btn" data-type="book">Buku</button>
+        <button class="seg-btn" data-type="film">Film</button>
+      </div>
+      <div id="stats-podium" class="podium-row mb-2"></div>
+      <div id="stats-more-list" class="list-stack"></div>
+    </section>
+  </div>
+  <script type="module">
+    import { initStatsPage } from "./stats.js";
+    initStatsPage();
+  </script>
+</body>
+</html>

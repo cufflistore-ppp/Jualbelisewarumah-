@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Kilas Balik — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header">
+      <div class="page-title-wrap">
+        <a href="account.html" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></a>
+        <h1 class="page-title" style="font-size:1.3rem;">Kilas balik</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-share-recap" class="icon-btn" aria-label="Bagikan"><i class="fa-solid fa-share-nodes"></i></button>
+      </div>
+    </header>
+
+    <div class="segmented-bar mb-2" id="recap-tabs">
+      <button class="seg-btn" data-p="bulan">Bulan</button>
+      <button class="seg-btn active" data-p="kuartal">Kuartal</button>
+      <button class="seg-btn" data-p="tahun">Tahun</button>
+      <button class="seg-btn" data-p="semua">Semua</button>
+    </div>
+
+    <section class="recap-hero mb-2">
+      <div class="flex-between mb-1">
+        <div class="flex-row">
+          <img data-nayzxy-logo src="nayzxy-blue.png" alt="NAYZXY" style="width:44px;height:44px;border-radius:50%;border:2px solid #111;background:#000;">
+          <div>
+            <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.06em;">KILAS BALIK</div>
+            <div id="recap-user-label" style="font-size:0.84rem;font-weight:700;">Okt–Des 2026</div>
+          </div>
+        </div>
+        <span id="recap-streak-badge" class="recap-streak"><i class="fa-solid fa-fire"></i> 0</span>
+      </div>
+      <div id="recap-total-min" style="font-size:3.2rem;font-weight:900;line-height:1.05;margin:14px 0 4px;">0</div>
+      <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.08em;">MENIT AKTIVITAS</div>
+      <div class="recap-kpis">
+        <div><strong id="recap-music">0</strong><span>lagu</span></div>
+        <div><strong id="recap-book">0</strong><span>buku</span></div>
+        <div><strong id="recap-film">0</strong><span>film</span></div>
+      </div>
+      <button id="btn-play-story" class="recap-play-btn mt-2"><i class="fa-solid fa-play"></i> Putar ceritanya</button>
+    </section>
+
+    <h2 class="section-title mb-1">Momen</h2>
+    <div id="recap-moments" class="moments-list"></div>
+  </div>
+
+  <!-- Modal Story Slideshow -->
+  <div id="modal-story" class="modal-backdrop">
+    <div class="modal-card" style="text-align:center;">
+      <div class="flex-between mb-1">
+        <strong>Cerita Kilas Balik</strong>
+        <button class="icon-btn" id="btn-close-story"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="story-slide" class="card mb-2" style="padding:28px 18px;"></div>
+      <button id="btn-next-story" class="btn-primary" style="width:100%;">Berikutnya <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initRecapPage } from "./recap.js";
+    initRecapPage();
+  </script>
+</body>
+</html>

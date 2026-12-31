@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pemutaran — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="settings.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Pemutaran</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group p-pad">
+        <div class="flex-between mb-1">
+          <span style="font-weight:700;font-size:0.95rem;">Kualitas</span>
+          <span id="pb-quality-label" class="muted" style="font-size:0.85rem;">Jernih</span>
+        </div>
+        <div class="nx-quality-grid">
+          <button type="button" class="nx-q-card" data-quality="hemat">
+            <div class="nx-q-bars"><span></span><span></span><span></span></div>
+            <div class="nx-q-name">Hemat</div>
+          </button>
+          <button type="button" class="nx-q-card" data-quality="seimbang">
+            <div class="nx-q-bars"><span class="m"></span><span class="t"></span><span class="m"></span></div>
+            <div class="nx-q-name">Seimbang</div>
+          </button>
+          <button type="button" class="nx-q-card active" data-quality="jernih">
+            <div class="nx-q-bars"><span class="m"></span><span class="h"></span><span class="m2"></span></div>
+            <div class="nx-q-name">Jernih</div>
+          </button>
+          <button type="button" class="nx-q-card" data-quality="hifi">
+            <div class="nx-q-bars"><span class="h"></span><span class="t"></span><span class="h"></span></div>
+            <div class="nx-q-name">Hi-Fi</div>
+          </button>
+        </div>
+        <div id="pb-quality-desc" class="muted mt-2" style="font-size:0.82rem;">Tinggi di Wi-Fi dan data seluler</div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <button type="button" id="btn-pb-custom" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-sliders"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Kustom</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Selama diputar</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-shuffle"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Di antara lagu</div></div>
+          <select id="pb-gap" class="nx-inline-select">
+            <option value="langsung">Langsung</option>
+            <option value="cf3">Crossfade 3 dtk</option>
+            <option value="cf6">Crossfade 6 dtk</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-list-check"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Lagu yang sudah menunggu</div></div>
+          <select id="pb-queue-mode" class="nx-inline-select">
+            <option value="move">Pindahkan</option>
+            <option value="keep">Pertahankan</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-repeat"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Urutan acak</div></div>
+          <select id="pb-shuffle" class="nx-inline-select">
+            <option value="smart">Acak pintar</option>
+            <option value="full">Acak penuh</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Suara keluar</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-volume-high"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Sekarang lewat</div>
+            <div class="nx-set-sub">16-bit &middot; 48 kHz &middot; Speaker perangkat</div>
+          </div>
+        </div>
+        <button type="button" id="btn-open-eq" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-wave-square"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Equalizer</div></div>
+          <span id="pb-eq-label" class="nx-accent-val">Normal</span>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-volume-low"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Kenyaringan lagu</div></div>
+          <select id="pb-loudness" class="nx-inline-select">
+            <option value="orig">Asli tiap lagu</option>
+            <option value="norm">Normalisasi</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-music"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Presisi</div></div>
+          <select id="pb-bit" class="nx-inline-select">
+            <option value="16">16-bit</option>
+            <option value="24">24-bit</option>
+            <option value="32">32-bit float</option>
+          </select>
+        </div>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-brands fa-usb"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Utamakan DAC USB</div>
+            <div class="nx-set-sub">Dipakai begitu tersambung</div>
+          </div>
+          <span class="nx-switch"><input id="pb-dac" type="checkbox"><span></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Musik mulai</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-play"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Saat aplikasi dibuka</div></div>
+          <select id="pb-on-open" class="nx-inline-select">
+            <option value="resume">Lanjutkan antrean</option>
+            <option value="stay">Diam</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-brands fa-bluetooth-b"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Saat Bluetooth tersambung</div></div>
+          <select id="pb-on-bt" class="nx-inline-select">
+            <option value="wait">Tunggu</option>
+            <option value="play">Langsung putar</option>
+          </select>
+        </div>
+        <button type="button" id="btn-morning" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-sun"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Musik pagi</div></div>
+          <span id="pb-morning-val" class="muted" style="font-size:0.82rem;">Belum ada</span>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+        <button type="button" id="btn-routine" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-calendar-day"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Rutinitas</div></div>
+          <span class="muted" style="font-size:0.82rem;">Belum ada</span>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Musik berhenti</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-rotate-right"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Saat antrean habis</div></div>
+          <select id="pb-on-end" class="nx-inline-select">
+            <option value="radio">Lanjut lagu sejenis</option>
+            <option value="stop">Berhenti</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-pause"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Saat aplikasi lain bersuara</div></div>
+          <select id="pb-on-duck" class="nx-inline-select">
+            <option value="pause">Jeda</option>
+            <option value="duck">Kecilkan</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-expand"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Saat layar penuh</div>
+            <div class="nx-set-sub">Turunkan volume NAYZXY</div>
+          </div>
+          <select id="pb-on-fs" class="nx-inline-select">
+            <option value="off">Mati</option>
+            <option value="dim">Turunkan 50%</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-xmark"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Saat aplikasi ditutup</div></div>
+          <select id="pb-on-close" class="nx-inline-select">
+            <option value="keep">Tetap putar</option>
+            <option value="stop">Hentikan</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-moon"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Jam tidur</div></div>
+          <select id="pb-sleep" class="nx-inline-select">
+            <option value="0">Mati</option>
+            <option value="15">15 menit</option>
+            <option value="30">30 menit</option>
+            <option value="45">45 menit</option>
+            <option value="60">60 menit</option>
+          </select>
+        </div>
+      </div>
+      <p class="nx-set-foot">Pilih Tetap putar agar musik tidak berhenti saat main game.</p>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <button type="button" id="btn-battery-opt" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-battery-three-quarters"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Bebaskan dari hemat baterai</div>
+            <div class="nx-set-sub">Agar musik tidak berhenti sendiri</div>
+          </div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div id="eq-modal" class="nx-modal hidden">
+    <div class="nx-modal-card">
+      <div class="flex-between mb-2">
+        <strong style="font-size:1.05rem;">Equalizer</strong>
+        <button type="button" id="btn-close-eq" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="segmented-bar" id="eq-presets">
+        <button type="button" class="seg-btn active" data-eq="Normal">Normal</button>
+        <button type="button" class="seg-btn" data-eq="Bass">Bass</button>
+        <button type="button" class="seg-btn" data-eq="Vokal">Vokal</button>
+        <button type="button" class="seg-btn" data-eq="Rock">Rock</button>
+      </div>
+      <div class="nx-eq-bands">
+        <label><span>60 Hz</span><input type="range" min="-10" max="10" value="0" data-band="0"></label>
+        <label><span>230 Hz</span><input type="range" min="-10" max="10" value="0" data-band="1"></label>
+        <label><span>910 Hz</span><input type="range" min="-10" max="10" value="0" data-band="2"></label>
+        <label><span>3.6 kHz</span><input type="range" min="-10" max="10" value="0" data-band="3"></label>
+        <label><span>14 kHz</span><input type="range" min="-10" max="10" value="0" data-band="4"></label>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./playback-settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Umum — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="settings.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Umum</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Bahasa</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-language"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Bahasa menu</div></div>
+          <select id="gen-lang" class="nx-inline-select">
+            <option value="auto">Ikuti ponsel</option>
+            <option value="id">Indonesia</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-globe"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Musik ikut negara ponsel</div>
+            <div class="nx-set-sub">Judul dan saran dari YouTube Music</div>
+          </div>
+          <span class="nx-switch"><input id="gen-country" type="checkbox" checked><span></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Yang tampil</div>
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-square"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Sembunyikan lagu eksplisit</div></div>
+          <span class="nx-switch"><input id="gen-explicit" type="checkbox"><span></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Video</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-video"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Video di daftar</div></div>
+          <select id="gen-video-list" class="nx-inline-select">
+            <option value="hide">Tidak di Cari</option>
+            <option value="show">Tampilkan</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-clapperboard"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Video musik</div>
+            <div class="nx-set-sub" style="color:#d4c85c;">Langsung dari hasil Video</div>
+          </div>
+          <select id="gen-mv" class="nx-inline-select">
+            <option value="video">Video</option>
+            <option value="audio">Audio saja</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Kabar rilis</div>
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Pantau rilis baru</div>
+            <div class="nx-set-sub">Dari artis yang kamu ikuti dan sering kamu putar</div>
+          </div>
+          <span class="nx-switch"><input id="gen-track" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-bell"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Beri tahu saat ada rilis baru</div></div>
+          <span class="nx-switch"><input id="gen-notify" type="checkbox" checked><span></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Playlist</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-list-ol"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Letak lagu yang ditambahkan</div></div>
+          <select id="gen-pl-pos" class="nx-inline-select">
+            <option value="top">Di atas</option>
+            <option value="bottom">Di bawah</option>
+          </select>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="module">
+    import { bootstrapPage, showToast } from "./app.js";
+    const KEY = "nayzxy_general_prefs_v1";
+    await bootstrapPage("settings");
+    let p = {};
+    try { p = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+    const bind = (id, key, isChk) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (isChk) {
+        if (key in p) el.checked = !!p[key];
+        el.addEventListener("change", () => { p[key] = el.checked; localStorage.setItem(KEY, JSON.stringify(p)); showToast("Disimpan"); });
+      } else {
+        if (key in p) el.value = p[key];
+        el.addEventListener("change", () => { p[key] = el.value; localStorage.setItem(KEY, JSON.stringify(p)); showToast("Disimpan"); });
+      }
+    };
+    bind("gen-lang", "lang", false);
+    bind("gen-country", "country", true);
+    bind("gen-explicit", "explicit", true);
+    bind("gen-video-list", "videoList", false);
+    bind("gen-mv", "mv", false);
+    bind("gen-track", "track", true);
+    bind("gen-notify", "notify", true);
+    bind("gen-pl-pos", "plPos", false);
+  </script>
+</body>
+</html>

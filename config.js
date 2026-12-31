@@ -44,7 +44,10 @@ export const NAYZXY_CONFIG = {
     { id: "red",       name: "Crimson",        file: "nayzxy-red.png" },
     { id: "orange",    name: "Sunset Amber",   file: "nayzxy-orange.png" },
     { id: "bronze",    name: "Royal Bronze",   file: "nayzxy-bronze.png" },
-    { id: "silver",    name: "Silver Mono",    file: "nayzxy-silver.png" }
+    { id: "silver",    name: "Silver Mono",    file: "nayzxy-silver.png" },
+    { id: "purple",    name: "Neon Purple",    file: "nayzxy-purple.png" },
+    { id: "pink",      name: "Cyber Pink",     file: "nayzxy-pink.png" },
+    { id: "white",     name: "Pure White",     file: "nayzxy-white.png" }
   ],
 
   // 5) 13 TEMA RESMI

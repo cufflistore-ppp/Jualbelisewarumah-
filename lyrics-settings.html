@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Lirik — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="settings.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Lirik</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <div id="lyrics-preview-card" class="nx-lyrics-preview align-left mode-baris spacing-sedang">
+      <div class="nx-lp-line active">Lampu turun pelan-pelan</div>
+      <div class="nx-lp-line">Suara kamu tiba di baris ini</div>
+      <div class="nx-lp-line duet-right">Aku jawab dari seberang</div>
+    </div>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Gaya lirik</div>
+      <div class="nx-thumb-grid cols-2">
+        <button type="button" class="nx-thumb-card active" data-style="baris">
+          <div class="nx-thumb-art">
+            <span class="nx-line w85 on"></span>
+            <span class="nx-line w60"></span>
+            <span class="nx-line w45"></span>
+            <span class="nx-line w70 right"></span>
+          </div>
+          <span class="nx-thumb-cap">Baris</span>
+          <span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span>
+        </button>
+        <button type="button" class="nx-thumb-card" data-style="chat">
+          <div class="nx-thumb-art">
+            <span class="nx-line w55 pill"></span>
+            <span class="nx-line w60 pill right"></span>
+            <span class="nx-line w75 pill on"></span>
+          </div>
+          <span class="nx-thumb-cap">Chat</span>
+          <span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Susunan baris</div>
+      <div class="nx-thumb-grid cols-3">
+        <button type="button" class="nx-thumb-card active" data-align="left">
+          <div class="nx-thumb-art">
+            <span class="nx-line w85 on"></span>
+            <span class="nx-line w60"></span>
+            <span class="nx-line w70"></span>
+          </div>
+          <span class="nx-thumb-cap">Rata kiri</span>
+          <span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span>
+        </button>
+        <button type="button" class="nx-thumb-card" data-align="center">
+          <div class="nx-thumb-art">
+            <span class="nx-line w85 on center"></span>
+            <span class="nx-line w60 center"></span>
+            <span class="nx-line w70 center"></span>
+          </div>
+          <span class="nx-thumb-cap">Di tengah</span>
+          <span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span>
+        </button>
+        <button type="button" class="nx-thumb-card" data-align="right">
+          <div class="nx-thumb-art">
+            <span class="nx-line w85 on right"></span>
+            <span class="nx-line w60 right"></span>
+            <span class="nx-line w70 right"></span>
+          </div>
+          <span class="nx-thumb-cap">Rata kanan</span>
+          <span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Duet</div>
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-microphone"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Duet di dua sisi</div>
+            <div class="nx-set-sub">Penyanyi kedua pindah ke kanan</div>
+          </div>
+          <span class="nx-switch"><input id="lyr-duet" type="checkbox" checked><span></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Ukuran dan jarak</div>
+      <div class="nx-set-group p-pad">
+        <div class="nx-scale-row">
+          <span style="font-size:0.8rem;opacity:0.75;">A</span>
+          <input id="lyr-size" type="range" min="18" max="34" step="1" value="25" class="nx-slider">
+          <span style="font-size:1.35rem;font-weight:700;">A</span>
+        </div>
+        <div class="segmented-bar mt-2" id="lyr-spacing-tabs" style="margin-bottom:0;">
+          <button type="button" class="seg-btn" data-spacing="rapat">Rapat</button>
+          <button type="button" class="seg-btn active" data-spacing="sedang">Sedang</button>
+          <button type="button" class="seg-btn" data-spacing="lega">Lega</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Saat lagu berjalan</div>
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-bars-staggered"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Ikuti baris yang dinyanyikan</div>
+            <div class="nx-set-sub">Mati: lirik diam di tempat kamu menggulirnya</div>
+          </div>
+          <span class="nx-switch"><input id="lyr-follow" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-eye-low-vision"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Baris lain dibuat samar</div>
+            <div class="nx-set-sub">Di ponsel ini baris lain cukup dibuat pudar</div>
+          </div>
+          <span class="nx-switch"><input id="lyr-dim" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-ellipsis"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Titik saat jeda</div>
+            <div class="nx-set-sub">Tampil di bagian tanpa vokal</div>
+          </div>
+          <span class="nx-switch"><input id="lyr-dots" type="checkbox" checked><span></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Sentuhan dan layar</div>
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-hand-pointer"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Ketuk baris untuk putar dari situ</div>
+            <div class="nx-set-sub">Hanya baris yang punya waktu</div>
+          </div>
+          <span class="nx-switch"><input id="lyr-tap-seek" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-expand"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Layar penuh tanpa bilah status</div>
+            <div class="nx-set-sub">Jam dan ikon di atas ikut disembunyikan</div>
+          </div>
+          <span class="nx-switch"><input id="lyr-fullscreen" type="checkbox" checked><span></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Di luar layar lirik</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-comment-dots"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Kata di sampul</div>
+            <div class="nx-set-sub">Lirik tampil di bawah sampul</div>
+          </div>
+          <select id="lyr-cover-mode" class="nx-inline-select">
+            <option value="now">Baris sekarang</option>
+            <option value="two">2 baris</option>
+            <option value="off">Mati</option>
+          </select>
+        </div>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-lock"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Lirik saat ponsel terkunci</div>
+            <div class="nx-set-sub">Tampil di atas layar kunci selama musik diputar</div>
+          </div>
+          <span class="nx-switch"><input id="lyr-lockscreen" type="checkbox" checked><span></span></span>
+        </label>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-layer-group"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Gaya layar kunci</div>
+          </div>
+          <select id="lyr-lock-style" class="nx-inline-select">
+            <option value="poster">Poster</option>
+            <option value="minimal">Minimal</option>
+            <option value="klasik">Klasik</option>
+          </select>
+        </div>
+        <button type="button" id="btn-overlay-info" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-shield-halved"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Izin tampil di atas aplikasi</div>
+            <div class="nx-set-sub">Aktifkan izin pop-up &amp; aktivitas latar belakang saat memakai versi APK</div>
+          </div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+        <a href="info.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-circle-exclamation"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Laporkan lirik layar kunci</div>
+          </div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-globe"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Bahasa lain</div>
+            <div class="nx-set-sub">Aksara untuk huruf Latin dan layanan terjemahan</div>
+          </div>
+          <select id="lyr-lang" class="nx-inline-select">
+            <option value="auto">Otomatis</option>
+            <option value="id">Indonesia</option>
+            <option value="en">English</option>
+            <option value="latin">Aksara Latin</option>
+          </select>
+        </div>
+      </div>
+      <p class="nx-set-foot">Versi, waktu, dan bahasa tiap lagu diatur di layar lirik: ketuk tombol menu di samping judul lagu.</p>
+    </section>
+  </div>
+  <script type="module" src="./lyrics-settings.js"></script>
+</body>
+</html>

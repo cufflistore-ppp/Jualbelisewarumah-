@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Dynamic Island dan widget — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="settings.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Dynamic Island dan widget</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <div class="nx-di-stage">
+      <div class="nx-di-status">
+        <span class="nx-di-bars"><i></i><i></i><i></i></span>
+        <span class="nx-di-punch"></span>
+        <i class="fa-solid fa-battery-three-quarters" style="opacity:0.85;"></i>
+      </div>
+      <button type="button" id="di-preview-capsule" class="nx-di-capsule style-bening" aria-label="Buka kartu Dynamic Island">
+        <img src="nayzxy-blue.png" alt="" class="nx-di-art">
+        <div class="nx-di-expand-info">
+          <div class="nx-di-t">NAYZXY Player</div>
+          <div class="nx-di-s">Ketuk untuk tutup</div>
+        </div>
+        <span class="nx-di-wave"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+    <p class="nx-set-foot" style="text-align:center;margin:-6px 0 14px;">Ketuk kapsul untuk membuka kartu</p>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-mobile-screen"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Dynamic Island</div>
+            <div class="nx-set-sub">Lagu tampil di atas aplikasi lain</div>
+          </div>
+          <span class="nx-switch"><input id="di-enabled" type="checkbox" checked><span></span></span>
+        </label>
+        <button type="button" id="btn-di-perm" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-shield-halved"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Izin Android</div></div>
+          <span class="nx-accent-val">Diberikan</span>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+      </div>
+      <p class="nx-set-foot">Kapsul muncul saat ada musik dan NAYZXY tidak sedang dibuka (khusus APK), atau tampil sebagai kapsul mengambang di mode web.</p>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Gaya</div>
+      <div class="nx-set-group p-pad">
+        <div class="nx-sub-group-title">Polos</div>
+        <div class="nx-di-style-grid cols-3">
+          <button type="button" class="nx-di-opt" data-di-style="hitam"><span class="nx-di-mini style-hitam"><i class="dot"></i><i class="wv"></i></span><span>Hitam</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+          <button type="button" class="nx-di-opt" data-di-style="putih"><span class="nx-di-mini style-putih"><i class="dot"></i><i class="wv"></i></span><span>Putih</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+          <button type="button" class="nx-di-opt" data-di-style="otomatis"><span class="nx-di-mini style-otomatis"><i class="dot"></i><i class="wv"></i></span><span>Otomatis</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+        </div>
+
+        <div class="nx-sub-group-title mt-2">Kaca</div>
+        <div class="nx-di-style-grid cols-2">
+          <button type="button" class="nx-di-opt" data-di-style="buram"><span class="nx-di-mini style-buram"><i class="dot"></i><i class="wv"></i></span><span>Buram</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+          <button type="button" class="nx-di-opt active" data-di-style="bening"><span class="nx-di-mini style-bening"><i class="dot"></i><i class="wv"></i></span><span>Bening</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+        </div>
+
+        <div class="nx-sub-group-title mt-2">Warna</div>
+        <div class="nx-di-style-grid cols-2">
+          <button type="button" class="nx-di-opt" data-di-style="sampul"><span class="nx-di-mini style-sampul"><i class="dot"></i><i class="wv"></i></span><span>Sampul</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+          <button type="button" class="nx-di-opt" data-di-style="gradasi"><span class="nx-di-mini style-gradasi"><i class="dot"></i><i class="wv"></i></span><span>Gradasi</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Siap pakai</div>
+      <div class="nx-set-group p-pad">
+        <div class="nx-di-style-grid cols-3">
+          <button type="button" class="nx-di-opt" data-di-preset="malam"><span class="nx-di-mini style-hitam"><i class="dot"></i><i class="wv warm"></i></span><span>Malam</span></button>
+          <button type="button" class="nx-di-opt" data-di-preset="siang"><span class="nx-di-mini style-putih"><i class="dot"></i><i class="wv"></i></span><span>Siang</span></button>
+          <button type="button" class="nx-di-opt" data-di-preset="embun"><span class="nx-di-mini style-buram"><i class="dot"></i><i class="wv"></i></span><span>Embun</span></button>
+        </div>
+      </div>
+    </section>
+
+
+        <div class="nx-di-style-grid cols-2 mt-2">
+          <button type="button" class="nx-di-opt active" data-di-preset="kristal"><span class="nx-di-mini style-bening"><i class="dot"></i><i class="wv"></i></span><span>Kristal</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+          <button type="button" class="nx-di-opt" data-di-preset="senja"><span class="nx-di-mini style-senja"><i class="dot"></i><i class="wv warm"></i></span><span>Senja</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Atur</div>
+      <div class="nx-set-group">
+        <button type="button" id="btn-di-color" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-palette"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Warna dan cahaya</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+        <button type="button" id="btn-di-capsule-opt" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-link"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Kapsul</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-credit-card"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Kartu</div></div>
+          <select id="di-card-mode" class="nx-inline-select">
+            <option value="kartu">Kartu</option>
+            <option value="minimal">Minimal</option>
+            <option value="lirik">Lirik</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-circle-dot"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Sampul</div></div>
+          <select id="di-cover-anim" class="nx-inline-select">
+            <option value="spin">Berputar</option>
+            <option value="static">Diam</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-up-down-left-right"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Letak dan ukuran</div></div>
+          <select id="di-size" class="nx-inline-select">
+            <option value="kecil">Kecil</option>
+            <option value="sedang" selected>Sedang</option>
+            <option value="besar">Besar</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-hand"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Sentuhan</div></div>
+          <select id="di-tap" class="nx-inline-select">
+            <option value="open">Buka kartu</option>
+            <option value="play">Putar / Jeda</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <button type="button" id="btn-di-reset" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-rotate-left"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Atur ulang Dynamic Island</div></div>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Widget</div>
+      <div class="nx-set-group">
+        <button type="button" id="btn-add-widget" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-grip"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Tambah widget</div><div id="di-widget-chosen" class="nx-set-sub">Pilih ukuran widget layar utama</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Pratinjau widget layar utama</div>
+      <div class="nx-widget-grid">
+        <div class="nx-widget-card w-music">
+          <div class="flex-between">
+            <img src="nayzxy-blue.png" alt="" style="width:40px;height:40px;border-radius:12px;">
+            <span class="act-pill"><i class="fa-solid fa-music"></i> Musik</span>
+          </div>
+          <div class="mt-2">
+            <strong style="display:block;font-size:0.92rem;">NAYZXY Mix</strong>
+            <span class="muted" style="font-size:0.75rem;">Siap putar lagu favoritmu</span>
+          </div>
+          <div class="nx-w-controls mt-2">
+            <i class="fa-solid fa-backward-step"></i>
+            <i class="fa-solid fa-play"></i>
+            <i class="fa-solid fa-forward-step"></i>
+          </div>
+        </div>
+        <div class="nx-widget-card w-streak">
+          <div class="act-pill"><i class="fa-solid fa-fire"></i> Streak 3x8m</div>
+          <strong style="display:block;font-size:1.15rem;margin-top:10px;">Musik &middot; Buku &middot; Film</strong>
+          <span class="muted" style="font-size:0.75rem;">Tersedia untuk widget APK &amp; PWA</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="sheet-widget-size" class="nx-sheet-backdrop hidden">
+    <div class="nx-sheet">
+      <div class="nx-sheet-title">Ukuran widget</div>
+      <button type="button" class="nx-sheet-opt" data-wsize="4x2">4x2</button>
+      <button type="button" class="nx-sheet-opt" data-wsize="2x2">2x2</button>
+      <button type="button" class="nx-sheet-opt" data-wsize="4x1">4x1</button>
+      <button type="button" class="nx-sheet-opt" data-wsize="2x4">2x4</button>
+      <button type="button" class="nx-sheet-opt" data-wsize="1x1">1x1</button>
+      <button type="button" class="nx-sheet-opt" data-wsize="Lirik 4x2">Lirik 4x2</button>
+      <button type="button" class="nx-sheet-cancel" id="btn-close-wsheet">Batal</button>
+    </div>
+  </div>
+  <script type="module" src="./dynamic-island.js"></script>
+</body>
+</html>

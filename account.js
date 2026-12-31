@@ -8,6 +8,7 @@ import { bootstrapPage } from "./app.js";
 import { getCurrentUser, getAuthInstance, getFirebaseModules, onUserChange } from "./firebase.js";
 import { getPreferences, savePreferences, DEFAULT_PREFS } from "./storage.js";
 import { setTheme, setLogo, applyPreferences } from "./themes.js";
+import { saveBgMedia, clearBgMedia } from "./bg-media.js";
 import { showToast, requestNotificationPermission } from "./notifications.js";
 import { hasServer, getServerUrl } from "./api-core.js";
 
@@ -21,7 +22,6 @@ export async function initAccountPage() {
   const serverStatus = document.getElementById("server-status");
   const brightnessSlider = document.getElementById("set-brightness");
   const bgUpload = document.getElementById("bg-upload");
-  const logoUpload = document.getElementById("logo-upload");
   const reducedMotionToggle = document.getElementById("set-reduced-motion");
 
   const renderProfile = (user) => {
@@ -82,20 +82,6 @@ export async function initAccountPage() {
     });
   }
 
-  // Custom Logo Upload
-  logoUpload?.addEventListener("change", (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) { showToast("Ukuran logo maksimal 2MB"); return; }
-    const reader = new FileReader();
-    reader.onload = async () => {
-      await setLogo("custom", String(reader.result));
-      logoGrid?.querySelectorAll(".logo-choice").forEach((c) => c.classList.remove("active"));
-      showToast("Logo kustom disimpan!");
-    };
-    reader.readAsDataURL(file);
-  });
-
   // 13 Theme Switcher
   if (themeGrid) {
     themeGrid.innerHTML = NAYZXY_CONFIG.THEMES.map((t) => `
@@ -114,20 +100,55 @@ export async function initAccountPage() {
     });
   }
 
-  // Custom Media Background (Photo / GIF / Video)
-  bgUpload?.addEventListener("change", (e) => {
+  // Custom Media Background (Photo / GIF / Video) — Permanen via IndexedDB
+  bgUpload?.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const isVideo = file.type.startsWith("video/");
-    const url = URL.createObjectURL(file);
-    savePreferences({
-      theme: "liquid-glass-media",
-      backgroundType: isVideo ? "video" : "image",
-      backgroundUrl: url
-    }).then((p) => {
-      applyPreferences(p);
-      showToast("Background media diterapkan (sesi lokal)");
+    try {
+      const rec = await saveBgMedia(file);
+      const p = await savePreferences({
+        theme: "liquid-glass-media",
+        backgroundType: rec.type,
+        backgroundUrl: ""
+      });
+      await applyPreferences(p);
+      showToast(`Background ${rec.type === "video" ? "video" : "foto/GIF"} disimpan permanen!`);
+    } catch (err) {
+      showToast("Gagal menyimpan media background.");
+    }
+  });
+
+
+  // Custom per-account theme color editor
+  const pickAccent = document.getElementById("pick-accent");
+  const pickText = document.getElementById("pick-text");
+  const pickBgStart = document.getElementById("pick-bg-start");
+  const pickBgEnd = document.getElementById("pick-bg-end");
+  if (pickAccent && prefs.accentColor) pickAccent.value = prefs.accentColor;
+  if (pickText && prefs.customTextColor) pickText.value = prefs.customTextColor;
+  if (pickBgStart && prefs.customBgStart) pickBgStart.value = prefs.customBgStart;
+  if (pickBgEnd && prefs.customBgEnd) pickBgEnd.value = prefs.customBgEnd;
+
+  const bindColor = (el, key) => {
+    el?.addEventListener("input", async () => {
+      const p = await savePreferences({ [key]: el.value });
+      await applyPreferences(p);
     });
+  };
+  bindColor(pickAccent, "accentColor");
+  bindColor(pickText, "customTextColor");
+  bindColor(pickBgStart, "customBgStart");
+  bindColor(pickBgEnd, "customBgEnd");
+
+  document.getElementById("btn-reset-colors")?.addEventListener("click", async () => {
+    const p = await savePreferences({
+      accentColor: DEFAULT_PREFS.accentColor,
+      customTextColor: "",
+      customBgStart: "",
+      customBgEnd: ""
+    });
+    await applyPreferences(p);
+    showToast("Warna dikembalikan ke bawaan tema");
   });
 
   if (brightnessSlider) {

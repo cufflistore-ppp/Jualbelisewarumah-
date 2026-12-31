@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Profil — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="account.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Profil</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <div class="nx-profile-hero">
+      <div id="prof-avatar-circle" class="nx-prof-avatar">N</div>
+      <div id="prof-name" class="nx-prof-name">Pengguna NAYZXY</div>
+      <div id="prof-handle" class="nx-prof-handle">@rafyan</div>
+      <div id="prof-email" class="nx-prof-email">Mode Tamu (tanpa login)</div>
+      <label class="nx-pill-btn mt-2" style="cursor:pointer;">
+        Ubah foto
+        <input id="prof-photo-input" type="file" accept="image/*" hidden>
+      </label>
+    </div>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <button type="button" id="btn-edit-name" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-regular fa-pen-to-square"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Ubah nama</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+        <button type="button" id="btn-edit-user" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-regular fa-user"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Ubah username</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-chart-simple"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Tampilkan statistik di profil</div></div>
+          <span class="nx-switch"><input id="prof-show-stats" type="checkbox" checked><span></span></span>
+        </label>
+        <a href="stats.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-eye"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Lihat profil publik</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <button type="button" id="btn-prof-logout" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-right-from-bracket"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title nx-danger">Keluar</div></div>
+        </button>
+        <button type="button" id="btn-prof-delete" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-regular fa-trash-can"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title nx-danger">Hapus akun</div></div>
+        </button>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./profile.js"></script>
+</body>
+</html>

@@ -1,14 +1,23 @@
 {
-  "name": "NAYZXY — Music, Books & Films",
+  "name": "NAYZXY–RAFYAN.DEV",
   "short_name": "NAYZXY",
-  "description": "Platform hiburan digital premium: Musik, Buku, dan Film dengan tema Liquid Glass.",
   "start_url": "./index.html",
   "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "orientation": "portrait",
-  "background_color": "#102052",
-  "theme_color": "#1b2e68",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "nayzxy-white.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "nayzxy-white.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

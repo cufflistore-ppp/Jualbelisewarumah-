@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Data — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="settings.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Data</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group p-pad">
+        <div class="muted" style="font-size:0.8rem;">Penyimpanan</div>
+        <div id="data-total" style="font-size:1.35rem;font-weight:800;margin:4px 0 10px;">Memuat...</div>
+        <div class="nx-storage-bar"><span id="data-bar-fill" style="width:32%;"></span></div>
+        <div class="nx-storage-row mt-2"><span><i class="nx-dot white"></i> Unduhan</span><strong id="sz-dl">0 B</strong></div>
+        <div class="nx-storage-row"><span><i class="nx-dot yellow"></i> Cache lagu</span><strong id="sz-cache">0 B</strong></div>
+        <div class="nx-storage-row"><span><i class="nx-dot gray"></i> Gambar</span><strong id="sz-img">0 B</strong></div>
+        <div id="sz-free" class="muted mt-1" style="font-size:0.76rem;">Menghitung sisa ruang perangkat...</div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Unduhan</div>
+      <div class="nx-set-group">
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-download"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Kualitas unduhan</div></div>
+          <select id="dt-dl-q" class="nx-inline-select">
+            <option value="tinggi">Tinggi</option>
+            <option value="sedang">Sedang</option>
+            <option value="hemat">Hemat</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-floppy-disk"></i></span>
+          <div class="nx-set-meta">
+            <div class="nx-set-title">Format salinan</div>
+            <div class="nx-set-sub" style="color:#efe075;">Paling kompatibel (.m4a)</div>
+          </div>
+          <select id="dt-dl-fmt" class="nx-inline-select">
+            <option value="m4a">.m4a</option>
+            <option value="mp3">.mp3</option>
+            <option value="flac">.flac</option>
+          </select>
+        </div>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-heart"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Unduh lagu yang disukai</div></div>
+          <span class="nx-switch"><input id="dt-dl-liked" type="checkbox"><span></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Cache</div>
+      <div class="nx-set-group">
+        <button type="button" id="btn-view-cache" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-bars-staggered"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Lihat lagu di cache</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-circle-check"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Simpan lagu yang diputar</div></div>
+          <span class="nx-switch"><input id="dt-cache-play" type="checkbox" checked><span></span></span>
+        </label>
+        <div class="nx-set-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+          <div class="flex-between">
+            <span><i class="fa-solid fa-database" style="margin-right:8px;opacity:0.8;"></i><strong>Batas lagu</strong></span>
+            <span id="lbl-song-limit" class="muted" style="font-size:0.82rem;">1,0 GB</span>
+          </div>
+          <input id="dt-song-limit" type="range" min="100" max="2048" step="50" value="1000" class="nx-slider">
+          <div id="sub-song-limit" class="muted" style="font-size:0.75rem;">0 MB / 1,0 GB</div>
+        </div>
+        <div class="nx-set-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+          <div class="flex-between">
+            <span><i class="fa-regular fa-image" style="margin-right:8px;opacity:0.8;"></i><strong>Batas gambar</strong></span>
+            <span id="lbl-img-limit" class="muted" style="font-size:0.82rem;">200 MB</span>
+          </div>
+          <input id="dt-img-limit" type="range" min="50" max="500" step="10" value="200" class="nx-slider">
+          <div id="sub-img-limit" class="muted" style="font-size:0.75rem;">0 MB / 200 MB</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Kosongkan</div>
+      <div class="nx-set-group">
+        <button type="button" id="btn-clear-dl" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-circle-minus"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title nx-danger">Hapus semua unduhan</div></div>
+        </button>
+        <button type="button" id="btn-clear-cache" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-regular fa-trash-can"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title nx-danger">Kosongkan cache lagu</div></div>
+        </button>
+        <button type="button" id="btn-clear-img" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-ban"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title nx-danger">Kosongkan gambar</div></div>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Cadangan</div>
+      <div class="nx-set-group">
+        <button type="button" id="btn-export-backup" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-file-export"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title nx-accent-val">Simpan cadangan ke file</div></div>
+        </button>
+        <label class="nx-set-row" style="cursor:pointer;">
+          <span class="nx-set-ico"><i class="fa-solid fa-file-import"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title nx-accent-val">Pulihkan dari file</div></div>
+          <input id="inp-import-backup" type="file" accept=".json,application/json" hidden>
+        </label>
+        <button type="button" id="btn-import-pl" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-solid fa-list-ul"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Impor playlist</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+      </div>
+      <p class="nx-set-foot">Pustaka dan pengaturan dalam satu file JSON.</p>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Riwayat</div>
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-clock"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Simpan riwayat putar</div></div>
+          <span class="nx-switch"><input id="dt-save-play" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Simpan pencarian</div></div>
+          <span class="nx-switch"><input id="dt-save-search" type="checkbox" checked><span></span></span>
+        </label>
+        <button type="button" id="btn-clear-history" class="nx-set-row nx-set-btn">
+          <span class="nx-set-ico"><i class="fa-regular fa-trash-can"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title nx-danger">Hapus riwayat putar...</div></div>
+        </button>
+      </div>
+      <p class="nx-set-foot">Jika riwayat putar mati, lagu yang diputar tidak dicatat secara lokal maupun dikirim ke cloud.</p>
+    </section>
+  </div>
+  <script type="module" src="./data-settings.js"></script>
+</body>
+</html>

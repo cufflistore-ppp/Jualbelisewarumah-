@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1b2e68">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Akun — NAYZXY</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
@@ -13,65 +15,168 @@
 <body>
   <div class="app-shell">
     <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
-    
-  <header class="page-header">
-    <div class="page-title-wrap"><h1 class="page-title">Akun</h1></div>
-    <div class="header-actions">
-      <a href="poster-editor.html" class="icon-btn" title="Poster Creator"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+
+    <header class="page-header">
+      <div style="width:84px;"></div>
+      <h1 class="page-title" style="font-size:1.25rem;text-align:center;">Akun</h1>
+      <div class="header-actions">
+        <a href="info.html" class="icon-btn" aria-label="Info NAYZXY"><i class="fa-regular fa-circle-question"></i></a>
+        <a href="settings.html" class="icon-btn" aria-label="Pengaturan"><i class="fa-solid fa-gear"></i></a>
+      </div>
+    </header>
+
+
+    <!-- Kartu Profil / Masuk (Saat Belum Login) -->
+    <div class="nx-acc-guest-card mb-2">
+      <a id="acc-profile-link" href="login.html" class="nx-acc-top-row">
+        <span id="acc-avatar-ico" class="nx-acc-avatar"><i class="fa-regular fa-user"></i></span>
+        <div style="flex:1;min-width:0;">
+          <div id="acc-display-name" style="font-size:1.15rem;font-weight:800;">Kamu</div>
+          <div id="acc-sub-cta" class="muted" style="font-size:0.84rem;">Masuk</div>
+        </div>
+        <i class="fa-solid fa-chevron-right muted"></i>
+      </a>
+      <div class="nx-acc-quick-pills">
+        <a href="leaderboard.html" class="nx-acc-qpill"><i class="fa-solid fa-infinity"></i> Titik Temu</a>
+        <a href="music.html" class="nx-acc-qpill"><i class="fa-solid fa-tower-broadcast"></i> Dengar Bersama</a>
+      </div>
     </div>
-  </header>
 
-  <div class="card mb-2 flex-between" style="gap:14px;">
-    <img data-nayzxy-logo src="nayzxy-blue.png" alt="Logo NAYZXY" style="width:58px;height:58px;border-radius:16px;background:#000;object-fit:cover;flex-shrink:0;">
-    <div id="profile-status" style="flex:1;"></div>
-  </div>
+    <!-- Hari Ini Card -->
+    <a href="stats.html" class="nx-today-card mb-2">
+      <div class="flex-between">
+        <span style="font-weight:700;font-size:1rem;">Hari ini</span>
+        <span id="hub-today-date" class="muted" style="font-size:0.8rem;"></span>
+      </div>
+      <div class="flex-between mt-1" style="align-items:center;">
+        <div>
+          <div style="font-size:0.78rem;color:#efe075;font-weight:700;"><i class="fa-solid fa-headphones"></i> Waktu dengar</div>
+          <div id="hub-today-mins" style="font-size:1.75rem;font-weight:800;line-height:1.15;margin-top:4px;">0 <small style="font-size:0.9rem;font-weight:600;opacity:0.75;">mnt</small></div>
+          <div id="hub-today-goal" style="font-size:0.78rem;color:#efe075;margin-top:2px;">Target 24 mnt (3 x 8 mnt)</div>
+        </div>
+        <div class="nx-today-ring">
+          <i class="fa-solid fa-check"></i>
+        </div>
+      </div>
+      <div class="mt-2">
+        <span class="act-pill"><i class="fa-solid fa-fire streak-flame sm is-lit"></i> <span id="hub-today-streak">0 hari beruntun</span></span>
+      </div>
+    </a>
 
-  <section class="section">
-    <div class="section-header"><h2 class="section-title">Pilih Logo NAYZXY (8 Varian)</h2></div>
-    <div id="logo-grid" class="logo-grid mb-1"></div>
-    <label class="pill-btn" style="width:100%;">
-      <i class="fa-solid fa-upload"></i> Upload Logo Sendiri (maks 2MB)
-      <input id="logo-upload" type="file" accept="image/*" hidden>
-    </label>
-  </section>
-
-  <section class="section">
+    <!-- Aktivitas 2x2 -->
     <div class="section-header">
-      <h2 class="section-title">Tema Tampilan (13 Gaya)</h2>
-      <button id="btn-reset-appearance" class="see-all" style="border:none;background:transparent;cursor:pointer;">Reset</button>
+      <h2 class="section-title">Aktivitas</h2>
+      <span class="muted" style="font-size:0.78rem;">Pekan ini</span>
     </div>
-    <div id="theme-grid" class="theme-grid"></div>
-    <div class="card mt-2">
-      <label class="flex-between mb-1"><span><i class="fa-solid fa-image"></i> Background Foto / GIF / Video</span></label>
-      <input id="bg-upload" type="file" accept="image/*,video/*" class="input-box">
-      <label class="flex-between mt-2"><span>Kecerahan Background</span></label>
-      <input id="set-brightness" type="range" min="0.25" max="1.2" step="0.05" class="range-slider" style="width:100%;">
-    </div>
-  </section>
+    <section class="activity-grid mb-2">
+      <a href="stats.html" class="activity-card">
+        <div class="act-label"><i class="fa-regular fa-calendar"></i> Pekan ini</div>
+        <div id="hub-week-time" class="act-big">0 mnt</div>
+        <div id="hub-mini-bars" class="mini-bars"></div>
+      </a>
+      <a href="games.html" class="activity-card">
+        <div class="act-label"><i class="fa-solid fa-gamepad"></i> Tebak Lagu</div>
+        <div id="hub-game-score" class="act-big">0 poin</div>
+        <span class="act-pill"><i class="fa-solid fa-play"></i> Main</span>
+      </a>
+      <a href="leaderboard.html" class="activity-card">
+        <div class="act-label"><i class="fa-solid fa-fire streak-flame sm is-lit"></i> Streak &amp; Skor</div>
+        <div id="hub-streak-count" class="act-big">0 Hari</div>
+        <span class="act-pill">Leaderboard</span>
+      </a>
+      <a href="poster-editor.html" class="activity-card">
+        <div class="act-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Poster</div>
+        <div style="font-size:0.96rem;font-weight:700;margin:4px 0;">Musik, Buku &amp; Film</div>
+        <span class="act-pill">Buat poster</span>
+      </a>
+    </section>
 
-  <section class="section">
-    <div class="section-header"><h2 class="section-title">Status Server Pterodactyl</h2></div>
-    <div class="card">
-      <div id="server-status" class="mb-1"></div>
-      <small class="muted">Ubah <code>SERVER_URL</code> di <code>frontend/config.js</code> untuk menyambungkan Node.js Gateway &amp; Python <code>ytmusicapi</code>.</small>
+    <!-- Sorotan Kilas Balik -->
+    <div class="section-header">
+      <h2 class="section-title">Sorotan</h2>
+      <span class="muted" style="font-size:0.78rem;">Okt–Des 2026</span>
     </div>
-  </section>
+    <section class="highlight-card mb-2">
+      <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.06em;opacity:0.9;">KILAS BALIK • OKT–DES 2026</div>
+      <div id="hub-highlight-title" style="font-size:1.45rem;font-weight:800;margin:6px 0 4px;">Koleksi NAYZXY</div>
+      <div class="muted" style="font-size:0.8rem;margin-bottom:14px;">Lihat rangkuman musik, buku &amp; film favoritmu</div>
+      <div class="flex-row">
+        <a href="recap.html" class="btn-primary" style="background:#fff;color:#111;"><i class="fa-solid fa-play"></i> Putar ceritanya</a>
+        <a href="recap.html" class="btn-ghost">Tahun 2026</a>
+      </div>
+    </section>
 
-  <section class="section">
-    <div class="section-header"><h2 class="section-title">Alat &amp; Pengaturan Lainnya</h2></div>
-    <div class="list-stack">
-      <a href="leaderboard.html" class="list-row"><i class="fa-solid fa-fire streak-flame sm is-lit"></i><div class="list-meta"><div class="title">Streak &amp; Leaderboard</div><div class="sub">Api 3x8 menit harian &amp; peringkat skor game</div></div><i class="fa-solid fa-chevron-right muted"></i></a>
-      <a href="games.html" class="list-row"><i class="fa-solid fa-gamepad"></i><div class="list-meta"><div class="title">Game Musik, Buku &amp; Film</div><div class="sub">Lanjutin lagu suara/tulis, tebak artis &amp; kuis</div></div><i class="fa-solid fa-chevron-right muted"></i></a>
-      <a href="info.html" class="list-row"><i class="fa-solid fa-circle-info"></i><div class="list-meta"><div class="title">Info NAYZXY</div><div class="sub">RAFYAN.DEV, QRIS Dukung &amp; Laporkan masalah</div></div><i class="fa-solid fa-chevron-right muted"></i></a>
-      <a href="poster-editor.html" class="list-row"><i class="fa-solid fa-wand-magic-sparkles"></i><div class="list-meta"><div class="title">Poster Creator</div><div class="sub">Maks 6 item + branding NAYZXY</div></div><i class="fa-solid fa-chevron-right muted"></i></a>
-      <label class="list-row"><i class="fa-solid fa-bolt"></i><div class="list-meta"><div class="title">Kurangi Animasi</div><div class="sub">Hemat baterai &amp; lebih ringan</div></div><input id="set-reduced-motion" type="checkbox"></label>
-      <button id="btn-notif-perm" class="list-row" style="width:100%;text-align:left;"><i class="fa-regular fa-bell"></i><div class="list-meta"><div class="title">Izin Notifikasi</div><div class="sub">Aktifkan notifikasi browser / PWA</div></div><i class="fa-solid fa-chevron-right muted"></i></button>
+    <!-- Pola aktivitas -->
+    <section class="card mb-2">
+      <div class="flex-between mb-1">
+        <span style="font-size:0.82rem;font-weight:700;color:#fde047;"><i class="fa-solid fa-chart-simple"></i> Pola aktivitas</span>
+        <a href="stats.html" class="muted" style="font-size:0.76rem;">28 hari <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+      <div style="font-size:1.12rem;font-weight:800;line-height:1.3;">Aktivitasmu paling aktif di <span style="color:#fde047;">sore–malam</span></div>
+      <div id="hub-pattern-bars" class="pattern-bars mt-2"></div>
+    </section>
+
+    <!-- Lainnya -->
+    <div class="info-group-label">Lainnya</div>
+    <div class="info-group-card mb-2">
+      <a href="stats.html" class="info-row">
+        <span class="info-row-icon"><i class="fa-solid fa-chart-column"></i></span>
+        <span class="info-row-text"><strong>Statistik</strong><small>Musik, buku &amp; film paling sering</small></span>
+        <i class="fa-solid fa-chevron-right muted"></i>
+      </a>
+      <a href="recap.html" class="info-row">
+        <span class="info-row-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <span class="info-row-text"><strong>Kilas balik</strong><small>Okt–Des 2026</small></span>
+        <i class="fa-solid fa-chevron-right muted"></i>
+      </a>
+      <a href="settings.html" class="info-row">
+        <span class="info-row-icon"><i class="fa-solid fa-gear"></i></span>
+        <span class="info-row-text"><strong>Semua Pengaturan</strong><small>13 tema, 8 logo bawaan, background &amp; server</small></span>
+        <i class="fa-solid fa-chevron-right muted"></i>
+      </a>
     </div>
-  </section>
-
   </div>
   <script type="module">
-    import { initAccountPage } from "./account.js"; initAccountPage();
+    import { bootstrapPage } from "./app.js";
+    import { getStreakState } from "./streak.js";
+    import { readLocal, getHistory } from "./storage.js";
+    bootstrapPage("account").then(() => {
+      const st = getStreakState();
+      const score = readLocal("game_score", 0);
+      const totalMin = Math.round(((st.musicSec || 0) + (st.bookSec || 0) + (st.filmSec || 0)) / 60);
+      document.getElementById("hub-week-time").textContent = `${totalMin} mnt`;
+      document.getElementById("hub-game-score").textContent = `${score} poin`;
+      document.getElementById("hub-streak-count").textContent = `${st.count} Hari`;
+      const m = getHistory("music")[0];
+      if (m?.title) document.getElementById("hub-highlight-title").textContent = m.title;
+      const days = ["S","S","R","K","J","S","M"];
+      const hs = [40, 82, 28, 65, 32, 20, 18];
+      document.getElementById("hub-mini-bars").innerHTML = hs.map((h, i) => `<div><span style="height:${h}%"></span><small>${days[i]}</small></div>`).join("");
+      const ph = [10,10,10,12,18,45,30,65,20,88,78,34,42,60,92,48];
+      document.getElementById("hub-pattern-bars").innerHTML = ph.map((h, i) => `<span class="${i >= 9 && i <= 11 ? "peak" : ""}" style="height:${h}%"></span>`).join("");
+    });
+  </script>
+
+  <script type="module">
+    import { watchAuth } from "./auth.js";
+    const dEl = document.getElementById("hub-today-date");
+    if (dEl) {
+      dEl.textContent = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short" });
+    }
+    const link = document.getElementById("acc-profile-link");
+    const name = document.getElementById("acc-display-name");
+    const sub = document.getElementById("acc-sub-cta");
+    watchAuth((user) => {
+      if (user) {
+        if (link) link.href = "profile.html";
+        if (name) name.textContent = user.displayName || "Pengguna NAYZXY";
+        if (sub) sub.textContent = user.email || "Akun aktif";
+      } else {
+        if (link) link.href = "login.html";
+        if (name) name.textContent = "Kamu";
+        if (sub) sub.textContent = "Masuk";
+      }
+    });
   </script>
 </body>
 </html>
