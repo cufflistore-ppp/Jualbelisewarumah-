@@ -26,6 +26,13 @@
       </div>
     </header>
 
+    <!-- Hidden static proxy category buttons so games.js binds all 3 categories immediately -->
+    <div class="hidden" aria-hidden="true">
+      <button type="button" class="chip active" data-game-cat="music">Musik</button>
+      <button type="button" class="chip" data-game-cat="book">Buku</button>
+      <button type="button" class="chip" data-game-cat="film">Film</button>
+    </div>
+
     <!-- STEP 1: Pilih Kategori (Musik / Buku / Film) -->
     <section id="game-lobby-cats" class="nx-game-lobby">
       <p class="muted mb-2" style="font-size:0.9rem;">Pilih kategori game yang ingin kamu mainkan:</p>
@@ -42,7 +49,7 @@
           <span class="nx-gc-ico"><i class="fa-solid fa-book-open"></i></span>
           <div class="nx-gc-meta">
             <strong>Game Buku</strong>
-            <small>Tebak kutipan, lanjutan cerita &amp; penulis</small>
+            <small>Lanjutin Kutipan &amp; Tebak Penulis / Judul</small>
           </div>
           <i class="fa-solid fa-chevron-right"></i>
         </button>
@@ -50,7 +57,7 @@
           <span class="nx-gc-ico"><i class="fa-solid fa-clapperboard"></i></span>
           <div class="nx-gc-meta">
             <strong>Game Film</strong>
-            <small>Lanjutin dialog, tebak karakter &amp; film</small>
+            <small>Tebak Judul Film, Lanjutin Dialog &amp; Karakter</small>
           </div>
           <i class="fa-solid fa-chevron-right"></i>
         </button>
@@ -63,7 +70,7 @@
       <div id="game-mode-cards" class="nx-game-cat-grid"></div>
     </section>
 
-    <!-- STEP 3: Arena Permainan (hidden sampai user pilih game) -->
+    <!-- STEP 3: Arena Permainan -->
     <div id="game-play-wrap" class="hidden">
       <div id="game-mode-bar" class="chip-row mb-2 hidden"></div>
       <section id="game-stage" class="card"></section>
@@ -81,9 +88,10 @@
       const catSub = document.getElementById("game-cat-subtitle");
       const backBtn = document.getElementById("btn-game-back");
 
-      let step = "cats"; // cats | modes | play
+      let step = "cats";
       let curCat = "music";
       const CAT_LABELS = { music: "Game Musik", book: "Game Buku", film: "Game Film" };
+      const CAT_ICONS = { music: "fa-music", book: "fa-book-open", film: "fa-clapperboard" };
 
       function syncStep(s) {
         step = s;
@@ -102,7 +110,7 @@
           card.type = "button";
           card.className = "nx-game-cat-card cat-" + curCat;
           card.innerHTML = `
-            <span class="nx-gc-ico"><i class="fa-solid fa-gamepad"></i></span>
+            <span class="nx-gc-ico"><i class="fa-solid ${CAT_ICONS[curCat] || "fa-gamepad"}"></i></span>
             <div class="nx-gc-meta"><strong>${b.textContent.trim()}</strong><small>Ketuk untuk mulai bermain</small></div>
             <i class="fa-solid fa-play"></i>
           `;
@@ -115,17 +123,13 @@
         });
       }
 
-      // Create hidden proxy category buttons for games.js if needed
-      const origInit = document.querySelectorAll("[data-open-cat]");
-      origInit.forEach((card) => {
+      document.querySelectorAll("[data-open-cat]").forEach((card) => {
         card.addEventListener("click", () => {
           curCat = card.dataset.openCat;
           catSub.textContent = `Pilih permainan di ${CAT_LABELS[curCat]}:`;
-          // Switch category via games.js if it exposes chips or URL param
-          const catChip = document.querySelector(`[data-game-cat="${curCat}"]`);
-          if (catChip) catChip.click();
-          // Fallback: dispatch custom event / update cards
-          setTimeout(buildModeCards, 30);
+          const proxyBtn = document.querySelector(`[data-game-cat="${curCat}"]`);
+          if (proxyBtn) proxyBtn.click();
+          setTimeout(buildModeCards, 20);
           syncStep("modes");
         });
       });
@@ -135,16 +139,6 @@
         else if (step === "modes") syncStep("cats");
         else location.href = "index.html";
       });
-
-      // Keep hidden original category chips so games.js switches categories seamlessly
-      const hiddenBar = document.createElement("div");
-      hiddenBar.className = "hidden";
-      hiddenBar.innerHTML = `
-        <button class="chip" data-game-cat="music">Musik</button>
-        <button class="chip" data-game-cat="book">Buku</button>
-        <button class="chip" data-game-cat="film">Film</button>
-      `;
-      document.body.appendChild(hiddenBar);
     });
   </script>
 </body>

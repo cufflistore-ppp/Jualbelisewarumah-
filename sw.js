@@ -1,9 +1,9 @@
 /* ============================================================
-   NAYZXY — Service Worker (sw.js) v8
+   NAYZXY — Service Worker (sw.js) v11
    Fix ERR_FAILED di Vercel/Netlify (network-first untuk HTML)
    ============================================================ */
 
-const CACHE_NAME = "nayzxy-shell-v8";
+const CACHE_NAME = "nayzxy-shell-v18";
 const SHELL_ASSETS = [
   "./style.css",
   "./manifest.json"

@@ -22,22 +22,33 @@
       <span class="nx-header-spacer"></span>
     </header>
 
-    <div class="nx-di-stage">
+    <div class="nx-di-stage" id="di-stage">
       <div class="nx-di-status">
         <span class="nx-di-bars"><i></i><i></i><i></i></span>
         <span class="nx-di-punch"></span>
         <i class="fa-solid fa-battery-three-quarters" style="opacity:0.85;"></i>
       </div>
       <button type="button" id="di-preview-capsule" class="nx-di-capsule style-bening" aria-label="Buka kartu Dynamic Island">
-        <img src="nayzxy-blue.png" alt="" class="nx-di-art">
+        <img src="nayzxy-blue.png" alt="" class="nx-di-art" id="di-art-img">
         <div class="nx-di-expand-info">
-          <div class="nx-di-t">NAYZXY Player</div>
-          <div class="nx-di-s">Ketuk untuk tutup</div>
+          <div class="nx-di-t" id="di-prev-title">Lagu contoh</div>
+          <div class="nx-di-s" id="di-prev-sub">Penyanyi</div>
+          <div class="nx-di-card-controls">
+            <span class="nx-di-bar-time">1:04</span>
+            <div class="nx-di-prog"><i></i></div>
+            <span class="nx-di-bar-time">-2:28</span>
+          </div>
+          <div class="nx-di-card-btns">
+            <i class="fa-solid fa-backward-step"></i>
+            <i class="fa-solid fa-pause"></i>
+            <i class="fa-solid fa-forward-step"></i>
+          </div>
+          <div class="nx-di-lyric-line" id="di-prev-lyric">Baris lirik berjalan di sini saat lagu diputar</div>
         </div>
-        <span class="nx-di-wave"><i></i><i></i><i></i><i></i></span>
+        <span class="nx-di-wave" id="di-wave"><i></i><i></i><i></i><i></i></span>
       </button>
     </div>
-    <p class="nx-set-foot" style="text-align:center;margin:-6px 0 14px;">Ketuk kapsul untuk membuka kartu</p>
+    <p class="nx-set-foot" style="text-align:center;margin:-6px 0 14px;">Ketuk kapsul untuk membuka kartu &middot; geser tab mode di bawah</p>
 
     <section class="nx-set-section">
       <div class="nx-set-group">
@@ -52,7 +63,7 @@
         <button type="button" id="btn-di-perm" class="nx-set-row nx-set-btn">
           <span class="nx-set-ico"><i class="fa-solid fa-shield-halved"></i></span>
           <div class="nx-set-meta"><div class="nx-set-title">Izin Android</div></div>
-          <span class="nx-accent-val">Diberikan</span>
+          <span class="nx-accent-val" id="di-perm-status">Diberikan</span>
           <i class="fa-solid fa-chevron-right muted"></i>
         </button>
       </div>
@@ -60,44 +71,36 @@
     </section>
 
     <section class="nx-set-section">
-      <div class="nx-set-label">Gaya</div>
-      <div class="nx-set-group p-pad">
-        <div class="nx-sub-group-title">Polos</div>
-        <div class="nx-di-style-grid cols-3">
-          <button type="button" class="nx-di-opt" data-di-style="hitam"><span class="nx-di-mini style-hitam"><i class="dot"></i><i class="wv"></i></span><span>Hitam</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
-          <button type="button" class="nx-di-opt" data-di-style="putih"><span class="nx-di-mini style-putih"><i class="dot"></i><i class="wv"></i></span><span>Putih</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
-          <button type="button" class="nx-di-opt" data-di-style="otomatis"><span class="nx-di-mini style-otomatis"><i class="dot"></i><i class="wv"></i></span><span>Otomatis</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
-        </div>
-
-        <div class="nx-sub-group-title mt-2">Kaca</div>
-        <div class="nx-di-style-grid cols-2">
-          <button type="button" class="nx-di-opt" data-di-style="buram"><span class="nx-di-mini style-buram"><i class="dot"></i><i class="wv"></i></span><span>Buram</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
-          <button type="button" class="nx-di-opt active" data-di-style="bening"><span class="nx-di-mini style-bening"><i class="dot"></i><i class="wv"></i></span><span>Bening</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
-        </div>
-
-        <div class="nx-sub-group-title mt-2">Warna</div>
-        <div class="nx-di-style-grid cols-2">
-          <button type="button" class="nx-di-opt" data-di-style="sampul"><span class="nx-di-mini style-sampul"><i class="dot"></i><i class="wv"></i></span><span>Sampul</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
-          <button type="button" class="nx-di-opt" data-di-style="gradasi"><span class="nx-di-mini style-gradasi"><i class="dot"></i><i class="wv"></i></span><span>Gradasi</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
-        </div>
+      <div class="nx-set-label">Siap pakai</div>
+      <div class="nx-di-preset-scroll">
+        <button type="button" class="nx-di-opt" data-di-preset="malam"><span class="nx-di-mini style-hitam"><i class="dot"></i><i class="wv warm"></i></span><span>Malam</span></button>
+        <button type="button" class="nx-di-opt" data-di-preset="siang"><span class="nx-di-mini style-putih"><i class="dot"></i><i class="wv"></i></span><span>Siang</span></button>
+        <button type="button" class="nx-di-opt" data-di-preset="embun"><span class="nx-di-mini style-buram"><i class="dot"></i><i class="wv"></i></span><span>Embun</span></button>
+        <button type="button" class="nx-di-opt active" data-di-preset="kristal"><span class="nx-di-mini style-bening"><i class="dot"></i><i class="wv"></i></span><span>Kristal</span></button>
+        <button type="button" class="nx-di-opt" data-di-preset="senja"><span class="nx-di-mini style-senja"><i class="dot"></i><i class="wv warm"></i></span><span>Senja</span></button>
       </div>
     </section>
 
     <section class="nx-set-section">
-      <div class="nx-set-label">Siap pakai</div>
+      <div class="nx-set-label">Gaya</div>
       <div class="nx-set-group p-pad">
+        <div class="nx-sub-group-title">Polos</div>
         <div class="nx-di-style-grid cols-3">
-          <button type="button" class="nx-di-opt" data-di-preset="malam"><span class="nx-di-mini style-hitam"><i class="dot"></i><i class="wv warm"></i></span><span>Malam</span></button>
-          <button type="button" class="nx-di-opt" data-di-preset="siang"><span class="nx-di-mini style-putih"><i class="dot"></i><i class="wv"></i></span><span>Siang</span></button>
-          <button type="button" class="nx-di-opt" data-di-preset="embun"><span class="nx-di-mini style-buram"><i class="dot"></i><i class="wv"></i></span><span>Embun</span></button>
+          <button type="button" class="nx-di-opt" data-di-style="hitam"><span class="nx-di-mini style-hitam"><i class="dot"></i><i class="wv"></i></span><span>Hitam</span></button>
+          <button type="button" class="nx-di-opt" data-di-style="putih"><span class="nx-di-mini style-putih"><i class="dot"></i><i class="wv"></i></span><span>Putih</span></button>
+          <button type="button" class="nx-di-opt" data-di-style="otomatis"><span class="nx-di-mini style-otomatis"><i class="dot"></i><i class="wv"></i></span><span>Otomatis</span></button>
         </div>
-      </div>
-    </section>
 
+        <div class="nx-sub-group-title mt-2">Kaca</div>
+        <div class="nx-di-style-grid cols-2">
+          <button type="button" class="nx-di-opt" data-di-style="buram"><span class="nx-di-mini style-buram"><i class="dot"></i><i class="wv"></i></span><span>Buram</span></button>
+          <button type="button" class="nx-di-opt active" data-di-style="bening"><span class="nx-di-mini style-bening"><i class="dot"></i><i class="wv"></i></span><span>Bening</span></button>
+        </div>
 
-        <div class="nx-di-style-grid cols-2 mt-2">
-          <button type="button" class="nx-di-opt active" data-di-preset="kristal"><span class="nx-di-mini style-bening"><i class="dot"></i><i class="wv"></i></span><span>Kristal</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
-          <button type="button" class="nx-di-opt" data-di-preset="senja"><span class="nx-di-mini style-senja"><i class="dot"></i><i class="wv warm"></i></span><span>Senja</span><span class="nx-thumb-check"><i class="fa-solid fa-check"></i></span></button>
+        <div class="nx-sub-group-title mt-2">Warna</div>
+        <div class="nx-di-style-grid cols-2">
+          <button type="button" class="nx-di-opt" data-di-style="sampul"><span class="nx-di-mini style-sampul"><i class="dot"></i><i class="wv"></i></span><span>Sampul</span></button>
+          <button type="button" class="nx-di-opt" data-di-style="gradasi"><span class="nx-di-mini style-gradasi"><i class="dot"></i><i class="wv"></i></span><span>Gradasi</span></button>
         </div>
       </div>
     </section>
@@ -111,7 +114,7 @@
           <i class="fa-solid fa-chevron-right muted"></i>
         </button>
         <button type="button" id="btn-di-capsule-opt" class="nx-set-row nx-set-btn">
-          <span class="nx-set-ico"><i class="fa-solid fa-link"></i></span>
+          <span class="nx-set-ico"><i class="fa-solid fa-capsules"></i></span>
           <div class="nx-set-meta"><div class="nx-set-title">Kapsul</div></div>
           <i class="fa-solid fa-chevron-right muted"></i>
         </button>
@@ -132,23 +135,18 @@
             <option value="static">Diam</option>
           </select>
         </div>
-        <div class="nx-set-row">
+        <button type="button" id="btn-di-pos" class="nx-set-row nx-set-btn">
           <span class="nx-set-ico"><i class="fa-solid fa-up-down-left-right"></i></span>
           <div class="nx-set-meta"><div class="nx-set-title">Letak dan ukuran</div></div>
-          <select id="di-size" class="nx-inline-select">
-            <option value="kecil">Kecil</option>
-            <option value="sedang" selected>Sedang</option>
-            <option value="besar">Besar</option>
-          </select>
-        </div>
-        <div class="nx-set-row">
+          <span id="di-pos-label" class="muted" style="font-size:0.84rem;">Sedang</span>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
+        <button type="button" id="btn-di-touch" class="nx-set-row nx-set-btn">
           <span class="nx-set-ico"><i class="fa-regular fa-hand"></i></span>
           <div class="nx-set-meta"><div class="nx-set-title">Sentuhan</div></div>
-          <select id="di-tap" class="nx-inline-select">
-            <option value="open">Buka kartu</option>
-            <option value="play">Putar / Jeda</option>
-          </select>
-        </div>
+          <span id="di-touch-label" class="muted" style="font-size:0.84rem;">Buka kartu</span>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </button>
       </div>
     </section>
 
@@ -199,6 +197,258 @@
     </section>
   </div>
 
+  <!-- Subpanel: Warna dan cahaya -->
+  <div id="panel-di-color" class="nx-subpanel hidden">
+    <div class="nx-subpanel-inner">
+      <header class="page-header nx-center-header">
+        <button type="button" class="icon-btn" data-close-panel="panel-di-color"><i class="fa-solid fa-chevron-left"></i></button>
+        <h1 class="nx-center-title">Warna dan cahaya</h1>
+        <span class="nx-header-spacer"></span>
+      </header>
+      <div class="nx-di-stage compact"><div class="nx-di-capsule style-bening" id="di-sub-preview-color"><img src="nayzxy-blue.png" alt="" class="nx-di-art"><span class="nx-di-wave"><i></i><i></i><i></i><i></i></span></div></div>
+
+      <section class="nx-set-section">
+        <div class="nx-set-label">Warna</div>
+        <div class="nx-set-group">
+          <div class="nx-set-row">
+            <span class="nx-set-ico"><i class="fa-solid fa-eye-dropper"></i></span>
+            <div class="nx-set-meta"><div class="nx-set-title">Aksen</div></div>
+            <select id="di-accent-mode" class="nx-inline-select">
+              <option value="sampul">Dari sampul</option>
+              <option value="teks">Sama dengan teks</option>
+              <option value="pilih">Pilih warna</option>
+            </select>
+          </div>
+          <button type="button" id="btn-open-text-color" class="nx-set-row nx-set-btn">
+            <span class="nx-set-ico"><i class="fa-solid fa-font"></i></span>
+            <div class="nx-set-meta"><div class="nx-set-title">Warna teks</div></div>
+            <span id="di-text-color-label" class="muted" style="font-size:0.84rem;">Otomatis</span>
+          </button>
+          <div class="nx-set-row p-col">
+            <div class="nx-set-title mb-1"><i class="fa-solid fa-wave-square"></i> Warna equalizer</div>
+            <div class="nx-seg-group" id="di-eq-color-seg">
+              <button type="button" class="nx-seg-btn" data-val="aksen">Aksen</button>
+              <button type="button" class="nx-seg-btn active" data-val="teks">Teks</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nx-set-section">
+        <div class="nx-set-label">Kaca</div>
+        <div class="nx-set-group p-pad">
+          <div class="flex-between mb-1"><span><i class="fa-solid fa-sparkles"></i> Kilau</span><strong id="di-gloss-val">125%</strong></div>
+          <input id="di-gloss" type="range" min="0" max="200" value="125" class="range-slider" style="width:100%;">
+          <div class="flex-between mt-3 mb-1"><span><i class="fa-regular fa-sun"></i> Buram sampul</span><strong id="di-blur-val">75%</strong></div>
+          <input id="di-blur" type="range" min="0" max="100" value="75" class="range-slider" style="width:100%;">
+        </div>
+      </section>
+
+      <section class="nx-set-section">
+        <div class="nx-set-label">Tepi dan cahaya</div>
+        <div class="nx-set-group p-pad">
+          <div class="nx-set-title mb-1"><i class="fa-regular fa-square"></i> Garis tepi</div>
+          <div class="nx-seg-group mb-3" id="di-border-seg">
+            <button type="button" class="nx-seg-btn active" data-val="oto">Oto</button>
+            <button type="button" class="nx-seg-btn" data-val="0">Tanpa</button>
+            <button type="button" class="nx-seg-btn" data-val="1">1</button>
+            <button type="button" class="nx-seg-btn" data-val="2">2</button>
+            <button type="button" class="nx-seg-btn" data-val="4">4</button>
+          </div>
+          <div class="flex-between mb-1"><span><i class="fa-solid fa-sun"></i> Pendar</span><strong id="di-glow-val">Mati</strong></div>
+          <input id="di-glow" type="range" min="0" max="100" value="0" class="range-slider" style="width:100%;">
+          <div class="nx-set-title mt-3 mb-1">Warna pendar</div>
+          <div class="nx-seg-group mb-3" id="di-glow-color-seg">
+            <button type="button" class="nx-seg-btn active" data-val="aksen">Aksen</button>
+            <button type="button" class="nx-seg-btn" data-val="putih">Putih</button>
+            <button type="button" class="nx-seg-btn" data-val="aplikasi">Aplikasi</button>
+          </div>
+          <div class="flex-between mb-1"><span><i class="fa-solid fa-droplet"></i> Tembus pandang</span><strong id="di-alpha-val">0%</strong></div>
+          <input id="di-alpha" type="range" min="0" max="80" value="0" class="range-slider" style="width:100%;">
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Subpanel: Kapsul -->
+  <div id="panel-di-capsule" class="nx-subpanel hidden">
+    <div class="nx-subpanel-inner">
+      <header class="page-header nx-center-header">
+        <button type="button" class="icon-btn" data-close-panel="panel-di-capsule"><i class="fa-solid fa-chevron-left"></i></button>
+        <h1 class="nx-center-title">Kapsul</h1>
+        <span class="nx-header-spacer"></span>
+      </header>
+      <div class="nx-di-stage compact"><div class="nx-di-capsule style-bening" id="di-sub-preview-capsule"><img src="nayzxy-blue.png" alt="" class="nx-di-art"><span class="nx-di-wave"><i></i><i></i><i></i><i></i></span></div></div>
+
+      <section class="nx-set-section">
+        <div class="nx-set-label">Isi</div>
+        <div class="nx-set-group">
+          <label class="nx-set-row">
+            <span class="nx-set-ico"><i class="fa-regular fa-image"></i></span>
+            <div class="nx-set-meta"><div class="nx-set-title">Sampul</div></div>
+            <span class="nx-switch"><input id="di-show-art" type="checkbox" checked><span></span></span>
+          </label>
+          <div class="nx-set-row p-col">
+            <div class="nx-set-title mb-1"><i class="fa-solid fa-align-left"></i> Teks</div>
+            <div class="nx-seg-group" id="di-text-mode-seg">
+              <button type="button" class="nx-seg-btn active" data-val="tanpa">Tanpa</button>
+              <button type="button" class="nx-seg-btn" data-val="judul">Judul</button>
+              <button type="button" class="nx-seg-btn" data-val="lirik">Lirik</button>
+            </div>
+          </div>
+          <label class="nx-set-row">
+            <span class="nx-set-ico"><i class="fa-solid fa-wave-square"></i></span>
+            <div class="nx-set-meta"><div class="nx-set-title">Equalizer</div></div>
+            <span class="nx-switch"><input id="di-show-eq" type="checkbox" checked><span></span></span>
+          </label>
+          <div class="nx-set-row p-col">
+            <div class="nx-set-title mb-1">Bentuk equalizer</div>
+            <div class="nx-seg-group" id="di-eq-shape-seg">
+              <button type="button" class="nx-seg-btn active" data-val="batang">Batang</button>
+              <button type="button" class="nx-seg-btn" data-val="gelombang">Gelombang</button>
+              <button type="button" class="nx-seg-btn" data-val="titik">Titik</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nx-set-section">
+        <div class="nx-set-label">Ukuran</div>
+        <div class="nx-set-group p-pad">
+          <div class="flex-between mb-1"><span>Lebar</span><strong id="di-width-val">188 dp</strong></div>
+          <input id="di-width" type="range" min="120" max="260" value="188" class="range-slider" style="width:100%;">
+          <div class="flex-between mt-3 mb-1"><span>Tinggi</span><strong id="di-height-val">32 dp</strong></div>
+          <input id="di-height" type="range" min="24" max="48" value="32" class="range-slider" style="width:100%;">
+          <div class="flex-between mt-3 mb-1"><span>Sudut</span><strong id="di-radius-val">Kapsul</strong></div>
+          <input id="di-radius" type="range" min="0" max="100" value="100" class="range-slider" style="width:100%;">
+        </div>
+      </section>
+
+      <section class="nx-set-section">
+        <div class="nx-set-label">Kamera depan</div>
+        <div class="nx-set-group">
+          <label class="nx-set-row">
+            <span class="nx-set-ico"><i class="fa-solid fa-circle-dot"></i></span>
+            <div class="nx-set-meta">
+              <div class="nx-set-title">Menyatu dengan tepi atas</div>
+              <div class="nx-set-sub">Melingkari kamera depan</div>
+            </div>
+            <span class="nx-switch"><input id="di-merge-top" type="checkbox"><span></span></span>
+          </label>
+          <div class="nx-set-row p-col">
+            <div class="nx-set-title mb-1">Celah lirik</div>
+            <div class="nx-seg-group" id="di-lyric-gap-seg">
+              <button type="button" class="nx-seg-btn" data-val="mati">Mati</button>
+              <button type="button" class="nx-seg-btn active" data-val="otomatis">Otomatis</button>
+              <button type="button" class="nx-seg-btn" data-val="atur">Atur</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Subpanel: Letak dan ukuran (drag pad) -->
+  <div id="panel-di-pos" class="nx-subpanel hidden">
+    <div class="nx-subpanel-inner">
+      <header class="page-header nx-center-header">
+        <button type="button" class="icon-btn" data-close-panel="panel-di-pos"><i class="fa-solid fa-chevron-left"></i></button>
+        <h1 class="nx-center-title">Letak dan ukuran</h1>
+        <span class="nx-header-spacer"></span>
+      </header>
+      <p class="nx-set-foot" style="text-align:center;margin-bottom:10px;">Seret kapsul ke tempatnya atau gunakan tombol arah</p>
+      <div class="nx-pos-phone" id="di-pos-phone">
+        <div class="nx-pos-guide"></div>
+        <div class="nx-pos-notch"></div>
+        <div class="nx-pos-capsule" id="di-drag-capsule">
+          <img src="nayzxy-blue.png" alt="">
+          <span><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <div class="nx-pos-dpad">
+        <button type="button" class="icon-btn" data-nudge="left"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" class="icon-btn" data-nudge="up"><i class="fa-solid fa-chevron-up"></i></button>
+        <button type="button" class="icon-btn" data-nudge="down"><i class="fa-solid fa-chevron-down"></i></button>
+        <button type="button" class="icon-btn" data-nudge="right"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <p class="nx-set-foot" style="text-align:center;margin-top:10px;" id="di-pos-coords">Posisi: Tengah atas (X: 0 px, Y: 10 px)</p>
+    </div>
+  </div>
+
+  <!-- Subpanel: Sentuhan -->
+  <div id="panel-di-touch" class="nx-subpanel hidden">
+    <div class="nx-subpanel-inner">
+      <header class="page-header nx-center-header">
+        <button type="button" class="icon-btn" data-close-panel="panel-di-touch"><i class="fa-solid fa-chevron-left"></i></button>
+        <h1 class="nx-center-title">Sentuhan</h1>
+        <span class="nx-header-spacer"></span>
+      </header>
+      <section class="nx-set-section">
+        <div class="nx-set-label">Ketuk dan tahan</div>
+        <div class="nx-set-group">
+          <div class="nx-set-row">
+            <span class="nx-set-ico"><i class="fa-regular fa-hand-pointer"></i></span>
+            <div class="nx-set-meta"><div class="nx-set-title">Ketuk</div></div>
+            <select id="di-tap" class="nx-inline-select">
+              <option value="open">Buka kartu</option>
+              <option value="play">Putar / Jeda</option>
+            </select>
+          </div>
+          <div class="nx-set-row p-col">
+            <div class="nx-set-title mb-1">Tahan</div>
+            <div class="nx-seg-group" id="di-hold-seg">
+              <button type="button" class="nx-seg-btn active" data-val="pindah">Pindahkan</button>
+              <button type="button" class="nx-seg-btn" data-val="sembunyi">Sembunyikan</button>
+            </div>
+          </div>
+          <div class="nx-set-row p-col">
+            <div class="flex-between mb-1"><span>Tutup otomatis setelah</span><strong id="di-autoclose-val">5 dtk</strong></div>
+            <input id="di-autoclose" type="range" min="1" max="15" value="5" class="range-slider" style="width:100%;">
+          </div>
+          <label class="nx-set-row">
+            <span class="nx-set-ico"><i class="fa-solid fa-mobile-vibrate"></i></span>
+            <div class="nx-set-meta"><div class="nx-set-title">Getar saat disentuh</div></div>
+            <span class="nx-switch"><input id="di-haptic" type="checkbox" checked><span></span></span>
+          </label>
+        </div>
+      </section>
+      <section class="nx-set-section">
+        <div class="nx-set-label">Tampil saat</div>
+        <div class="nx-set-group">
+          <label class="nx-set-row">
+            <span class="nx-set-ico"><i class="fa-solid fa-rotate"></i></span>
+            <div class="nx-set-meta"><div class="nx-set-title">Layar miring</div><div class="nx-set-sub">Saat ponsel dipegang mendatar</div></div>
+            <span class="nx-switch"><input id="di-landscape" type="checkbox" checked><span></span></span>
+          </label>
+          <label class="nx-set-row">
+            <span class="nx-set-ico"><i class="fa-solid fa-expand"></i></span>
+            <div class="nx-set-meta"><div class="nx-set-title">Layar penuh</div><div class="nx-set-sub">Saat game atau video tampil layar penuh</div></div>
+            <span class="nx-switch"><input id="di-fullscreen" type="checkbox"><span></span></span>
+          </label>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- HSL Text Color Modal -->
+  <div id="modal-text-color" class="nx-sheet-backdrop hidden">
+    <div class="nx-sheet" style="padding:18px;">
+      <div class="nx-sheet-title" style="padding:0 0 12px;">Warna teks</div>
+      <div class="nx-swatch-grid" id="di-swatches"></div>
+      <div id="di-swatch-preview" class="nx-swatch-bar"></div>
+      <div class="flex-between mb-1"><small>Rona</small><small id="di-h-val">185</small></div>
+      <input id="di-hsl-h" type="range" min="0" max="360" value="185" class="range-slider" style="width:100%;">
+      <div class="flex-between mt-2 mb-1"><small>Pekat</small><small id="di-s-val">80%</small></div>
+      <input id="di-hsl-s" type="range" min="0" max="100" value="80" class="range-slider" style="width:100%;">
+      <div class="flex-between mt-2 mb-1"><small>Terang</small><small id="di-l-val">65%</small></div>
+      <input id="di-hsl-l" type="range" min="20" max="95" value="65" class="range-slider" style="width:100%;">
+      <button type="button" class="nx-sheet-opt" id="btn-apply-text-color" style="margin-top:14px;background:var(--accent);color:#000;border-radius:14px;font-weight:700;">Pakai</button>
+      <button type="button" class="nx-sheet-opt" id="btn-auto-text-color" style="margin-top:8px;border-radius:14px;">Otomatis</button>
+      <button type="button" class="nx-sheet-cancel" id="btn-cancel-text-color">Batal</button>
+    </div>
+  </div>
+
+  <!-- Widget size sheet -->
   <div id="sheet-widget-size" class="nx-sheet-backdrop hidden">
     <div class="nx-sheet">
       <div class="nx-sheet-title">Ukuran widget</div>
@@ -211,6 +461,18 @@
       <button type="button" class="nx-sheet-cancel" id="btn-close-wsheet">Batal</button>
     </div>
   </div>
+
+  <!-- Add to Desktop confirmation sheet -->
+  <div id="sheet-widget-confirm" class="nx-sheet-backdrop hidden">
+    <div class="nx-sheet" style="text-align:center;">
+      <div class="nx-sheet-title">Tambahkan ke Desktop</div>
+      <p class="muted" id="wconfirm-name" style="margin:6px 0 12px;font-size:0.9rem;">Kartu pemutar 2x2</p>
+      <div class="nx-wconfirm-box"><div id="wconfirm-preview" class="nx-wconfirm-prev"></div></div>
+      <button type="button" class="nx-btn-primary" id="btn-confirm-add-widget" style="margin-top:14px;width:100%;">Tambahkan</button>
+      <button type="button" class="nx-sheet-cancel" id="btn-cancel-confirm-widget">Batal</button>
+    </div>
+  </div>
+
   <script type="module" src="./dynamic-island.js"></script>
 </body>
 </html>

@@ -1,3 +1,28 @@
+
+function hexToLum(hex) {
+  const clean = (hex || "").replace("#", "");
+  if (clean.length !== 6) return null;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return 0.299 * r + 0.587 * g + 0.114 * b;
+}
+function rgbToLum(rgb) {
+  const m = (rgb || "").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if (!m) return null;
+  return 0.299 * Number(m[1]) + 0.587 * Number(m[2]) + 0.114 * Number(m[3]);
+}
+function applyAutoContrast(prefs) {
+  let lum = prefs.customBgStart ? hexToLum(prefs.customBgStart) : null;
+  if (lum === null) {
+    const lightThemes = ["minimal-flat", "neumorphism", "swiss-grid", "claymorphism", "glass-light", "apple-light", "paper-sepia"];
+    if (lightThemes.includes(prefs.theme)) lum = 220;
+    else lum = rgbToLum(getComputedStyle(document.body).backgroundColor) ?? 30;
+  }
+  const mode = lum >= 140 ? "light" : "dark";
+  document.documentElement.setAttribute("data-contrast", mode);
+  document.body.setAttribute("data-contrast", mode);
+}
 /* ============================================================
    NAYZXY — Appearance & Logo Engine (themes.js)
    - 13 tema tampilan
@@ -161,6 +186,7 @@ export async function applyPreferences(prefs) {
     img.src = logoSrc;
   });
   updateAppIcons(logoSrc);
+  applyAutoContrast(prefs);
 }
 
 export async function bootTheme() {

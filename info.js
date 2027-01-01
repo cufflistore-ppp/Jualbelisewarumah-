@@ -251,10 +251,16 @@ export async function initInfoPage() {
       closeModal("modal-report");
       return;
     }
-    // Fallback mailto so user can always send immediately even before SMTP is configured
-    const mailto = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent("[NAYZXY Report] " + title)}&body=${encodeURIComponent(bodyText)}`;
-    window.location.href = mailto;
-    showToast("Membuka aplikasi email untuk mengirim laporan...");
+    // Simpan antrean laporan lokal (tanpa membuka aplikasi email)
+    try {
+      const q = JSON.parse(localStorage.getItem("nayzxy_pending_reports") || "[]");
+      q.unshift({ id: Date.now(), title, bodyText, photo: reportPhotoData || "", at: new Date().toISOString() });
+      localStorage.setItem("nayzxy_pending_reports", JSON.stringify(q.slice(0, 20)));
+    } catch (_) {}
+    showToast("Laporan tersimpan dan siap dikirim ke Panel Laporan Admin!");
+    document.getElementById("report-form").reset();
+    reportPhotoData = "";
+    photoPreview?.classList.add("hidden");
     closeModal("modal-report");
   });
 }

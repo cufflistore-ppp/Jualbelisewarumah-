@@ -2,7 +2,7 @@ import { bootstrapPage, showToast } from "./app.js";
 import { watchAuth, logoutUser } from "./auth.js";
 
 const KEY = "nayzxy_profile_local_v1";
-const DEFAULTS = { name: "Pengguna NAYZXY", handle: "rafyan", avatar: "", showStats: true };
+const DEFAULTS = { name: "Kamu", handle: "", customHandle: false, avatar: "", showStats: true };
 
 function load() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
@@ -21,7 +21,7 @@ function save(p) { localStorage.setItem(KEY, JSON.stringify(p)); }
 
   function render() {
     nameEl.textContent = p.name;
-    handleEl.textContent = `@${p.handle.replace(/^@/, "")}`;
+    handleEl.textContent = p.handle ? `@${p.handle.replace(/^@/, "")}` : "@tamu";
     statsChk.checked = !!p.showStats;
     if (p.avatar) {
       avEl.innerHTML = `<img src="${p.avatar}" alt="Avatar" style="width:100%;height:100%;border-radius:999px;object-fit:cover;">`;
@@ -32,9 +32,14 @@ function save(p) { localStorage.setItem(KEY, JSON.stringify(p)); }
 
   watchAuth((user) => {
     if (user) {
-      if (!localStorage.getItem(KEY) && user.displayName) p.name = user.displayName;
-      emailEl.textContent = user.email || "Akun Firebase aktif";
+      if (user.displayName && p.name === "Kamu") p.name = user.displayName;
+      if (!p.customHandle && user.email) {
+        p.handle = user.email.split("@")[0].replace(/[^a-zA-Z0-9._]/g, "");
+      }
+      if (!p.avatar && user.photoURL) p.avatar = user.photoURL;
+      emailEl.textContent = user.email || "Akun Google aktif";
     } else {
+      if (!p.customHandle) p.handle = "tamu";
       emailEl.textContent = "Mode Tamu (login opsional)";
     }
     render();
@@ -56,7 +61,7 @@ function save(p) { localStorage.setItem(KEY, JSON.stringify(p)); }
 
   document.getElementById("btn-edit-user")?.addEventListener("click", () => {
     const val = prompt("Masukkan username (tanpa spasi):", p.handle);
-    if (val && val.trim()) { p.handle = val.trim().replace(/[^a-zA-Z0-9._]/g, ""); save(p); render(); showToast("Username disimpan"); }
+    if (val && val.trim()) { p.handle = val.trim().replace(/[^a-zA-Z0-9._]/g, ""); p.customHandle = true; save(p); render(); showToast("Username disimpan"); }
   });
 
   statsChk.addEventListener("change", () => { p.showStats = statsChk.checked; save(p); showToast("Disimpan"); });

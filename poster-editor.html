@@ -105,10 +105,15 @@
     </div>
 
     <div id="tool-konten" class="card mb-2 hidden">
-      <div class="flex-row mb-1">
-        <input id="new-item-title" class="input-box" style="flex:1;" placeholder="Tambah judul konten...">
+      <div class="flex-row mb-1" style="gap:8px;">
+        <input id="new-item-title" class="input-box" style="flex:1;" placeholder="Judul lagu / buku / film...">
+        <label class="nx-gallery-btn" style="padding:10px 12px;flex-shrink:0;" title="Pilih foto dari galeri">
+          <i class="fa-regular fa-image"></i>
+          <input id="new-item-cover" type="file" accept="image/*" hidden>
+        </label>
         <button id="btn-add-item" class="btn-primary">Tambah</button>
       </div>
+      <div id="new-item-cover-status" class="muted mb-1" style="font-size:0.74rem;"></div>
       <div id="poster-items-list" class="list-stack"></div>
     </div>
 

@@ -60,6 +60,62 @@
       </div>
     </section>
 
+    
+    <section class="nx-set-section" id="player-look">
+      <div class="nx-set-label">Tampilan pemutar</div>
+      <div class="nx-set-group p-pad">
+        <div class="nx-plook-grid" id="pb-look-grid">
+          <button type="button" class="nx-plook-card active" data-plook="tegak">
+            <div class="nx-plook-mock tegak"><i></i><span></span></div>
+            <strong>Tegak</strong>
+          </button>
+          <button type="button" class="nx-plook-card" data-plook="klasik">
+            <div class="nx-plook-mock klasik"><i></i><span></span></div>
+            <strong>Klasik</strong>
+          </button>
+          <button type="button" class="nx-plook-card" data-plook="kartukaca">
+            <div class="nx-plook-mock kartukaca"><i></i><span></span></div>
+            <strong>Kartu Kaca</strong>
+          </button>
+        </div>
+        <div class="nx-set-row mt-2" style="padding:10px 0;">
+          <div class="nx-set-meta"><div class="nx-set-title">Latar pemutar</div></div>
+          <select id="pb-bg-style" class="nx-inline-select">
+            <option value="kabut">Kabut sampul</option>
+            <option value="polos">Warna polos</option>
+          </select>
+        </div>
+        <div class="nx-set-row" style="padding:10px 0;">
+          <div class="nx-set-meta"><div class="nx-set-title">Kata di sampul</div></div>
+          <select id="pb-cover-lyric" class="nx-inline-select">
+            <option value="mati">Mati</option>
+            <option value="sekarang" selected>Baris sekarang</option>
+            <option value="berikut">Dengan baris berikut</option>
+          </select>
+        </div>
+        <label class="nx-set-row" style="padding:10px 0;">
+          <div class="nx-set-meta"><div class="nx-set-title">Gerak 3D</div><div class="nx-set-sub">Efek miring pada Kartu Kaca</div></div>
+          <span class="nx-switch"><input id="pb-3d" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row" style="padding:10px 0;">
+          <div class="nx-set-meta"><div class="nx-set-title">Slider volume di pemutar</div></div>
+          <span class="nx-switch"><input id="pb-vol-slider" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row" style="padding:10px 0;">
+          <div class="nx-set-meta"><div class="nx-set-title">Tanda Reff di bilah putar</div></div>
+          <span class="nx-switch"><input id="pb-reff-mark" type="checkbox" checked><span></span></span>
+        </label>
+        <div class="nx-set-title mt-3 mb-1">Bahan pemutar mini</div>
+        <div class="nx-seg-group" id="pb-mini-mat">
+          <button type="button" class="nx-seg-btn active" data-val="kaca">Kaca</button>
+          <button type="button" class="nx-seg-btn" data-val="polos">Polos</button>
+          <button type="button" class="nx-seg-btn" data-val="warna">Warna</button>
+          <button type="button" class="nx-seg-btn" data-val="sampul">Sampul</button>
+          <button type="button" class="nx-seg-btn" data-val="malam">Malam</button>
+        </div>
+      </div>
+    </section>
+
     <section class="nx-set-section">
       <div class="nx-set-label">Selama diputar</div>
       <div class="nx-set-group">
@@ -259,5 +315,25 @@
   </div>
 
   <script type="module" src="./playback-settings.js"></script>
+
+  <script type="module">
+    const LOOK_KEY = "nayzxy_player_look_v1";
+    const ls = (() => { try { return JSON.parse(localStorage.getItem(LOOK_KEY) || "{}"); } catch { return {}; } })();
+    const saveLs = () => localStorage.setItem(LOOK_KEY, JSON.stringify(ls));
+    document.querySelectorAll("#pb-look-grid [data-plook]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.plook === (ls.look || "tegak"));
+      btn.addEventListener("click", () => {
+        ls.look = btn.dataset.plook; saveLs();
+        document.querySelectorAll("#pb-look-grid [data-plook]").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+    document.querySelectorAll("#pb-mini-mat .nx-seg-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.val === (ls.miniMat || "kaca"));
+      btn.addEventListener("click", () => {
+        ls.miniMat = btn.dataset.val; saveLs();
+        document.querySelectorAll("#pb-mini-mat .nx-seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+  </script>
 </body>
 </html>

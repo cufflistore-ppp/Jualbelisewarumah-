@@ -1,10 +1,10 @@
 /* ============================================================
-   NAYZXY — Poster Creator Studio (poster-editor.js)
-   Mendukung Poster Musik, Buku, dan Film!
-   - Gaya siap (Konser, Kamar, Hujan, Kota, Senja, Galeri)
-   - 9 Susunan kartu (Kisi, Rak, Menara, Utama, Lingkar, Korsel, Tumpuk, Tangga, Pita)
-   - Latar foto + blur + gelapkan, Kaca (Kristal / Es), Stiker, Maks 6 item
-   - Branding wajib NAYZXY di bagian bawah (tidak bisa dihapus)
+   NAYZXY — Poster Creator Studio v2 (poster-editor.js)
+   3 mode visual berbeda:
+   - Musik : Sampul lagu + piringan vinyl glow + judul & artis
+   - Buku  : Sampul buku vertikal + efek tulang buku + penulis
+   - Film  : Poster bioskop + lubang pita film + rating & tahun
+   Mendukung upload foto sampul dari galeri & branding wajib NAYZXY.
    ============================================================ */
 
 import { bootstrapPage } from "./app.js";
@@ -27,24 +27,64 @@ const LAYOUTS = ["kisi", "rak", "menara", "utama", "lingkar", "korsel", "tumpuk"
 
 const DEFAULT_ITEMS = {
   Musik: [
-    { label: "Musik", title: "Kenangan Manis" },
-    { label: "Musik", title: "Takut" },
-    { label: "Musik", title: "Sedia Aku Sebelum Hujan" },
-    { label: "Musik", title: "Nina" }
+    { label: "Musik", title: "Kenangan Manis", sub: "Pamungkas", c1: "#ec4899", c2: "#6366f1", cover: "" },
+    { label: "Musik", title: "Takut", sub: "Idgitaf", c1: "#f59e0b", c2: "#dc2626", cover: "" },
+    { label: "Musik", title: "Sedia Aku", sub: "Idgitaf", c1: "#14b8a6", c2: "#1d4ed8", cover: "" },
+    { label: "Musik", title: "Nina", sub: ".Feast", c1: "#8b5cf6", c2: "#0f172a", cover: "" }
   ],
   Buku: [
-    { label: "Buku", title: "Laut Bercerita" },
-    { label: "Buku", title: "Atomic Habits" },
-    { label: "Buku", title: "Dilan 1990" },
-    { label: "Buku", title: "Laskar Pelangi" }
+    { label: "Buku", title: "Laut Bercerita", sub: "Leila S. Chudori", c1: "#0284c7", c2: "#0c4a6e", cover: "" },
+    { label: "Buku", title: "Atomic Habits", sub: "James Clear", c1: "#d97706", c2: "#78350f", cover: "" },
+    { label: "Buku", title: "Dilan 1990", sub: "Pidi Baiq", c1: "#059669", c2: "#064e3b", cover: "" },
+    { label: "Buku", title: "Laskar Pelangi", sub: "Andrea Hirata", c1: "#e11d48", c2: "#4c0519", cover: "" }
   ],
   Film: [
-    { label: "Film", title: "Interstellar" },
-    { label: "Film", title: "Demon Slayer" },
-    { label: "Film", title: "Avengers: Endgame" },
-    { label: "Film", title: "Spirited Away" }
+    { label: "Film", title: "Interstellar", sub: "2014 · Sci-Fi", c1: "#1e3a8a", c2: "#020617", rate: "8.7", cover: "" },
+    { label: "Film", title: "Demon Slayer", sub: "Anime · Action", c1: "#dc2626", c2: "#18181b", rate: "8.6", cover: "" },
+    { label: "Film", title: "Endgame", sub: "2019 · Action", c1: "#7c3aed", c2: "#1e1b4b", rate: "8.4", cover: "" },
+    { label: "Film", title: "Spirited Away", sub: "2001 · Fantasy", c1: "#0f766e", c2: "#042f2e", rate: "8.6", cover: "" }
   ]
 };
+
+function mergeUserCovers(cat) {
+  const base = DEFAULT_ITEMS[cat].map((x) => ({ ...x }));
+  try {
+    const hist = JSON.parse(localStorage.getItem("nayzxy_guest_history") || "{}");
+    const key = cat === "Musik" ? "music" : cat === "Buku" ? "book" : "film";
+    const list = hist[key] || [];
+    list.slice(0, 4).forEach((it, idx) => {
+      if (it?.title && base[idx]) {
+        base[idx].title = it.title;
+        base[idx].sub = it.artist || it.author || it.genre || base[idx].sub;
+        if (it.cover) base[idx].cover = it.cover;
+      }
+    });
+  } catch (_) {}
+  return base;
+}
+
+function loadImg(src) {
+  return new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(null);
+    im.src = src;
+  });
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function truncText(ctx, text, maxW) {
+  let s = String(text || "");
+  if (ctx.measureText(s).width <= maxW) return s;
+  while (s.length > 2 && ctx.measureText(s + "...").width > maxW) s = s.slice(0, -1);
+  return s + "...";
+}
 
 export async function initPosterEditor() {
   await bootstrapPage("account");
@@ -52,198 +92,300 @@ export async function initPosterEditor() {
   const ctx = canvas.getContext("2d");
 
   let category = "Musik";
-  let items = [...DEFAULT_ITEMS.Musik];
-  let preset = PRESETS[3];
-  let layout = "lingkar";
-  let glassType = "kristal";
-  let glassAlpha = 0.18;
-  let bgDarken = 0.35;
-  let bgBlur = 0;
+  let items = mergeUserCovers("Musik");
+  let ratio = "9:16";
+  let preset = PRESETS[0];
+  let layout = "kisi";
   let bgImg = null;
-  let stickerImg = null;
+  let bgDim = 0.35;
+  let bgBlur = 0;
+  let glassStyle = "kristal";
   let stickerLabel = "";
+  let stickerImg = null;
+  let pendingItemCover = "";
+  const coverCache = new Map();
 
   const prefs = await getPreferences();
   const logoImg = new Image();
   logoImg.crossOrigin = "anonymous";
   logoImg.src = getActiveLogoSrc(prefs);
-  logoImg.onload = draw;
+  logoImg.onload = () => draw();
 
-  const presetRow = document.getElementById("preset-row");
-  const layoutRow = document.getElementById("layout-row");
-
-  function renderChips() {
-    presetRow.innerHTML = PRESETS.map((p) => `<button class="chip ${preset.id === p.id ? "active" : ""}" data-preset="${p.id}">${p.name}</button>`).join("");
-    presetRow.querySelectorAll("[data-preset]").forEach((b) => {
-      b.addEventListener("click", () => {
-        preset = PRESETS.find((x) => x.id === b.dataset.preset) || PRESETS[0];
-        renderChips();
-        draw();
-      });
-    });
-
-    layoutRow.innerHTML = LAYOUTS.map((l) => `<button class="chip ${layout === l ? "active" : ""}" data-layout="${l}">${l.charAt(0).toUpperCase() + l.slice(1)}</button>`).join("");
-    layoutRow.querySelectorAll("[data-layout]").forEach((b) => {
-      b.addEventListener("click", () => {
-        layout = b.dataset.layout;
-        renderChips();
-        draw();
-      });
-    });
-  }
-
-  function cardPositions(w, h, n) {
-    const cx = w / 2;
-    const cy = h * 0.52;
-    const out = [];
-    for (let i = 0; i < n; i++) {
-      const t = n > 1 ? i / (n - 1) - 0.5 : 0;
-      if (layout === "kisi") {
-        const col = i % 2;
-        const row = Math.floor(i / 2);
-        out.push({ x: cx + (col === 0 ? -160 : 160), y: h * 0.34 + row * 210, rot: 0, s: 1 });
-      } else if (layout === "rak") {
-        out.push({ x: cx + t * (w * 0.62), y: cy, rot: 0, s: 0.72 });
-      } else if (layout === "menara") {
-        out.push({ x: cx + Math.sin(i * 1.1) * 90, y: h * 0.28 + i * 115, rot: (i % 2 ? 0.05 : -0.05), s: 0.72 });
-      } else if (layout === "utama") {
-        out.push(i === 0
-          ? { x: cx, y: cy - 30, rot: 0, s: 1.15 }
-          : { x: cx + ((i % 2 ? 1 : -1) * 195), y: cy + (i - 2) * 130, rot: (i % 2 ? 0.08 : -0.08), s: 0.7 });
-      } else if (layout === "korsel") {
-        out.push({ x: cx + t * 260, y: cy + Math.abs(t) * 60, rot: t * 0.22, s: 1 - Math.abs(t) * 0.35 });
-      } else if (layout === "tumpuk") {
-        out.push({ x: cx + (i - n / 2) * 28, y: cy + (i - n / 2) * 20, rot: (i - n / 2) * 0.14, s: 0.92 });
-      } else if (layout === "tangga") {
-        out.push({ x: cx + t * (w * 0.55), y: cy + t * (h * 0.34), rot: -0.06, s: 0.74 });
-      } else if (layout === "pita") {
-        out.push({ x: cx + t * (w * 0.58), y: cy + Math.sin(t * 3) * 35, rot: -0.14, s: 0.68 });
-      } else { // lingkar
-        const ang = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
-        out.push({ x: cx + Math.cos(ang) * 185, y: cy + Math.sin(ang) * 195, rot: Math.cos(ang) * 0.12, s: 0.8 });
+  async function ensureCovers() {
+    for (const it of items) {
+      if (it.cover && !coverCache.has(it.cover)) {
+        const loaded = await loadImg(it.cover);
+        if (loaded) coverCache.set(it.cover, loaded);
       }
     }
-    return out;
   }
 
-  function draw() {
-    const w = canvas.width;
-    const h = canvas.height;
+  function applyRatio() {
+    if (ratio === "9:16") { canvas.width = 720; canvas.height = 1280; }
+    else if (ratio === "4:5") { canvas.width = 720; canvas.height = 900; }
+    else { canvas.width = 720; canvas.height = 720; }
+    draw();
+  }
+
+  function drawItemCard(it, i, total, w, h) {
+    const startY = ratio === "1:1" ? 150 : 185;
+    const areaH = h - startY - 125;
+    const cols = layout === "menara" || layout === "pita" ? 1 : (layout === "korsel" ? Math.min(3, total) : 2);
+    const rows = Math.ceil(total / cols);
+    const gap = 22;
+
+    const maxCardW = (w - 96 - gap * (cols - 1)) / cols;
+    const maxCardH = (areaH - gap * (rows - 1)) / rows;
+
+    let cw = Math.min(maxCardW, category === "Musik" ? 270 : 230);
+    let ch = Math.min(maxCardH, category === "Musik" ? 260 : 310);
+
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const gridW = cols * cw + (cols - 1) * gap;
+    const gridH = rows * ch + (rows - 1) * gap;
+    let x = (w - gridW) / 2 + col * (cw + gap);
+    let y = startY + (areaH - gridH) / 2 + row * (ch + gap);
+    let rot = 0;
+
+    if (layout === "rak") rot = i % 2 === 0 ? -0.04 : 0.04;
+    if (layout === "tumpuk") { x = w / 2 - cw / 2 + (i - 1.5) * 30; y = startY + areaH / 2 - ch / 2 + (i - 1.5) * 20; rot = (i - 1.5) * 0.06; }
+    if (layout === "tangga") { y += col * 24; }
+    if (layout === "lingkar") {
+      const ang = (Math.PI * 2 * i) / total - Math.PI / 2;
+      const rx = Math.min(w * 0.24, 155);
+      const ry = Math.min(areaH * 0.26, 155);
+      cw = Math.min(cw, 200);
+      ch = Math.min(ch, category === "Musik" ? 200 : 250);
+      x = w / 2 + Math.cos(ang) * rx - cw / 2;
+      y = startY + areaH / 2 + Math.sin(ang) * ry - ch / 2;
+    }
+
+    ctx.save();
+    ctx.translate(x + cw / 2, y + ch / 2);
+    ctx.rotate(rot);
+
+    // Shadow
+    ctx.shadowColor = "rgba(0,0,0,0.48)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 12;
+
+    // Base card
+    const bgGrad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+    if (glassStyle === "es") {
+      bgGrad.addColorStop(0, "rgba(255,255,255,0.30)");
+      bgGrad.addColorStop(1, "rgba(255,255,255,0.14)");
+    } else {
+      bgGrad.addColorStop(0, it.c1 || "#334155");
+      bgGrad.addColorStop(1, it.c2 || "#0f172a");
+    }
+    roundRect(ctx, -cw / 2, -ch / 2, cw, ch, category === "Buku" ? 12 : 20);
+    ctx.fillStyle = bgGrad;
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+
+    // Draw real image cover if available
+    const covImg = it.cover ? coverCache.get(it.cover) : null;
+    ctx.save();
+    roundRect(ctx, -cw / 2, -ch / 2, cw, ch, category === "Buku" ? 12 : 20);
+    ctx.clip();
+
+    if (covImg) {
+      const ir = covImg.width / covImg.height;
+      const cr = cw / ch;
+      let dw = cw, dh = ch, dx = -cw / 2, dy = -ch / 2;
+      if (ir > cr) { dw = ch * ir; dx = -dw / 2; }
+      else { dh = cw / ir; dy = -dh / 2; }
+      ctx.drawImage(covImg, dx, dy, dw, dh);
+    } else {
+      // Rich procedural cover artwork per category
+      const artGrad = ctx.createRadialGradient(0, -ch * 0.15, 10, 0, 0, cw * 0.85);
+      artGrad.addColorStop(0, it.c1 || "#6366f1");
+      artGrad.addColorStop(1, it.c2 || "#090d16");
+      ctx.fillStyle = artGrad;
+      ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+
+      if (category === "Musik") {
+        // Subtle vinyl disc behind cover text
+        ctx.beginPath();
+        ctx.arc(cw * 0.18, -ch * 0.12, cw * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0,0,0,0.42)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cw * 0.18, -ch * 0.12, cw * 0.08, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.fill();
+      } else if (category === "Buku") {
+        // Decorative gold geometric ornament on book cover
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-cw / 2 + 22, -ch / 2 + 18, cw - 36, ch - 36);
+      } else if (category === "Film") {
+        // Subtle cinema spotlight circle
+        const sp = ctx.createRadialGradient(0, -ch * 0.2, 6, 0, -ch * 0.2, cw * 0.45);
+        sp.addColorStop(0, "rgba(255,255,255,0.32)");
+        sp.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = sp;
+        ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+      }
+    }
+
+    // Bottom dark gradient scrim for crisp text legibility
+    const scrim = ctx.createLinearGradient(0, -ch * 0.05, 0, ch / 2);
+    scrim.addColorStop(0, "rgba(0,0,0,0)");
+    scrim.addColorStop(1, "rgba(0,0,0,0.82)");
+    ctx.fillStyle = scrim;
+    ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+
+    // Category-specific physical details
+    if (category === "Buku") {
+      // Realistic vertical book spine shadow & crease on left side
+      const sp = ctx.createLinearGradient(-cw / 2, 0, -cw / 2 + 22, 0);
+      sp.addColorStop(0, "rgba(0,0,0,0.52)");
+      sp.addColorStop(0.6, "rgba(255,255,255,0.22)");
+      sp.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = sp;
+      ctx.fillRect(-cw / 2, -ch / 2, 24, ch);
+    }
+    if (category === "Film") {
+      // Cinema filmstrip perforations on left & right edges
+      ctx.fillStyle = "rgba(0,0,0,0.55)";
+      ctx.fillRect(-cw / 2, -ch / 2, 12, ch);
+      ctx.fillRect(cw / 2 - 12, -ch / 2, 12, ch);
+      ctx.fillStyle = "rgba(255,255,255,0.72)";
+      for (let py = -ch / 2 + 12; py < ch / 2 - 10; py += 20) {
+        ctx.fillRect(-cw / 2 + 3, py, 6, 10);
+        ctx.fillRect(cw / 2 - 9, py, 6, 10);
+      }
+      // Rating badge top-right
+      roundRect(ctx, cw / 2 - 64, -ch / 2 + 10, 46, 22, 8);
+      ctx.fillStyle = "rgba(0,0,0,0.68)";
+      ctx.fill();
+      ctx.fillStyle = "#facc15";
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${it.rate || "8.5"}/10`, cw / 2 - 41, -ch / 2 + 25);
+    }
+
+    ctx.restore();
+
+    // Card border
+    roundRect(ctx, -cw / 2, -ch / 2, cw, ch, category === "Buku" ? 12 : 20);
+    ctx.strokeStyle = "rgba(255,255,255,0.30)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Text labels
+    ctx.textAlign = "left";
+    const padX = category === "Film" ? -cw / 2 + 20 : (category === "Buku" ? -cw / 2 + 24 : -cw / 2 + 16);
+    const maxW = cw - (category === "Film" ? 40 : 34);
+    ctx.fillStyle = "rgba(255,255,255,0.82)";
+    ctx.font = "700 11px sans-serif";
+    ctx.fillText(category.toUpperCase(), padX, ch / 2 - 52);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 18px sans-serif";
+    ctx.fillText(truncText(ctx, it.title, maxW), padX, ch / 2 - 30);
+
+    ctx.fillStyle = "rgba(255,255,255,0.78)";
+    ctx.font = "500 12px sans-serif";
+    ctx.fillText(truncText(ctx, it.sub || "", maxW), padX, ch / 2 - 12);
+
+    ctx.restore();
+  }
+
+  async function draw() {
+    await ensureCovers();
+    const w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Background gradient or uploaded image
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, preset.bg1);
-    grad.addColorStop(1, preset.bg2);
-    ctx.fillStyle = grad;
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, preset.bg1);
+    g.addColorStop(1, preset.bg2);
+    ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
     if (bgImg) {
       ctx.save();
-      if (bgBlur > 0) ctx.filter = `blur(${bgBlur}px)`;
-      const sc = Math.max(w / bgImg.width, h / bgImg.height);
-      const iw = bgImg.width * sc;
-      const ih = bgImg.height * sc;
-      ctx.drawImage(bgImg, (w - iw) / 2, (h - ih) / 2, iw, ih);
+      ctx.filter = `blur(${bgBlur}px)`;
+      const ir = bgImg.width / bgImg.height;
+      const cr = w / h;
+      let dw = w, dh = h, dx = 0, dy = 0;
+      if (ir > cr) { dw = h * ir; dx = -(dw - w) / 2; }
+      else { dh = w / ir; dy = -(dh - h) / 2; }
+      ctx.drawImage(bgImg, dx, dy, dw, dh);
       ctx.restore();
     }
-    if (bgDarken > 0) {
-      ctx.fillStyle = `rgba(0,0,0,${bgDarken})`;
-      ctx.fillRect(0, 0, w, h);
-    }
+
+    ctx.fillStyle = `rgba(0,0,0,${bgDim})`;
+    ctx.fillRect(0, 0, w, h);
 
     // Header Title
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "800 44px Inter, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(document.getElementById("poster-title-input")?.value || "Koleksi Favoritku", w / 2, 98);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 40px sans-serif";
+    const defTitle = category === "Musik" ? "Koleksi Musikku" : category === "Buku" ? "Rak Buku Favorit" : "Koleksi Bioskopku";
+    ctx.fillText(document.getElementById("poster-title-input")?.value || defTitle, w / 2, 92);
+
     ctx.fillStyle = "rgba(255,255,255,0.78)";
-    ctx.font = "600 22px Inter, sans-serif";
-    ctx.fillText(document.getElementById("poster-sub-input")?.value || `${category} • ${preset.name}`, w / 2, 134);
+    ctx.font = "600 18px sans-serif";
+    ctx.fillText(document.getElementById("poster-sub-input")?.value || `${category} · ${preset.name}`, w / 2, 126);
 
-    // Draw Glass Cards
-    const pos = cardPositions(w, h, items.length);
-    items.forEach((it, idx) => {
-      const p = pos[idx];
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.scale(p.s, p.s);
+    // Cards
+    const n = items.length;
+    items.forEach((it, i) => drawItemCard(it, i, n, w, h));
 
-      const cw = 260;
-      const ch = 160;
-      ctx.fillStyle = glassType === "es" ? `rgba(240,248,255,${Math.min(0.55, glassAlpha + 0.14)})` : `rgba(255,255,255,${glassAlpha})`;
-      ctx.strokeStyle = "rgba(255,255,255,0.45)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 22);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#93c5fd";
-      ctx.font = "700 15px Inter, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(category.toUpperCase(), -cw / 2 + 20, -ch / 2 + 34);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "800 22px Inter, sans-serif";
-      const t = it.title.length > 18 ? it.title.slice(0, 18) + "..." : it.title;
-      ctx.fillText(t, -cw / 2 + 20, 8);
-
-      // Subtle mini bar line (music/book/film accent)
-      ctx.fillStyle = "rgba(255,255,255,0.3)";
-      ctx.fillRect(-cw / 2 + 20, ch / 2 - 28, cw - 40, 4);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(-cw / 2 + 20, ch / 2 - 28, (cw - 40) * 0.55, 4);
-      ctx.restore();
-    });
-
-    // Optional uploaded sticker
+    // Sticker
     if (stickerImg) {
       ctx.save();
-      ctx.drawImage(stickerImg, 36, h - 250, 130, 130);
+      ctx.drawImage(stickerImg, w - 160, h - 220, 110, 110);
       ctx.restore();
     } else if (stickerLabel) {
-      ctx.fillStyle = "rgba(255,255,255,0.22)";
-      ctx.beginPath();
-      ctx.roundRect(40, h - 200, 180, 44, 22);
+      ctx.save();
+      ctx.fillStyle = "rgba(255,255,255,0.20)";
+      roundRect(ctx, 40, h - 185, 170, 42, 21);
       ctx.fill();
       ctx.fillStyle = "#fff";
-      ctx.font = "700 18px Inter, sans-serif";
+      ctx.font = "700 16px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(stickerLabel, 130, h - 172);
-    }
-
-    // Mandatory NAYZXY branding footer (cannot be removed)
-    ctx.fillStyle = "rgba(8,14,32,0.52)";
-    ctx.fillRect(0, h - 96, w, 96);
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(w / 2 - 96, h - 72, 48, 48, 12);
-      ctx.clip();
-      ctx.drawImage(logoImg, w / 2 - 96, h - 72, 48, 48);
+      ctx.fillText(stickerLabel, 125, h - 158);
       ctx.restore();
     }
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "800 30px Inter, sans-serif";
+
+    // Mandatory NAYZXY Footer Branding
+    ctx.fillStyle = "rgba(255,255,255,0.20)";
+    ctx.fillRect(60, h - 86, w - 120, 1);
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.save();
+      roundRect(ctx, w / 2 - 74, h - 66, 36, 36, 10);
+      ctx.clip();
+      ctx.drawImage(logoImg, w / 2 - 74, h - 66, 36, 36);
+      ctx.restore();
+    }
     ctx.textAlign = "left";
-    ctx.fillText("NAYZXY", w / 2 - 34, h - 38);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 22px sans-serif";
+    ctx.fillText("NAYZXY", w / 2 - 28, h - 41);
   }
 
   function renderItemsList() {
-    document.getElementById("poster-counter").textContent = `${items.length} / ${MAX_ITEMS} item`;
-    document.getElementById("btn-add-item").disabled = items.length >= MAX_ITEMS;
-    const listEl = document.getElementById("poster-items-list");
-    listEl.innerHTML = items.map((it, i) => `
+    const list = document.getElementById("poster-items-list");
+    if (!list) return;
+    list.innerHTML = items.map((it, i) => `
       <div class="list-row">
-        <div class="list-meta"><div class="title">${it.title}</div><div class="sub">${category}</div></div>
-        <button class="row-action-btn" data-rm="${i}"><i class="fa-solid fa-trash"></i></button>
+        <div class="list-thumb" style="background:linear-gradient(135deg,${it.c1 || "#6366f1"},${it.c2 || "#0f172a"});display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          ${it.cover ? `<img src="${it.cover}" alt="" style="width:100%;height:100%;object-fit:cover;">` : `<i class="fa-solid ${category === "Musik" ? "fa-music" : category === "Buku" ? "fa-book" : "fa-film"}"></i>`}
+        </div>
+        <div class="list-meta"><div class="title">${it.title}</div><div class="sub">${it.sub || category}</div></div>
+        <button class="icon-btn" data-rm="${i}" style="width:32px;height:32px;"><i class="fa-solid fa-trash"></i></button>
       </div>
     `).join("");
-    listEl.querySelectorAll("[data-rm]").forEach((btn) => {
+    list.querySelectorAll("[data-rm]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (items.length <= 1) { showToast("Minimal 1 item di poster"); return; }
+        if (items.length <= 1) return showToast("Minimal 1 item di poster");
         items.splice(Number(btn.dataset.rm), 1);
         renderItemsList();
         draw();
@@ -251,106 +393,154 @@ export async function initPosterEditor() {
     });
   }
 
-  // Category switch (Musik / Buku / Film)
-  document.querySelectorAll("#poster-cat-tabs .seg-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      category = btn.dataset.cat;
-      document.getElementById("poster-mode-label").textContent = category;
-      document.querySelectorAll("#poster-cat-tabs .seg-btn").forEach((x) => x.classList.toggle("active", x === btn));
-      items = [...DEFAULT_ITEMS[category]];
+  // Category switcher
+  document.querySelectorAll("[data-poster-cat]").forEach((b) => {
+    b.addEventListener("click", () => {
+      category = b.dataset.posterCat;
+      items = mergeUserCovers(category);
+      document.querySelectorAll("[data-poster-cat]").forEach((x) => x.classList.toggle("active", x === b));
       renderItemsList();
       draw();
     });
   });
 
-  // Ratio switch
-  document.getElementById("poster-ratio")?.addEventListener("change", (e) => {
-    const v = e.target.value;
-    canvas.width = 720;
-    canvas.height = v === "square" ? 720 : v === "feed" ? 900 : 1280;
-    draw();
+  // Ratio switcher
+  document.querySelectorAll("[data-ratio]").forEach((b) => {
+    b.addEventListener("click", () => {
+      ratio = b.dataset.ratio;
+      document.querySelectorAll("[data-ratio]").forEach((x) => x.classList.toggle("active", x === b));
+      applyRatio();
+    });
   });
 
-  // Bottom tool tabs
-  document.querySelectorAll("#poster-tool-tabs .chip").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#poster-tool-tabs .chip").forEach((x) => x.classList.toggle("active", x === btn));
-      ["susunan", "latar", "kaca", "teks", "stiker", "konten"].forEach((t) => {
-        document.getElementById(`tool-${t}`)?.classList.toggle("hidden", t !== btn.dataset.tool);
+  // Tool tabs
+  document.querySelectorAll("[data-tool]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const t = b.dataset.tool;
+      document.querySelectorAll("[data-tool]").forEach((x) => x.classList.toggle("active", x === b));
+      ["gaya", "latar", "kaca", "teks", "stiker", "konten"].forEach((id) => {
+        document.getElementById(`tool-${id}`)?.classList.toggle("hidden", id !== t);
       });
     });
   });
 
-  // Controls
+  // Presets & layouts
+  const pRow = document.getElementById("preset-row");
+  if (pRow) {
+    pRow.innerHTML = PRESETS.map((p) => `<button class="chip ${p.id === preset.id ? "active" : ""}" data-preset="${p.id}">${p.name}</button>`).join("");
+    pRow.querySelectorAll("[data-preset]").forEach((b) => {
+      b.addEventListener("click", () => {
+        preset = PRESETS.find((x) => x.id === b.dataset.preset) || PRESETS[0];
+        pRow.querySelectorAll("[data-preset]").forEach((x) => x.classList.toggle("active", x === b));
+        draw();
+      });
+    });
+  }
+  const lRow = document.getElementById("layout-row");
+  if (lRow) {
+    lRow.innerHTML = LAYOUTS.map((l) => `<button class="chip ${l === layout ? "active" : ""}" data-layout="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join("");
+    lRow.querySelectorAll("[data-layout]").forEach((b) => {
+      b.addEventListener("click", () => {
+        layout = b.dataset.layout;
+        lRow.querySelectorAll("[data-layout]").forEach((x) => x.classList.toggle("active", x === b));
+        draw();
+      });
+    });
+  }
+
+  // Gallery upload for background & stickers & item covers
   document.getElementById("poster-bg-file")?.addEventListener("change", (e) => {
     const f = e.target.files?.[0];
     if (!f) return;
-    const im = new Image();
-    im.onload = () => { bgImg = im; draw(); showToast("Foto latar diterapkan"); };
-    im.src = URL.createObjectURL(f);
+    const rd = new FileReader();
+    rd.onload = () => {
+      const im = new Image();
+      im.onload = () => { bgImg = im; draw(); showToast("Foto latar diterapkan"); };
+      im.src = String(rd.result);
+    };
+    rd.readAsDataURL(f);
   });
-  document.getElementById("poster-bg-darken")?.addEventListener("input", (e) => {
-    bgDarken = Number(e.target.value);
-    document.getElementById("val-darken").textContent = `${Math.round(bgDarken * 100)}%`;
-    draw();
-  });
-  document.getElementById("poster-bg-blur")?.addEventListener("input", (e) => {
-    bgBlur = Number(e.target.value);
-    document.getElementById("val-blur").textContent = `${bgBlur}px`;
-    draw();
-  });
-  document.querySelectorAll("#glass-type-row .chip").forEach((b) => {
+  document.getElementById("poster-dim")?.addEventListener("input", (e) => { bgDim = Number(e.target.value); draw(); });
+  document.getElementById("poster-blur")?.addEventListener("input", (e) => { bgBlur = Number(e.target.value); draw(); });
+  document.getElementById("poster-title-input")?.addEventListener("input", draw);
+  document.getElementById("poster-sub-input")?.addEventListener("input", draw);
+
+  document.querySelectorAll("[data-glass]").forEach((b) => {
     b.addEventListener("click", () => {
-      glassType = b.dataset.glass;
-      document.querySelectorAll("#glass-type-row .chip").forEach((x) => x.classList.toggle("active", x === b));
+      glassStyle = b.dataset.glass;
+      document.querySelectorAll("[data-glass]").forEach((x) => x.classList.toggle("active", x === b));
       draw();
     });
   });
-  document.getElementById("poster-glass-alpha")?.addEventListener("input", (e) => { glassAlpha = Number(e.target.value); draw(); });
-  document.getElementById("poster-title-input")?.addEventListener("input", draw);
-  document.getElementById("poster-sub-input")?.addEventListener("input", draw);
+
+  document.querySelectorAll("[data-sticker]").forEach((b) => {
+    b.addEventListener("click", () => {
+      stickerImg = null;
+      const s = b.dataset.sticker;
+      stickerLabel = s === "none" ? "" : b.textContent.trim();
+      draw();
+    });
+  });
   document.getElementById("poster-sticker-file")?.addEventListener("change", (e) => {
     const f = e.target.files?.[0];
     if (!f) return;
-    const im = new Image();
-    im.onload = () => { stickerImg = im; stickerLabel = ""; draw(); showToast("Stiker ditambahkan"); };
-    im.src = URL.createObjectURL(f);
+    const rd = new FileReader();
+    rd.onload = () => {
+      const im = new Image();
+      im.onload = () => { stickerImg = im; draw(); showToast("Stiker ditambahkan"); };
+      im.src = String(rd.result);
+    };
+    rd.readAsDataURL(f);
   });
-  document.querySelectorAll("#sticker-preset-row .chip").forEach((b) => {
-    b.addEventListener("click", () => {
-      stickerImg = null;
-      stickerLabel = b.dataset.sticker === "none" ? "" : b.textContent;
-      draw();
-    });
+
+  // Gallery photo for new poster item
+  document.getElementById("new-item-cover")?.addEventListener("change", (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      pendingItemCover = String(rd.result);
+      const st = document.getElementById("new-item-cover-status");
+      if (st) st.textContent = "Foto sampul siap ditambahkan!";
+    };
+    rd.readAsDataURL(f);
   });
+
   document.getElementById("btn-add-item")?.addEventListener("click", () => {
-    if (items.length >= MAX_ITEMS) return;
-    const val = document.getElementById("new-item-title").value.trim() || `${category} Baru`;
-    items.push({ label: category, title: val });
-    document.getElementById("new-item-title").value = "";
+    if (items.length >= MAX_ITEMS) return showToast(`Maksimal ${MAX_ITEMS} item di poster`);
+    const inp = document.getElementById("new-item-title");
+    const t = inp.value.trim();
+    if (!t) return showToast("Tulis judul dulu");
+    items.push({
+      label: category,
+      title: t,
+      sub: category === "Musik" ? "Pilihan Favorit" : category === "Buku" ? "Buku Pilihan" : "Film Pilihan",
+      c1: "#6366f1",
+      c2: "#0f172a",
+      rate: "9.0",
+      cover: pendingItemCover
+    });
+    inp.value = "";
+    pendingItemCover = "";
+    const st = document.getElementById("new-item-cover-status");
+    if (st) st.textContent = "";
     renderItemsList();
     draw();
   });
-  document.getElementById("btn-shuffle-layout")?.addEventListener("click", () => {
-    layout = LAYOUTS[Math.floor(Math.random() * LAYOUTS.length)];
-    preset = PRESETS[Math.floor(Math.random() * PRESETS.length)];
-    renderChips();
-    draw();
-    showToast(`Susunan: ${layout} • Gaya: ${preset.name}`);
+
+  // Export
+  document.querySelectorAll("[data-export]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fmt = btn.dataset.export;
+      const mime = fmt === "jpg" ? "image/jpeg" : fmt === "webp" ? "image/webp" : "image/png";
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL(mime, 0.94);
+      a.download = `NAYZXY_Poster_${category}.${fmt}`;
+      a.click();
+      showToast(`Poster diekspor ke ${fmt.toUpperCase()}!`);
+    });
   });
 
-  const exportPoster = (fmt) => {
-    const mime = fmt === "jpg" ? "image/jpeg" : fmt === "webp" ? "image/webp" : "image/png";
-    const a = document.createElement("a");
-    a.download = `nayzxy-poster-${category.toLowerCase()}.${fmt}`;
-    a.href = canvas.toDataURL(mime, 0.92);
-    a.click();
-    showToast(`Poster disimpan sebagai ${fmt.toUpperCase()}`);
-  };
-  document.getElementById("btn-save-poster")?.addEventListener("click", () => exportPoster("png"));
-  document.querySelectorAll("[data-export]").forEach((btn) => btn.addEventListener("click", () => exportPoster(btn.dataset.export)));
-
-  renderChips();
   renderItemsList();
-  draw();
+  applyRatio();
 }

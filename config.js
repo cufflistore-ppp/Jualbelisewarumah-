@@ -47,7 +47,18 @@ export const NAYZXY_CONFIG = {
     { id: "silver",    name: "Silver Mono",    file: "nayzxy-silver.png" },
     { id: "purple",    name: "Neon Purple",    file: "nayzxy-purple.png" },
     { id: "pink",      name: "Cyber Pink",     file: "nayzxy-pink.png" },
-    { id: "white",     name: "Pure White",     file: "nayzxy-white.png" }
+    { id: "white",     name: "Pure White",     file: "nayzxy-white.png" },
+    { id: "wave-sage", name: "Wave Sage", file: "nayzxy-wave-sage.png" },
+    { id: "wave-outline", name: "Wave Outline", file: "nayzxy-wave-outline.png" },
+    { id: "comic", name: "Komik", file: "nayzxy-comic.png" },
+    { id: "n-sage", name: "N Sage", file: "nayzxy-n-sage.png" },
+    { id: "n-arc", name: "N Arc", file: "nayzxy-n-arc.png" },
+    { id: "n-light", name: "N Light", file: "nayzxy-n-light.png" },
+    { id: "eq-outline", name: "EQ Outline", file: "nayzxy-eq-outline.png" },
+    { id: "eq-solid", name: "EQ Solid", file: "nayzxy-eq-solid.png" },
+    { id: "n-dark", name: "N Dark", file: "nayzxy-n-dark.png" },
+    { id: "n-corner-light", name: "N Corner Light", file: "nayzxy-n-corner-light.png" },
+    { id: "n-corner-dark", name: "N Corner Dark", file: "nayzxy-n-corner-dark.png" }
   ],
 
   // 5) 13 TEMA RESMI

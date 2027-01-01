@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Equalizer — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="playback-settings.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Equalizer</h1>
+      <button type="button" id="btn-eq-reset" class="see-all" style="border:none;background:transparent;cursor:pointer;">Dengar asli</button>
+    </header>
+
+    <div class="nx-set-group p-pad mb-2">
+      <div class="flex-between mb-1"><strong>Atur manual</strong><span id="eq-pos-txt" class="muted" style="font-size:0.78rem;">Tengah · Alami</span></div>
+      <div id="eq-2d-pad" class="nx-eq-pad">
+        <span class="eq-lbl top">Terang</span>
+        <span class="eq-lbl bot">Hangat</span>
+        <span class="eq-lbl left">Dekat</span>
+        <span class="eq-lbl right">Lapang</span>
+        <div id="eq-2d-dot" class="nx-eq-dot" style="left:50%;top:50%;"></div>
+      </div>
+    </div>
+
+    <div class="nx-set-group p-pad">
+      <div class="mb-2">
+        <div class="flex-between mb-1"><span><strong>Bass</strong></span><span id="eq-bass-val" class="nx-accent-val">0 dB</span></div>
+        <input id="eq-bass" type="range" min="-10" max="10" step="1" value="0" class="nx-slider" style="width:100%;">
+      </div>
+      <div>
+        <div class="flex-between mb-1"><span><strong>Ruang</strong></span><span id="eq-space-val" class="nx-accent-val">20%</span></div>
+        <input id="eq-space" type="range" min="0" max="100" step="5" value="20" class="nx-slider" style="width:100%;">
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { bootstrapPage, showToast } from "./app.js";
+    await bootstrapPage("settings");
+    const pad = document.getElementById("eq-2d-pad");
+    const dot = document.getElementById("eq-2d-dot");
+    const posTxt = document.getElementById("eq-pos-txt");
+    const bass = document.getElementById("eq-bass");
+    const space = document.getElementById("eq-space");
+    const KEY = "nayzxy_eq_2d_v1";
+    let state = { x: 50, y: 50, bass: 0, space: 20 };
+    try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch {}
+
+    function render() {
+      dot.style.left = state.x + "%";
+      dot.style.top = state.y + "%";
+      bass.value = state.bass;
+      space.value = state.space;
+      document.getElementById("eq-bass-val").textContent = `${state.bass > 0 ? "+" : ""}${state.bass} dB`;
+      document.getElementById("eq-space-val").textContent = `${state.space}%`;
+      const hx = state.x < 40 ? "Dekat" : state.x > 60 ? "Lapang" : "Tengah";
+      const hy = state.y < 40 ? "Terang" : state.y > 60 ? "Hangat" : "Alami";
+      posTxt.textContent = `${hx} · ${hy}`;
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    function moveDot(e) {
+      const r = pad.getBoundingClientRect();
+      const cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      state.x = Math.max(6, Math.min(94, Math.round((cx / r.width) * 100)));
+      state.y = Math.max(6, Math.min(94, Math.round((cy / r.height) * 100)));
+      render();
+    }
+
+    let drag = false;
+    pad.addEventListener("pointerdown", (e) => { drag = true; moveDot(e); });
+    window.addEventListener("pointermove", (e) => { if (drag) moveDot(e); });
+    window.addEventListener("pointerup", () => { drag = false; });
+
+    bass.addEventListener("input", () => { state.bass = Number(bass.value); render(); });
+    space.addEventListener("input", () => { state.space = Number(space.value); render(); });
+    document.getElementById("btn-eq-reset")?.addEventListener("click", () => {
+      state = { x: 50, y: 50, bass: 0, space: 20 };
+      render();
+      showToast("Equalizer dikembalikan ke Dengar asli");
+    });
+    render();
+  </script>
+</body>
+</html>

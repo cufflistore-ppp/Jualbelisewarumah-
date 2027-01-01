@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <title>Bilah tab dan daftar — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="page-header nx-center-header">
+      <a href="display-settings.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Bilah tab dan daftar</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Saat menjelajah</div>
+      <div class="nx-set-group p-pad">
+        <div class="nx-tab-preview" id="tab-preview">
+          <span class="active"><i class="fa-solid fa-house"></i><small>Beranda</small></span>
+          <span><i class="fa-solid fa-music"></i><small>Musik</small></span>
+          <span><i class="fa-solid fa-book-open"></i><small>Buku</small></span>
+          <span><i class="fa-solid fa-clapperboard"></i><small>Film</small></span>
+          <span><i class="fa-regular fa-user"></i><small>Akun</small></span>
+        </div>
+        <p class="muted" style="font-size:0.78rem;margin:10px 0 12px;text-align:center;">Pratinjau label dan gaya bilah tab bawah NAYZXY</p>
+        <div class="nx-set-title mb-1">Nama tab</div>
+        <div class="nx-seg-group mb-3" id="ts-label-seg">
+          <button type="button" class="nx-seg-btn active" data-val="semua">Semua</button>
+          <button type="button" class="nx-seg-btn" data-val="aktif">Tab aktif</button>
+          <button type="button" class="nx-seg-btn" data-val="tanpa">Tanpa nama</button>
+        </div>
+      </div>
+      <div class="nx-set-group mt-2">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-arrows-up-down"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Lipat saat menggulir</div><div class="nx-set-sub">Bilah jadi bulatan kecil, pemutar mini mengisi tempatnya</div></div>
+          <span class="nx-switch"><input id="ts-collapse" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-rotate-left"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Lanjutkan dari tab terakhir</div><div class="nx-set-sub">Aplikasi dibuka di tab yang terakhir kamu pakai</div></div>
+          <span class="nx-switch"><input id="ts-resume" type="checkbox" checked><span></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Daftar lagu</div>
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-right-left"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Geser lagu ke samping</div><div class="nx-set-sub">Kanan: putar berikutnya. Kiri: masuk antrean</div></div>
+          <span class="nx-switch"><input id="ts-swipe" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-square"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Sampul video jadi kotak</div><div class="nx-set-sub">Gambar video dipangkas 1:1</div></div>
+          <span class="nx-switch"><input id="ts-square" type="checkbox" checked><span></span></span>
+        </label>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-grip"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Ukuran kisi</div></div>
+          <select id="ts-grid" class="nx-inline-select">
+            <option value="kecil">Kecil</option>
+            <option value="sedang" selected>Sedang</option>
+            <option value="besar">Besar</option>
+          </select>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="module">
+    import { initAppShell } from "./app.js";
+    initAppShell({ page: "tab-settings" });
+    const KEY = "nayzxy_tab_settings_v1";
+    const st = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } })();
+    const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+    const prev = document.getElementById("tab-preview");
+    const renderPrev = () => {
+      const m = st.labelMode || "semua";
+      prev.dataset.mode = m;
+    };
+    document.querySelectorAll("#ts-label-seg .nx-seg-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.val === (st.labelMode || "semua"));
+      btn.addEventListener("click", () => {
+        st.labelMode = btn.dataset.val;
+        save();
+        document.querySelectorAll("#ts-label-seg .nx-seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderPrev();
+      });
+    });
+    const bind = (id, k, def, isSel) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (isSel) { el.value = st[k] || def; el.addEventListener("change", () => { st[k] = el.value; save(); }); }
+      else { el.checked = st[k] ?? def; el.addEventListener("change", () => { st[k] = el.checked; save(); }); }
+    };
+    bind("ts-collapse", "collapse", true, false);
+    bind("ts-resume", "resume", true, false);
+    bind("ts-swipe", "swipe", true, false);
+    bind("ts-square", "square", true, false);
+    bind("ts-grid", "grid", "sedang", true);
+    renderPrev();
+  </script>
+</body>
+</html>

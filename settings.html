@@ -55,6 +55,11 @@
           <div class="nx-set-meta"><div class="nx-set-title">Lirik</div><div class="nx-set-sub">Gaya Baris/Chat, Duet, ukuran &amp; layar kunci</div></div>
           <i class="fa-solid fa-chevron-right muted"></i>
         </a>
+                <a href="display-settings.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Tampilan</div><div class="nx-set-sub">Terang/gelap, OLED, huruf, ikon &amp; bilah tab</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
         <a href="dynamic-island.html" class="nx-set-row">
           <span class="nx-set-ico"><i class="fa-solid fa-mobile-screen"></i></span>
           <div class="nx-set-meta"><div class="nx-set-title">Dynamic Island dan widget</div><div class="nx-set-sub">Kapsul melayang, gaya kaca &amp; widget layar utama</div></div>
@@ -69,7 +74,7 @@
     </section>
 
     <section class="section">
-      <div class="section-header"><h2 class="section-title">Pilih Logo NAYZXY (11 Varian Bawaan)</h2></div>
+      <div class="section-header"><h2 class="section-title">Pilih Logo NAYZXY (22 Varian Bawaan)</h2></div>
       <div id="logo-grid" class="logo-grid"></div>
     </section>
 
@@ -95,7 +100,13 @@
       </div>
       <div class="card mt-2">
         <label class="flex-between mb-1"><span><i class="fa-solid fa-image"></i> Background Layar Belakang (Foto / GIF / Video)</span></label>
-        <input id="bg-upload" type="file" accept="image/*,video/*" class="input-box">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <label class="nx-gallery-btn" style="flex:1;">
+            <i class="fa-solid fa-photo-film"></i> Pilih Foto / GIF / Video dari Galeri
+            <input id="bg-upload" type="file" accept="image/*,video/*" hidden>
+          </label>
+          <button type="button" id="btn-clear-bg" class="icon-btn" title="Hapus background"><i class="fa-regular fa-trash-can"></i></button>
+        </div>
         <label class="flex-between mt-2"><span>Kecerahan Background</span></label>
         <input id="set-brightness" type="range" min="0.25" max="1.2" step="0.05" class="range-slider" style="width:100%;">
       </div>
@@ -117,10 +128,47 @@
         <a href="info.html" class="list-row"><i class="fa-solid fa-circle-info"></i><div class="list-meta"><div class="title">Info NAYZXY</div><div class="sub">RAFYAN.DEV, QRIS Dukung &amp; Laporkan masalah</div></div><i class="fa-solid fa-chevron-right muted"></i></a>
       </div>
     </section>
+
+    <div class="nx-settings-search-wrap">
+      <div class="nx-settings-search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="settings-search" type="search" placeholder="Cari di pengaturan" autocomplete="off">
+        <button type="button" id="btn-clear-set-search" class="hidden" aria-label="Hapus pencarian"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="settings-search-results" class="nx-settings-suggest hidden"></div>
+    </div>
   </div>
   <script type="module">
     import { initAccountPage } from "./account.js";
     initAccountPage();
+    const sInput = document.getElementById("settings-search");
+    const sBox = document.getElementById("settings-search-results");
+    const sClear = document.getElementById("btn-clear-set-search");
+    const ITEMS = [
+      { title: "Pemutaran", href: "playback-settings.html", icon: "fa-solid fa-play" },
+      { title: "Tampilan", href: "display-settings.html", icon: "fa-solid fa-wand-magic-sparkles" },
+      { title: "Dynamic Island dan widget", href: "dynamic-island.html", icon: "fa-solid fa-mobile-screen" },
+      { title: "Performa", href: "performance.html", icon: "fa-solid fa-gauge-high" },
+      { title: "Data", href: "data-settings.html", icon: "fa-solid fa-database" },
+      { title: "Ikon", href: "icon-settings.html", icon: "fa-solid fa-icons" },
+      { title: "Bilah tab dan daftar", href: "tab-settings.html", icon: "fa-solid fa-table-columns" },
+      { title: "Lirik", href: "lyrics-settings.html", icon: "fa-regular fa-comment-dots" },
+      { title: "Info NAYZXY", href: "info.html", icon: "fa-solid fa-circle-info" },
+    ];
+    function renderSearch(q) {
+      const term = (q || "").trim().toLowerCase();
+      if (!sBox) return;
+      sClear?.classList.toggle("hidden", !term);
+      const list = term ? ITEMS.filter((i) => i.title.toLowerCase().includes(term)) : ITEMS.slice(0, 4);
+      if (!term && document.activeElement !== sInput) { sBox.classList.add("hidden"); return; }
+      sBox.classList.remove("hidden");
+      sBox.innerHTML = list.length
+        ? list.map((i) => `<a href="${i.href}" class="nx-set-row"><span class="nx-set-ico"><i class="${i.icon}"></i></span><div class="nx-set-meta"><div class="nx-set-title">${i.title}</div></div><i class="fa-solid fa-chevron-right muted"></i></a>`).join("")
+        : `<div class="muted" style="padding:12px;text-align:center;font-size:0.86rem;">Tidak ada hasil untuk "${term}"</div>`;
+    }
+    sInput?.addEventListener("focus", () => renderSearch(sInput.value));
+    sInput?.addEventListener("input", () => renderSearch(sInput.value));
+    sClear?.addEventListener("click", () => { sInput.value = ""; sBox?.classList.add("hidden"); sClear.classList.add("hidden"); });
   </script>
 </body>
 </html>

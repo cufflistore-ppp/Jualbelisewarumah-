@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <title>Tampilan — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="page-header nx-center-header">
+      <a href="settings.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Tampilan</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <section class="nx-set-section">
+      <div class="nx-mode-cards">
+        <button type="button" class="nx-mode-card" data-dmode="light">
+          <div class="nx-mode-mock light"><i></i><i></i><span></span></div>
+          <strong>Terang</strong>
+          <span class="nx-radio-dot"><i class="fa-solid fa-check"></i></span>
+        </button>
+        <button type="button" class="nx-mode-card active" data-dmode="dark">
+          <div class="nx-mode-mock dark"><i></i><i></i><span></span></div>
+          <strong>Gelap</strong>
+          <span class="nx-radio-dot"><i class="fa-solid fa-check"></i></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <div class="nx-set-meta"><div class="nx-set-title">Otomatis</div><div class="nx-set-sub">Otomatis ikut terang atau gelap ponsel</div></div>
+          <span class="nx-switch"><input id="ds-auto" type="checkbox"><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-circle-half-stroke"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Hitam pekat</div><div class="nx-set-sub">Hemat baterai di layar OLED</div></div>
+          <span class="nx-switch"><input id="ds-oled" type="checkbox"><span></span></span>
+        </label>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-regular fa-square"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Kaca</div><div class="nx-set-sub">Atur kaca pada bilah tab, pemutar mini, dan tombol</div></div>
+          <select id="ds-glass" class="nx-inline-select">
+            <option value="bawaan">Bawaan</option>
+            <option value="bening">Bening</option>
+            <option value="buram">Buram</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-group">
+        <a href="settings.html#custom-color-card" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-palette"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Tema</div></div>
+          <span class="muted" style="font-size:0.84rem;">Kustom</span>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-font"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Huruf</div></div>
+          <select id="ds-font" class="nx-inline-select">
+            <option value="nayzxy">Huruf NAYZXY</option>
+            <option value="sistem">Sistem</option>
+            <option value="bulat">Bulat</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-bars"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Bobot huruf</div></div>
+          <select id="ds-weight" class="nx-inline-select">
+            <option value="ringan">Sangat ringan</option>
+            <option value="normal" selected>Normal</option>
+            <option value="sedang">Sedang</option>
+          </select>
+        </div>
+        <div class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-text-height"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Ukuran tampilan</div></div>
+          <select id="ds-scale" class="nx-inline-select">
+            <option value="kecil">Kecil</option>
+            <option value="normal" selected>Normal</option>
+            <option value="besar">Besar</option>
+          </select>
+        </div>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-bold"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Teks tebal</div><div class="nx-set-sub">Setiap teks tampil sedikit lebih tebal</div></div>
+          <span class="nx-switch"><input id="ds-bold" type="checkbox"><span></span></span>
+        </label>
+        <a href="icon-settings.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-icons"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Ikon</div><div class="nx-set-sub">Gaya ikon di aplikasi dan ikon layar utama</div></div>
+          <span class="muted" style="font-size:0.84rem;">Halus</span>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Saat musik diputar</div>
+      <div class="nx-set-group">
+        <a href="playback-settings.html#player-look" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-play"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Pemutar</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Saat menjelajah</div>
+      <div class="nx-set-group">
+        <a href="tab-settings.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-table-columns"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Bilah tab dan daftar</div></div>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="nx-set-section">
+      <div class="nx-set-label">Gerak</div>
+      <div class="nx-set-group">
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Gerak gaya iOS</div></div>
+          <span class="nx-switch"><input id="ds-ios-motion" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-fire"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Animasi streak</div></div>
+          <span class="nx-switch"><input id="ds-streak-anim" type="checkbox" checked><span></span></span>
+        </label>
+        <label class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-star"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Hiasan tahun baru</div><div class="nx-set-sub">Lampu dan kembang api, 28 Desember sampai 3 Januari</div></div>
+          <span class="nx-switch"><input id="ds-nye" type="checkbox"><span></span></span>
+        </label>
+        <a href="performance.html" class="nx-set-row">
+          <span class="nx-set-ico"><i class="fa-solid fa-gauge-high"></i></span>
+          <div class="nx-set-meta"><div class="nx-set-title">Performa</div></div>
+          <span class="muted" style="font-size:0.84rem;">Otomatis &middot; Seimbang</span>
+          <i class="fa-solid fa-chevron-right muted"></i>
+        </a>
+      </div>
+    </section>
+  </div>
+  <script type="module">
+    import { initAppShell, toast } from "./app.js";
+    initAppShell({ page: "display-settings" });
+    const KEY = "nayzxy_display_v1";
+    const st = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } })();
+    const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+    document.querySelectorAll("[data-dmode]").forEach((btn) => {
+      btn.classList.toggle("active", (st.mode || "dark") === btn.dataset.dmode);
+      btn.addEventListener("click", () => {
+        st.mode = btn.dataset.dmode;
+        save();
+        document.querySelectorAll("[data-dmode]").forEach((b) => b.classList.toggle("active", b === btn));
+        toast(`Mode ${st.mode === "light" ? "Terang" : "Gelap"} dipilih`);
+      });
+    });
+    const bind = (id, k, def, isSel) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (isSel) { el.value = st[k] || def; el.addEventListener("change", () => { st[k] = el.value; save(); }); }
+      else { el.checked = st[k] ?? def; el.addEventListener("change", () => { st[k] = el.checked; save(); }); }
+    };
+    bind("ds-auto", "auto", false, false);
+    bind("ds-oled", "oled", false, false);
+    bind("ds-glass", "glass", "bawaan", true);
+    bind("ds-font", "font", "nayzxy", true);
+    bind("ds-weight", "weight", "normal", true);
+    bind("ds-scale", "scale", "normal", true);
+    bind("ds-bold", "bold", false, false);
+    bind("ds-ios-motion", "iosMotion", true, false);
+    bind("ds-streak-anim", "streakAnim", true, false);
+    bind("ds-nye", "nye", false, false);
+  </script>
+</body>
+</html>

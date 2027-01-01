@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Dengar Bersama — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="account.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Dengar Bersama</h1>
+      <button type="button" id="btn-db-menu" class="icon-btn" aria-label="Menu"><i class="fa-solid fa-ellipsis"></i></button>
+    </header>
+
+    <div class="segmented-bar" id="db-tabs">
+      <button type="button" class="seg-btn active" data-db-tab="ruang">Ruang</button>
+      <button type="button" class="seg-btn" data-db-tab="chat">Obrolan umum</button>
+    </div>
+
+    <!-- TAB: RUANG -->
+    <section id="db-pane-ruang">
+      <div class="nx-db-actions mb-2">
+        <button type="button" id="btn-open-room" class="nx-qris-save-btn" style="flex:1;"><i class="fa-solid fa-plus"></i> Buka ruang</button>
+        <button type="button" id="btn-join-code" class="nx-gallery-btn" style="flex:1;"><i class="fa-solid fa-qrcode"></i> Gabung kode</button>
+      </div>
+
+      <div class="nx-set-label">Ruang aktif</div>
+      <div id="db-rooms-list" class="list-stack"></div>
+    </section>
+
+    <!-- TAB: OBROLAN UMUM -->
+    <section id="db-pane-chat" class="hidden" style="padding-bottom:130px;">
+      <div class="muted mb-1" style="text-align:center;font-size:0.78rem;">
+        <i class="fa-solid fa-circle" style="color:#22c55e;font-size:0.55rem;"></i>
+        <span id="db-online-count">Terhubung</span> &middot;
+        <i class="fa-solid fa-shield-halved"></i> Anti link &amp; anti judol aktif
+      </div>
+      <div id="db-chat-thread" class="nx-ask-thread"></div>
+
+      <div class="nx-chat-composer">
+        <!-- Reply bar -->
+        <div id="db-reply-bar" class="nx-reply-bar hidden">
+          <div class="nx-reply-bar-info">
+            <strong id="db-reply-name">Membalas</strong>
+            <span id="db-reply-text"></span>
+          </div>
+          <button type="button" id="db-reply-cancel" aria-label="Batal balas"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Sticker Drawer -->
+        <div id="db-sticker-drawer" class="nx-sticker-drawer hidden">
+          <div class="flex-between mb-1">
+            <strong style="font-size:0.82rem;">Stiker NAYZXY</strong>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label class="nx-chat-act" style="cursor:pointer;">
+                <i class="fa-solid fa-plus"></i> Tambah Stiker
+                <input id="db-add-sticker-inp" type="file" accept="image/*" hidden>
+              </label>
+              <button type="button" id="btn-close-sticker" class="nx-chat-act"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
+          <div id="db-sticker-grid" class="nx-sticker-grid"></div>
+        </div>
+
+        <!-- Composer bar -->
+        <div class="nx-ask-bar">
+          <button type="button" id="btn-open-sticker" class="nx-composer-ico" aria-label="Stiker" title="Kirim Stiker"><i class="fa-regular fa-face-smile"></i></button>
+          <label class="nx-composer-ico" title="Kirim Foto / Video dari Galeri" style="cursor:pointer;">
+            <i class="fa-solid fa-photo-film"></i>
+            <input id="db-media-inp" type="file" accept="image/*,video/*" hidden>
+          </label>
+          <input id="db-chat-input" type="text" placeholder="Tulis pesan (tanpa link / judol)..." autocomplete="off" maxlength="400">
+          <button type="button" id="db-chat-send" class="nx-ask-send" aria-label="Kirim"><i class="fa-solid fa-arrow-up"></i></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Lightbox Foto -->
+  <div id="db-lightbox" class="nx-sheet-backdrop hidden" style="justify-content:center;align-items:center;padding:18px;">
+    <div style="position:relative;max-width:94vw;max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <img id="db-lightbox-img" src="" alt="" style="max-width:92vw;max-height:76vh;border-radius:16px;object-fit:contain;box-shadow:0 16px 40px rgba(0,0,0,0.6);">
+      <button type="button" id="btn-close-lightbox" class="nx-sheet-cancel" style="margin:0;padding:8px 26px;">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Sheet Aturan Obrolan -->
+  <div id="sheet-rules" class="nx-sheet-backdrop hidden">
+    <div class="nx-sheet" style="padding:20px;">
+      <strong style="font-size:1.15rem;margin-bottom:8px;">Aturan obrolan</strong>
+      <ul style="margin:0 0 14px;padding-left:18px;line-height:1.7;font-size:0.88rem;color:rgba(255,255,255,0.86);">
+        <li>Dilarang mengirim link, tautan, atau promosi situs apa pun.</li>
+        <li>Dilarang keras judi online (judol), slot, atau promosi sejenis.</li>
+        <li>Tidak menghina orang lain dan tidak menyinggung SARA.</li>
+        <li>Tidak ada konten dewasa, spam, atau data pribadi.</li>
+      </ul>
+      <p class="muted" style="font-size:0.76rem;margin:0 0 14px;">Pesan berisi link atau promosi judol otomatis diblokir dan disembunyikan sistem.</p>
+      <button type="button" id="btn-agree-rules" class="nx-qris-save-btn">Saya setuju</button>
+    </div>
+  </div>
+
+  <!-- Sheet Gabung Kode -->
+  <div id="sheet-join-code" class="nx-sheet-backdrop hidden">
+    <div class="nx-sheet" style="padding:20px;">
+      <strong style="font-size:1.1rem;text-align:center;margin-bottom:10px;">Gabung dengan kode</strong>
+      <input id="inp-room-code" class="input-box mb-2" placeholder="Kode ruang (8 karakter)">
+      <div style="display:flex;gap:10px;">
+        <button type="button" id="btn-cancel-join" class="nx-sheet-cancel" style="margin:0;">Batal</button>
+        <button type="button" id="btn-confirm-join" class="nx-qris-save-btn" style="flex:1;">Gabung</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu titik tiga -->
+  <div id="sheet-db-menu" class="nx-sheet-backdrop hidden">
+    <div class="nx-sheet">
+      <div class="nx-sheet-title">Dengar Bersama</div>
+      <button type="button" class="nx-sheet-opt" id="menu-show-rules"><i class="fa-regular fa-circle-check"></i> Aturan obrolan</button>
+      <button type="button" class="nx-sheet-opt" id="menu-show-blocked"><i class="fa-solid fa-eye-slash"></i> Akun yang diblokir</button>
+      <button type="button" class="nx-sheet-cancel" id="menu-close-db">Batal</button>
+    </div>
+  </div>
+
+  <!-- Sheet Akun Diblokir -->
+  <div id="sheet-blocked" class="nx-sheet-backdrop hidden">
+    <div class="nx-sheet" style="padding:18px;">
+      <div class="nx-sheet-title" style="padding:0 0 10px;">Akun yang diblokir</div>
+      <div id="blocked-list" style="max-height:220px;overflow-y:auto;margin-bottom:12px;"></div>
+      <button type="button" class="nx-sheet-cancel" id="btn-close-blocked" style="margin:0;">Tutup</button>
+    </div>
+  </div>
+
+  <script type="module" src="./dengar-bersama.js"></script>
+</body>
+</html>

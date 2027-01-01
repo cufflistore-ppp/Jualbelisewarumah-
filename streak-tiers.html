@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Tingkat Api — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="leaderboard.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Tingkat api</h1>
+      <button type="button" id="btn-share-streak" class="icon-btn" aria-label="Bagikan kartu"><i class="fa-solid fa-share-nodes"></i></button>
+    </header>
+
+    <p class="muted mb-2" style="font-size:0.86rem;">Api berganti warna dan bentuk seiring streak bertambah (Musik, Buku &amp; Film masing-masing 8 menit/hari).</p>
+    <div id="tiers-grid" class="nx-tiers-grid"></div>
+  </div>
+  <script type="module">
+    import { bootstrapPage, showToast } from "./app.js";
+    await bootstrapPage("leaderboard");
+
+    const TIERS = [
+      { name: "Lilin", days: 1, c: "#fbbf24" },
+      { name: "Pelita", days: 7, c: "#f59e0b" },
+      { name: "Obor", days: 14, c: "#f97316" },
+      { name: "Api unggun", days: 30, c: "#ef4444" },
+      { name: "Suar", days: 61, c: "#a855f7" },
+      { name: "Api las", days: 91, c: "#3b82f6" },
+      { name: "Komet", days: 183, c: "#06b6d4" },
+      { name: "Matahari", days: 365, c: "#eab308" },
+      { name: "Galaksi", days: 730, c: "#6366f1" }
+    ];
+
+    let curStreak = 0;
+    try {
+      const s = JSON.parse(localStorage.getItem("nayzxy_streak_state") || "{}");
+      curStreak = Number(s.streak || 0);
+    } catch {}
+
+    const grid = document.getElementById("tiers-grid");
+    grid.innerHTML = TIERS.map((t) => {
+      const unlocked = curStreak >= t.days;
+      return `
+        <div class="nx-tier-card ${unlocked ? "unlocked" : ""}">
+          <i class="fa-solid fa-fire" style="font-size:2.3rem;color:${unlocked ? t.c : "#64748b"};filter:${unlocked ? `drop-shadow(0 0 12px ${t.c})` : "none"};"></i>
+          <strong style="margin-top:10px;display:block;">${t.name}</strong>
+          <div class="muted" style="font-size:0.76rem;">${t.days} hari</div>
+          <div style="font-size:0.72rem;margin-top:4px;color:${unlocked ? "#4ade80" : "rgba(255,255,255,0.55)"};">
+            <i class="fa-solid ${unlocked ? "fa-check" : "fa-lock"}"></i> ${unlocked ? "Terbuka" : `${t.days - curStreak} hari lagi`}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("btn-share-streak")?.addEventListener("click", () => {
+      const cv = document.createElement("canvas");
+      cv.width = 720; cv.height = 960;
+      const ctx = cv.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, 0, 960);
+      g.addColorStop(0, "#1c120d"); g.addColorStop(1, "#090a0d");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 960);
+      ctx.fillStyle = "#f97316"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("HARI BERUNTUN", 360, 140);
+      ctx.fillStyle = "#fff"; ctx.font = "800 180px sans-serif";
+      ctx.fillText(String(curStreak), 360, 520);
+      ctx.font = "600 32px sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.8)";
+      ctx.fillText("hari beruntun · NAYZXY", 360, 580);
+      ctx.fillStyle = "#fff"; ctx.font = "800 28px sans-serif";
+      ctx.fillText("NAYZXY–RAFYAN.DEV", 360, 880);
+      const a = document.createElement("a");
+      a.href = cv.toDataURL("image/png");
+      a.download = "nayzxy-streak.png";
+      a.click();
+      showToast("Kartu streak disimpan (nayzxy-streak.png)!");
+    });
+  </script>
+</body>
+</html>

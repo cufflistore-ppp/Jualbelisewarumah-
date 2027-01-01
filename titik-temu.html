@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="transparent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Titik Temu — NAYZXY</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="offline-bar"><i class="fa-solid fa-wifi"></i> Kamu sedang offline — Mode App Shell aktif</div>
+
+    <header class="page-header nx-center-header">
+      <a href="account.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-chevron-left"></i></a>
+      <h1 class="nx-center-title">Titik Temu</h1>
+      <span class="nx-header-spacer"></span>
+    </header>
+
+    <div class="nx-db-actions mb-2">
+      <button type="button" id="btn-create-tt" class="nx-qris-save-btn" style="flex:1;"><i class="fa-solid fa-plus"></i> Buat Titik Temu</button>
+      <button type="button" id="btn-join-tt" class="nx-gallery-btn" style="flex:1;"><i class="fa-solid fa-key"></i> Gabung kode</button>
+    </div>
+
+    <div id="tt-active-room" class="card hidden" style="text-align:center;padding:24px 18px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px;">
+        <span class="nx-prof-avatar" style="width:58px;height:58px;font-size:1.3rem;margin:0;">K</span>
+        <span style="width:46px;border-top:2px dashed rgba(255,255,255,0.4);"></span>
+        <span class="nx-prof-avatar" style="width:58px;height:58px;font-size:1.3rem;margin:0;background:rgba(255,255,255,0.12);"><i class="fa-solid fa-user-plus"></i></span>
+      </div>
+      <strong style="font-size:1.15rem;display:block;">Menunggu teman bergabung</strong>
+      <div class="muted" style="font-size:0.82rem;margin:4px 0 14px;">1 dari 10 anggota</div>
+      <div id="tt-code-box" style="font-size:1.45rem;font-weight:800;letter-spacing:0.14em;padding:12px;border-radius:14px;background:rgba(255,255,255,0.08);margin-bottom:14px;">---- ----</div>
+      <div id="tt-qr" style="display:inline-flex;padding:12px;background:#fff;border-radius:16px;margin-bottom:14px;"></div>
+      <div style="display:flex;gap:10px;">
+        <button type="button" id="btn-copy-tt" class="nx-qris-save-btn" style="flex:1;"><i class="fa-regular fa-copy"></i> Salin kode</button>
+        <button type="button" id="btn-share-tt" class="nx-gallery-btn" style="flex:1;"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
+      </div>
+    </div>
+
+    <div id="tt-empty" class="card" style="text-align:center;padding:28px 18px;">
+      <i class="fa-solid fa-infinity" style="font-size:2.4rem;opacity:0.75;margin-bottom:10px;"></i>
+      <strong style="display:block;font-size:1.05rem;">Padukan selera musik bersama teman</strong>
+      <p class="muted" style="font-size:0.84rem;margin:6px 0 0;">Buat ruang Titik Temu atau masukkan kode undangan dari temanmu (maksimal 10 anggota).</p>
+    </div>
+  </div>
+  <script type="module">
+    import { bootstrapPage, showToast } from "./app.js";
+    await bootstrapPage("account");
+    const room = document.getElementById("tt-active-room");
+    const empty = document.getElementById("tt-empty");
+    const codeBox = document.getElementById("tt-code-box");
+    const qrBox = document.getElementById("tt-qr");
+    let curCode = "";
+
+    function openRoom(code) {
+      curCode = code;
+      codeBox.textContent = code.slice(0, 4) + " " + code.slice(4);
+      qrBox.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent("NAYZXY-TITIK-TEMU:" + code)}" alt="QR" style="width:160px;height:160px;display:block;">`;
+      empty.classList.add("hidden");
+      room.classList.remove("hidden");
+    }
+
+    document.getElementById("btn-create-tt")?.addEventListener("click", () => {
+      const code = Array.from({ length: 8 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join("");
+      openRoom(code);
+      showToast("Titik Temu dibuat!");
+    });
+    document.getElementById("btn-join-tt")?.addEventListener("click", () => {
+      const c = prompt("Masukkan kode undangan 8 karakter:");
+      if (c && c.trim().length >= 4) { openRoom(c.trim().toUpperCase().replace(/\s/g, "")); showToast("Berhasil masuk ruang!"); }
+    });
+    document.getElementById("btn-copy-tt")?.addEventListener("click", () => {
+      navigator.clipboard?.writeText(curCode);
+      showToast("Kode undangan disalin!");
+    });
+    document.getElementById("btn-share-tt")?.addEventListener("click", () => {
+      if (navigator.share) navigator.share({ title: "Titik Temu NAYZXY", text: `Gabung ke Titik Temu NAYZXY dengan kode: ${curCode}` }).catch(() => {});
+      else { navigator.clipboard?.writeText(curCode); showToast("Kode disalin untuk dibagikan!"); }
+    });
+  </script>
+</body>
+</html>

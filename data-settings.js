@@ -117,7 +117,7 @@ function measureLocalStorage() {
       const k = localStorage.key(i);
       if (k && k.startsWith("nayzxy")) dump[k] = localStorage.getItem(k);
     }
-    const blob = new Blob([JSON.stringify({ app: "NAYZXY", version: "5.0.6", exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ app: "NAYZXY", version: "1.0.0", exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `NAYZXY_Backup_${new Date().toISOString().slice(0, 10)}.json`;
