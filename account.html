@@ -37,8 +37,8 @@
         <i class="fa-solid fa-chevron-right muted"></i>
       </a>
       <div class="nx-acc-quick-pills">
-        <a href="leaderboard.html" class="nx-acc-qpill"><i class="fa-solid fa-infinity"></i> Titik Temu</a>
-        <a href="music.html" class="nx-acc-qpill"><i class="fa-solid fa-tower-broadcast"></i> Dengar Bersama</a>
+        <a href="titik-temu.html" class="nx-acc-qpill"><i class="fa-solid fa-infinity"></i> Titik Temu</a>
+        <a href="dengar-bersama.html" class="nx-acc-qpill"><i class="fa-solid fa-tower-broadcast"></i> Dengar Bersama</a>
       </div>
     </div>
 
@@ -92,6 +92,7 @@
     </section>
 
     <!-- Sorotan Kilas Balik -->
+    <div id="hub-sorotan-section" class="hidden">
     <div class="section-header">
       <h2 class="section-title">Sorotan</h2>
       <span class="muted" style="font-size:0.78rem;">Okt–Des 2026</span>
@@ -106,6 +107,7 @@
       </div>
     </section>
 
+    </div>
     <!-- Pola aktivitas -->
     <section class="card mb-2">
       <div class="flex-between mb-1">
@@ -159,6 +161,12 @@
 
   <script type="module">
     import { watchAuth } from "./auth.js";
+    const sorotan = document.getElementById("hub-sorotan-section");
+    try {
+      const h = JSON.parse(localStorage.getItem("nayzxy_guest_history") || "{}");
+      const hasAct = (h.music?.length || 0) + (h.book?.length || 0) + (h.film?.length || 0) > 0;
+      if (sorotan && hasAct) sorotan.classList.remove("hidden");
+    } catch (_) {}
     const dEl = document.getElementById("hub-today-date");
     if (dEl) {
       dEl.textContent = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short" });

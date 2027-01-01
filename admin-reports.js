@@ -220,3 +220,28 @@ export async function initAdminReportsPage() {
   evaluateAccess(getCurrentUser());
   onUserChange(evaluateAccess);
 }
+
+// === Hitung Total Akun Terdaftar dari Firebase RTDB users/ ===
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(async () => {
+    try {
+      const { getDbInstance, getFirebaseModules } = await import("./firebase.js");
+      const db = getDbInstance();
+      const mods = getFirebaseModules();
+      const cntEl = document.getElementById("total-users-count");
+      const listEl = document.getElementById("users-list-mini");
+      if (!cntEl || !db || !mods) return;
+      const snap = await mods.get(mods.ref(db, "users"));
+      if (snap.exists()) {
+        const vals = Object.keys(snap.val());
+        cntEl.textContent = `${vals.length} akun`;
+        if (listEl) listEl.textContent = `Data sinkronisasi aktif di Firebase Realtime Database.`;
+      } else {
+        cntEl.textContent = "0 akun";
+      }
+    } catch (_) {
+      const cntEl = document.getElementById("total-users-count");
+      if (cntEl) cntEl.textContent = "Perlu aturan baca admin";
+    }
+  }, 1500);
+});

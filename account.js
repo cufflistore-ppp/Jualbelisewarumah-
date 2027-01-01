@@ -151,6 +151,14 @@ export async function initAccountPage() {
     showToast("Warna dikembalikan ke bawaan tema");
   });
 
+
+  document.getElementById("btn-clear-bg")?.addEventListener("click", async () => {
+    await clearBgMedia();
+    const p = await savePreferences({ theme: "liquid-glass", backgroundType: "default", backgroundUrl: "" });
+    await applyPreferences(p);
+    showToast("Background dikembalikan ke bawaan");
+  });
+
   if (brightnessSlider) {
     brightnessSlider.value = String(prefs.brightness ?? 0.85);
     brightnessSlider.addEventListener("input", async () => {
